@@ -48,6 +48,7 @@ export const landingContent = {
       appStoreCaption: "Pobierz w",
       googlePlayCaption: "Pobierz z",
       previewLabel: "Podgląd aplikacji TripleTalk",
+      image: "/assets/tripletalk-collections-pl.webp",
       imageAlt:
         "Ekran Kolekcje w TripleTalk z gotowymi zestawami fiszek według tematu i poziomu",
     },
@@ -201,7 +202,7 @@ export const landingContent = {
       listLabel: "Zrzuty ekranu aplikacji TripleTalk",
       items: [
         {
-          image: "/assets/tripletalk-word-selection.webp",
+          image: "/assets/tripletalk-word-selection-pl.webp",
           imageAlt:
             "Ekran wyboru słówek w TripleTalk z liczbą znalezionych słów i listą do zaznaczenia",
           title: "Wybierz słówka ze zdjęcia",
@@ -209,7 +210,7 @@ export const landingContent = {
             "TripleTalk AI znajduje słówka w tekście, a Ty zaznaczasz te, których chcesz się uczyć.",
         },
         {
-          image: "/assets/tripletalk-review-session.webp",
+          image: "/assets/tripletalk-review-session-pl.webp",
           imageAlt:
             "Sesja nauki TripleTalk z fiszką, przykładowymi zdaniami i przyciskami oceny",
           title: "Powtarzaj we właściwym momencie",
@@ -217,9 +218,9 @@ export const landingContent = {
             "Oceń, jak dobrze pamiętasz słowo, a aplikacja sama zaplanuje kolejną powtórkę.",
         },
         {
-          image: "/assets/tripletalk-dashboard.webp",
+          image: "/assets/tripletalk-dashboard-pl.webp",
           imageAlt:
-            "Dashboard TripleTalk z serią dni nauki, liczbą fiszek i wykresem z ostatnich 7 dni",
+            "Dashboard TripleTalk z serią dni nauki, powtórką dnia i postępem w tym tygodniu",
           title: "Śledź swoje postępy",
           description:
             "Każdy dzień nauki przybliża Cię do celu. Zobacz, jak rośnie Twoja wiedza, i zachowaj motywację na dłużej.",
@@ -354,6 +355,7 @@ export const landingContent = {
       appStoreCaption: "Download on the",
       googlePlayCaption: "Get it on",
       previewLabel: "TripleTalk app preview",
+      image: "/assets/tripletalk-collections-en.webp",
       imageAlt:
         "TripleTalk Collections screen with ready-made flashcard sets by topic and level",
     },
@@ -507,7 +509,7 @@ export const landingContent = {
       listLabel: "TripleTalk app screenshots",
       items: [
         {
-          image: "/assets/tripletalk-word-selection.webp",
+          image: "/assets/tripletalk-word-selection-en.webp",
           imageAlt:
             "TripleTalk word selection screen with the number of words found and a list to tick",
           title: "Pick words from a photo",
@@ -515,7 +517,7 @@ export const landingContent = {
             "TripleTalk AI finds the words in your text, and you tick the ones you want to learn.",
         },
         {
-          image: "/assets/tripletalk-review-session.webp",
+          image: "/assets/tripletalk-review-session-en.webp",
           imageAlt:
             "TripleTalk study session with a flashcard, example sentences and rating buttons",
           title: "Review at the right moment",
@@ -523,9 +525,9 @@ export const landingContent = {
             "Rate how well you remember a word, and the app schedules the next review for you.",
         },
         {
-          image: "/assets/tripletalk-dashboard.webp",
+          image: "/assets/tripletalk-dashboard-en.webp",
           imageAlt:
-            "TripleTalk dashboard with a learning streak, flashcard totals and a chart of the last 7 days",
+            "TripleTalk dashboard with a learning streak, the daily review and this week's progress",
           title: "Track your progress",
           description:
             "Every day of learning brings you closer to your goal. Watch your knowledge grow and stay motivated for longer.",
