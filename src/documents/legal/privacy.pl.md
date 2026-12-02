@@ -1,6 +1,6 @@
 # Polityka prywatności TripleTalk
 
-_Obowiązuje od 1 października 2026._
+_Obowiązuje od 1 grudnia 2026._
 
 ## 1. Administrator
 
@@ -12,6 +12,7 @@ _Obowiązuje od 1 października 2026._
 - Zbieramy tylko dane potrzebne do działania Aplikacji.
 - Nie sprzedajemy danych i nie wyświetlamy reklam w Aplikacji. Dane o korzystaniu z Aplikacji przekazujemy Google i Mecie do mierzenia naszych reklam tylko wtedy, gdy się na to zgodzisz (pkt 15).
 - W Szkole uczeń podaje tylko imię, a nauczyciel nie widzi szczegółowych postępów uczniów.
+- W rankingu inni użytkownicy widzą tylko skrócony identyfikator Twojego konta i wyniki nauki, bez imienia i adresu e-mail.
 - Treści przesyłane do funkcji AI trafiają do dostawcy AI tylko po to, aby wykonać wybraną funkcję.
 - Konto i dane możesz usunąć w każdej chwili w Aplikacji.
 
@@ -22,8 +23,9 @@ Podstawy prawne z art. 6 ust. 1 RODO: **(b)** wykonanie umowy (Regulaminu), **(a
 | Dane | Cel | Podstawa |
 | --- | --- | --- |
 | Identyfikator konta, e-mail, sposób logowania (e-mail, Google, Apple), data akceptacji Regulaminu | Założenie i obsługa konta, logowanie, kontakt w sprawie konta | (b) |
-| Ustawienia (język aplikacji, języki nauki, audio) | Działanie Aplikacji zgodnie z Twoimi ustawieniami | (b) |
-| Lekcje, fiszki, historia powtórek, statystyki nauki | Nauka, powtórki, synchronizacja między urządzeniami | (b) |
+| Ustawienia (język aplikacji, języki nauki, audio, tryb nauki, godziny powtórek) oraz strefa czasowa urządzenia (przesunięcie względem czasu UTC) | Działanie Aplikacji zgodnie z Twoimi ustawieniami, przygotowanie powtórek i wysyłanie przypomnień o wybranej godzinie | (b) |
+| Zestawy, fiszki, historia powtórek, statystyki nauki, cel dnia, seria dni nauki, odznaki i przyznane za nie nagrody | Nauka, powtórki, synchronizacja między urządzeniami, przyznawanie nagród za odznaki | (b) |
+| Pozycja w rankingu: skrócony identyfikator konta (kilka pierwszych znaków), najdłuższa seria, liczba fiszek potwierdzonych od początku, odznaka | Pokazanie rankingu (regulamin pkt 5 ust. 6) | (b) |
 | Zdjęcia przesłane do AI i wyniki ich analizy | Rozpoznanie tekstu i utworzenie fiszek | (b) |
 | Dane Szkoły (pkt 4) | Działanie trybu Szkoła | (b) |
 | Dane zakupów: status Premium, historia transakcji ze sklepu, przeniesienia subskrypcji między kontami TripleTalk (z którego na które konto i kiedy), saldo i historia fiszek TripleTalk AI | Przyznanie i weryfikacja uprawnień, obsługa reklamacji, rozliczenia | (b), (c) |
@@ -31,8 +33,10 @@ Podstawy prawne z art. 6 ust. 1 RODO: **(b)** wykonanie umowy (Regulaminu), **(a
 | Dzienne liczniki użycia AI i nagrań wymowy (liczba nieudanych prób utworzenia fiszki, liczba znaków zamienionych na nagrania, liczba analiz zdjęć) | Egzekwowanie limitów chroniących przed nadużyciami i nadmiernymi kosztami | (f) |
 | Wynik weryfikacji integralności aplikacji i urządzenia (App Check) | Ochrona przed nadużyciami i atakami | (f) |
 | Zalogowane urządzenia: model (bez nazwy nadanej przez Ciebie), system, wersja aplikacji, data pierwszego i ostatniego użycia, pseudonimowy identyfikator instalacji (skrót) | Egzekwowanie limitu urządzeń na jednym koncie, pokazanie listy urządzeń w Danych konta i wylogowanie wybranego urządzenia | (b), (f) |
-| Token powiadomień push | Wysyłanie przypomnień o nauce (Premium), powiadomień Szkoły (zaproszenia, odpowiedzi) oraz informacji o przeniesieniu Premium na inne konto | (b), a zgodę na powiadomienia wyrażasz w systemie (a) |
-| Zgłoszenia z funkcji "Wyślij opinię": kategoria, tytuł, opis, załączniki, wersja aplikacji, system | Obsługa zgłoszeń i reklamacji, poprawa Aplikacji | (b), (f) |
+| Token powiadomień push | Wysyłanie przypomnień o powtórce (bez Premium najwyżej jedno dziennie), przypomnień o serii (Premium), powiadomień Szkoły (zaproszenia, odpowiedzi) oraz informacji o przeniesieniu Premium na inne konto | (b), a zgodę na powiadomienia wyrażasz w systemie (a) |
+| Stan zgody na powiadomienia na ostatnio używanym urządzeniu (udzielona, odmówiona, jeszcze bez decyzji), informacja, czy token jest zapisany, system | Sprawdzanie, dlaczego przypomnienia nie docierają | (f) |
+| Prośba o ocenę: czy i kiedy pokazaliśmy prośbę o ocenę Aplikacji w sklepie i czy ją wybrałeś. Ocenę i komentarz wystawiasz w App Store lub Google Play na zasadach sklepu i nie otrzymujemy ich razem z danymi Twojego konta | Niepokazywanie prośby częściej, niż przewidujemy | (f) |
+| Zgłoszenia z funkcji „Napisz do nas”: kategoria, tytuł, opis, załączniki, wersja aplikacji, system | Obsługa zgłoszeń i reklamacji, poprawa Aplikacji | (b), (f) |
 | Raporty awarii, dane o wydajności, statystyki użycia (model urządzenia, wersja systemu i aplikacji, zdarzenia w aplikacji, pseudonimowy identyfikator instalacji) | Wykrywanie błędów, stabilność, rozwój Aplikacji | (f) |
 | Dane do pomiaru naszych reklam (pkt 15) i zapis Twojej decyzji o zgodzie | Sprawdzanie, które nasze reklamy działają, i lepsze ich dopasowanie | (a) |
 | Korespondencja z nami | Odpowiedź, obsługa reklamacji, obrona przed roszczeniami | (f) |
@@ -82,12 +86,12 @@ Podanie danych jest dobrowolne, ale bez danych konta nie da się korzystać z Ap
    - Google Firebase i Google Cloud: logowanie (Authentication), baza danych (Firestore), pliki (Cloud Storage), funkcje serwerowe (Cloud Functions), powiadomienia (Cloud Messaging), App Check, Crashlytics, Analytics, Performance Monitoring,
    - Google Gemini: funkcje AI,
    - Google Cloud Text-to-Speech: nagrania wymowy,
-   - RevenueCat: obsługa i weryfikacja zakupów w aplikacji (otrzymuje identyfikator konta i dane transakcji ze sklepu),
+   - RevenueCat: obsługa i weryfikacja zakupów w aplikacji (otrzymuje identyfikator konta i dane transakcji ze sklepu, a za Twoją zgodą także dane do pomiaru reklam z pkt 15 ust. 3),
    - Cloudflare: udostępnianie strony tripletalk.app (pkt 14),
    - Google Analytics: statystyki odwiedzin strony tripletalk.app, tylko za Twoją zgodą (pkt 14).
 2. Apple i Google jako operatorom sklepów i logowania. Zakupy i logowanie przez Apple lub Google podlegają także ich politykom prywatności.
 3. Google (Google Ads) i Meta (Facebook), do mierzenia naszych reklam, tylko za Twoją zgodą (pkt 15).
-4. Innym użytkownikom w Szkole, w zakresie z pkt 4 ust. 3.
+4. Innym użytkownikom: w Szkole w zakresie z pkt 4 ust. 3, a w rankingu skrócony identyfikator konta, najdłuższą serię, liczbę fiszek i odznakę.
 5. Organom państwowym, gdy wymaga tego prawo.
 
 Listę dostawców możemy zmieniać. Aktualna jest zawsze w tej Polityce.
@@ -144,12 +148,12 @@ Napisz na support@tripletalk.app z adresu przypisanego do konta. Odpowiemy w ci�
 
 ## 13. Uprawnienia aplikacji i dane na urządzeniu
 
-1. Aplikacja może prosić o dostęp do: aparatu (zdjęcie tekstu), galerii (wybór zdjęcia) i powiadomień (przypomnienia, zaproszenia Szkoły). Na iPhonie, jeśli zgodzisz się na pomiar reklam, zapyta też o zgodę na śledzenie (pkt 15). Każde uprawnienie możesz wyłączyć w ustawieniach urządzenia.
+1. Aplikacja może prosić o dostęp do: aparatu (zdjęcie tekstu), galerii (wybór zdjęcia) i powiadomień (przypomnienia, zaproszenia Szkoły). O zgodę na powiadomienia pytamy dopiero po pierwszej ukończonej sesji nauki, po Twoim potwierdzeniu. Na iPhonie, jeśli zgodzisz się na pomiar reklam, zapyta też o zgodę na śledzenie (pkt 15). Każde uprawnienie możesz wyłączyć w ustawieniach urządzenia.
 2. Na urządzeniu przechowujemy m.in. ustawienia, pamięć podręczną nagrań i fiszek oraz identyfikator instalacji z pkt 5. Usunięcie Aplikacji usuwa większość tych danych. Sekret w Keychain na iOS może pozostać po usunięciu Aplikacji, zgodnie z działaniem systemu.
 
 ## 14. Strona internetowa tripletalk.app
 
-1. Stronę tripletalk.app udostępniamy za pośrednictwem Cloudflare. Przy każdej wizycie Cloudflare przetwarza adres IP, dane przeglądarki i adres odwiedzanej podstrony, aby dostarczyć stronę i chronić ją przed atakami. Na tej podstawie strona rozpoznaje też kraj odwiedzającego, aby wyświetlić ją w odpowiednim języku. Podstawą jest nasz prawnie uzasadniony interes (f).
+1. Stronę tripletalk.app udostępniamy za pośrednictwem Cloudflare. Przy każdej wizycie Cloudflare przetwarza adres IP, dane przeglądarki i adres odwiedzanej podstrony, aby dostarczyć stronę i chronić ją przed atakami. Na tej podstawie strona błędu (gdy podstrona nie istnieje) rozpoznaje też kraj odwiedzającego, aby wyświetlić komunikat w odpowiednim języku. Podstawą jest nasz prawnie uzasadniony interes (f).
 2. Jeśli wyrazisz zgodę w banerze cookies, korzystamy z Google Analytics, aby sprawdzać, jak odwiedzający korzystają ze strony: które podstrony oglądają, jak je przewijają, w które linki wychodzące klikają, z jakiego kraju lub miasta (w przybliżeniu), urządzenia i przeglądarki korzystają. Google Analytics zapisuje w przeglądarce pliki cookie `_ga` i `_ga_*` z pseudonimowym identyfikatorem. Podstawą jest Twoja zgoda (a).
 3. Bez zgody Google Analytics nie jest wczytywany i nie zapisuje plików cookie. Danych ze strony nie używamy do reklam i nie łączymy ich z kontem w Aplikacji.
 4. Zgodę możesz w każdej chwili zmienić lub cofnąć przyciskiem "Cookies" w stopce strony. Cofnięcie zgody usuwa pliki cookie Google Analytics. Wybór zgody i języka strona zapamiętuje w pamięci przeglądarki i nie przesyła ich do nas.
@@ -158,7 +162,7 @@ Napisz na support@tripletalk.app z adresu przypisanego do konta. Odpowiemy w ci�
 
 1. Reklamujemy TripleTalk w Google i na Facebooku. Żeby wiedzieć, które reklamy działają, a na które szkoda pieniędzy, za Twoją zgodą przekazujemy Google (Google Ads) i Mecie (Facebook) informację, że Aplikacja została zainstalowana, i jak z niej korzystasz.
 2. Przekazujemy: pseudonimowe identyfikatory urządzenia i instalacji (w tym identyfikator reklamowy, jeśli system na to pozwala), model urządzenia, wersję systemu i Aplikacji oraz zdarzenia w Aplikacji, np. założenie konta, ukończenie wprowadzenia, pierwszą ukończoną sesję nauki, osiągnięty cel dnia albo zakup z jego kwotą. Nie przekazujemy treści Twoich lekcji i fiszek, adresu e-mail ani imienia.
-3. Google i Meta wykorzystują te dane, żeby pokazać nam, ile osób przyszło z danej reklamy, i żeby lepiej dopasować nasze reklamy. W tym zakresie są odrębnymi administratorami danych i stosują własne polityki prywatności. Informacje o zakupach mogą trafiać do Mety także przez RevenueCat, również tylko za Twoją zgodą.
+3. Google i Meta wykorzystują te dane, żeby pokazać nam, ile osób przyszło z danej reklamy, i żeby lepiej dopasować nasze reklamy. W tym zakresie są odrębnymi administratorami danych i stosują własne polityki prywatności. Informacje o zakupach mogą trafiać do Mety także przez RevenueCat, również tylko za Twoją zgodą. W tym celu RevenueCat otrzymuje identyfikatory urządzenia (w tym reklamowy, jeśli system na to pozwala), adres IP i anonimowy identyfikator Mety. Po wycofaniu zgody przestajemy je przekazywać, a identyfikator Mety usuwamy z RevenueCat.
 4. Na iPhonie dodatkowo pytamy o zgodę w systemowym oknie Apple. Jeśli tam odmówisz, identyfikator reklamowy nie jest przekazywany.
 5. Podstawą jest Twoja zgoda (a). Wyrażasz ją, zaznaczając pole przy zakładaniu konta. Zgoda jest dobrowolna i nie wpływa na dostęp do funkcji Aplikacji. Możesz ją w każdej chwili wyłączyć w Ustawieniach Aplikacji („Dane analityczne”). Twoją decyzję zapisujemy na koncie razem z datą.
 

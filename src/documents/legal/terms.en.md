@@ -1,6 +1,6 @@
 # TripleTalk Terms of Service
 
-_Effective from October 1, 2026._
+_Effective from December 1, 2026._
 
 ## 1. Who provides the service
 
@@ -32,11 +32,12 @@ _Effective from October 1, 2026._
 ## 5. What the App does
 
 1. TripleTalk helps you learn foreign-language words and phrases with flashcards. In particular it lets you:
-   - create your own lessons and flashcards, manually or from a photo of text,
+   - create your own flashcard sets (called "Sets" in the App, previously lessons), manually or from a photo of text,
    - have flashcards completed automatically by TripleTalk AI (translation, example sentence, grammar information, pronunciation audio),
-   - study with spaced repetition and in an audio mode that plays whole lessons,
-   - track progress and sync data across devices,
-   - use ready-made flashcard collections (Premium),
+   - study with spaced repetition and in an audio mode that plays whole sets,
+   - track progress, a daily learning goal, your learning streak, streak badges and the leaderboard (point 6), and sync data across devices,
+   - get review and streak reminders,
+   - use ready-made flashcard collections, free and Premium. A new account gets two free sets from the collections to start with,
    - use School mode, where a teacher shares lessons with their students (section 9).
 2. The App is a learning aid. It is not a language course, does not grade learners and does not issue certificates. We do not guarantee any particular level of language proficiency.
 3. We continuously develop the App. We may add, change or withdraw features where justified by technical, legal or security reasons or by product development. A change may not deprive you, without appropriate compensation, of features you paid for and whose paid period is still running. We announce material changes in the App.
@@ -45,10 +46,10 @@ _Effective from October 1, 2026._
    | What it covers | Free account | Premium |
    | --- | --- | --- |
    | Learning languages studied at the same time | 1 | 2 |
-   | Your own lessons | up to 10 | up to 50 |
-   | Flashcards per lesson | up to 400 | up to 400 |
+   | Your own sets (excluding the archive) | up to 10 | up to 50 |
+   | Flashcards per set | up to 400 | up to 400 |
    | TripleTalk AI photo analyses | up to 10 per day | up to 30 per day |
-   | Words picked by AI from one photo | up to 50 | up to 100 |
+   | Words and phrases recognised by AI in one photo | up to 100 | up to 300 |
    | Devices signed in to one account at the same time | up to 2 | up to 2 |
 
    School limits (teacher role, requires Premium):
@@ -63,10 +64,12 @@ _Effective from October 1, 2026._
    | Teacher's lessons (excluding the archive) | up to 50 |
    | Lessons in a teacher's archive | up to 50 |
    | Flashcards per lesson | up to 200 |
+   | Words picked by AI from one photo | up to 100 |
    | Lessons shared with one class | up to 100 |
 
    Limits may change. Current values are shown in the App. Lowering a limit does not delete content you have already created.
 5. We also apply technical limits that protect against abuse, e.g. a maximum length of text sent to AI, a daily number of characters turned into pronunciation audio and a daily number of failed flashcard attempts. Users do not notice them in normal use of the app. When a limit is reached, the feature may be unavailable until the next day. No TripleTalk AI flashcard is taken from your balance for a flashcard that was not created because of a limit.
+6. Streak, badges and leaderboard. A day on which you confirm the required number of flashcards (the daily goal, shown in the App) extends your learning streak. A streak of a given length earns you a badge, which stays on your account even after a break in learning. On the leaderboard your position is set by your longest streak and, for equal streaks, by the number of flashcards confirmed since the start. Every account is on the leaderboard. Next to your position other users see only a shortened account identifier (its first few characters), your longest streak, number of flashcards and badge, never your name or email address. We may change, temporarily disable or withdraw the leaderboard, badges and their rewards (section 7(8)) in line with point 3.
 
 ## 6. TripleTalk AI
 
@@ -80,14 +83,15 @@ _Effective from October 1, 2026._
 1. Sold through app stores. Purchases are made through the App Store (Apple) or Google Play (Google). Payment, invoices or receipts, renewals, subscription cancellation and refunds are handled by the store under its own rules. Prices are shown in the store before purchase and include taxes.
 2. Premium subscription renews automatically (monthly, quarterly or yearly, depending on your choice). You can cancel it at any time in your Apple account (Apple ID) or Google account settings, depending on where you bought it. A shortcut to those settings is on the Premium screen in the App. Cancellation takes effect at the end of the current billing period. Deleting the App or your TripleTalk account does not cancel the subscription. The subscription is billed by Apple or Google and is tied to your store account, not to your TripleTalk account. We have no access to your store account, so we cannot cancel the subscription or refund it on your behalf.
 3. Premium includes the features described on the purchase screen in the App, including the teacher role in School.
-4. TripleTalk AI packs are one-off purchases of TripleTalk AI flashcards. One TripleTalk AI flashcard lets you create or complete one flashcard with AI, in your own lessons and in School alike. Available packs: S (100 flashcards), L (500 flashcards) and XL (1000 flashcards). If generating a flashcard fails, the TripleTalk AI flashcard is returned to your balance. TripleTalk AI flashcards do not expire over time. They have no cash value, cannot be exchanged for money or transferred to another account, and are forfeited when the account is deleted.
+4. TripleTalk AI packs are one-off purchases of TripleTalk AI flashcards. One TripleTalk AI flashcard lets you create or complete one flashcard with AI, in your own sets and in School alike. Available packs: S (100 flashcards), L (500 flashcards) and XL (1000 flashcards). If generating a flashcard fails, the TripleTalk AI flashcard is returned to your balance. TripleTalk AI flashcards do not expire over time. They have no cash value, cannot be exchanged for money or transferred to another account, and are forfeited when the account is deleted.
 5. Welcome bonus. A new, verified account may receive, once, a 3-day Premium trial and 100 free TripleTalk AI flashcards. The trial from the bonus is not a store subscription, does not renew automatically and does not turn into a paid subscription. The bonus is available once per person and once per device. To prevent abuse we use the safeguards described in the Privacy Policy. We may refuse or withdraw the bonus if it was obtained by circumventing these rules. If you believe it was refused wrongly, contact us.
 6. Right of withdrawal. As a consumer you generally have 14 days to withdraw from a distance contract. For digital content and services supplied immediately after purchase (subscription active at once, TripleTalk AI flashcards added at once) you lose this right if, before purchase, you consented to immediate supply and acknowledged the loss of the right of withdrawal. Refund requests are submitted to the store where you bought. This does not limit your rights if the service does not conform to the contract (section 12).
 7. One subscription, one account. A Premium subscription gives Premium to one TripleTalk account at a time: the one it was bought on, or the one purchases were last restored on. If you sign in to another TripleTalk account with the same store account and restore purchases, the subscription moves to that account and the previous one loses Premium. The previous account is notified. TripleTalk AI flashcards stay on the account they were bought on (point 4). The store does not let you buy the same subscription a second time with the same store account.
+8. Badge rewards. Each learning streak badge (section 5(6)) gives a one-off reward: a number of Premium days, TripleTalk AI flashcards or both. The reward for each badge is shown in the App next to the badge. Rewards are available only to an account that received the welcome bonus (point 5), so a new account created on the same device or with the same sign-in details does not get them. A reward is granted for a streak earned as it happens, once per badge per account. Premium days from rewards are not a store subscription, do not renew automatically and do not turn into a paid subscription. If you have a paid subscription, reward days are added after it ends, and if you buy a subscription while on Premium from rewards, the remaining days are moved to after the subscription. TripleTalk AI flashcards from rewards follow the rules in point 4. Rewards have no cash value, cannot be exchanged for money or transferred to another account, and are forfeited when the account is deleted. We may change the size of rewards or withdraw them for the future. This does not affect rewards already granted. We may refuse or withdraw a reward obtained by circumventing these Terms (section 10).
 
 ## 8. Your content
 
-1. Content you create (lessons, flashcards, photos, class names, feedback) remains yours. You are responsible for it.
+1. Content you create (sets, School lessons, flashcards, photos, class names, feedback) remains yours. You are responsible for it.
 2. You grant us a non-exclusive, royalty-free, worldwide licence to store, reproduce, process with AI, generate audio from and display your content to the extent needed to operate the App. In School the licence also covers making lessons available to students of the classes you assigned them to. The licence ends when the content is deleted, except as stated in section 13(4) (archive of anonymised content) and for backups deleted in the normal cycle.
 3. You must not add content that:
    - breaks the law or infringes copyright or other third-party rights,
@@ -144,7 +148,7 @@ _Effective from October 1, 2026._
 
 In particular, you must not:
 
-1. circumvent limits, safeguards or verification (including creating multiple accounts to obtain the welcome bonus),
+1. circumvent limits, safeguards or verification (including creating multiple accounts to obtain the welcome bonus or badge rewards),
 2. interfere with the App or servers, reverse-engineer it beyond what the law permits, or scrape data automatically,
 3. send mass or unwanted invitations to students, or impersonate other people or institutions,
 4. use the App contrary to law, these Terms or generally accepted standards of conduct.
@@ -158,17 +162,17 @@ In particular, you must not:
 
 ## 12. Complaints
 
-1. Send complaints about the App to support@tripletalk.app. Describe the problem, give your account email and, if possible, the date and a screenshot. You may also use the "Send feedback" feature.
+1. Send complaints about the App to support@tripletalk.app. Describe the problem, give your account email and, if possible, the date and a screenshot. You may also use "Write to us" in the App (`More > Your feedback`).
 2. We reply by email within 14 days of receiving the complaint.
 3. As a consumer you have statutory rights if digital content or a digital service does not conform to the contract (bringing it into conformity, price reduction, termination). Refunds for purchases are issued by Apple or Google.
 4. You may use out-of-court dispute resolution, e.g. consumer ombudsmen or consumer protection bodies in your country.
 
 ## 13. Deleting data and your account
 
-1. You can delete flashcards, lessons, classes and your account at any time in the App.
-2. Account deletion is irreversible. It deletes account data, lessons, flashcards, progress, your TripleTalk AI flashcard balance and all School data (including the student code, a teacher's classes and shared lessons). Deleting your account does not cancel a Premium subscription. Apple or Google will keep charging you until you cancel the subscription in your store account settings (section 7(2)). It is best to do this before deleting your TripleTalk account. Refunds for the subscription are handled by the store under its own rules (section 7(1)).
+1. You can delete flashcards, sets, School lessons, classes and your account at any time in the App.
+2. Account deletion is irreversible. It deletes account data, sets, flashcards, progress, your streak, badges, your TripleTalk AI flashcard balance, unused Premium days from rewards and all School data (including the student code, a teacher's classes and shared lessons). Deleting your account does not cancel a Premium subscription. Apple or Google will keep charging you until you cancel the subscription in your store account settings (section 7(2)). It is best to do this before deleting your TripleTalk account. Refunds for the subscription are handled by the store under its own rules (section 7(1)).
 3. After account deletion we keep only the data described in the Privacy Policy (e.g. anonymised content, shared pronunciation audio, pseudonymous welcome bonus safeguards, data required by law).
-4. Your own deleted flashcards and lessons (not School lessons) may be moved to an internal archive without data identifying your account. We may use them to improve the App, learning materials and AI features and to create public collections, including in modified or combined form, in a way that does not identify the author. Do not put personal data in flashcards. If you did, contact us and we will remove such content from the archive.
+4. Your own deleted flashcards and sets (not School lessons) may be moved to an internal archive without data identifying your account. We may use them to improve the App, learning materials and AI features and to create public collections, including in modified or combined form, in a way that does not identify the author. Do not put personal data in flashcards. If you did, contact us and we will remove such content from the archive.
 5. Identical pronunciation recordings may be shared between users without being linked to their identity and remain in the audio library after account deletion.
 
 ## 14. Liability

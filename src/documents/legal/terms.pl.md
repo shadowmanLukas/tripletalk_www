@@ -1,6 +1,6 @@
 # Regulamin korzystania z aplikacji TripleTalk
 
-_Obowiązuje od 1 października 2026._
+_Obowiązuje od 1 grudnia 2026._
 
 ## 1. Kto świadczy usługę
 
@@ -32,11 +32,12 @@ _Obowiązuje od 1 października 2026._
 ## 5. Co robi Aplikacja
 
 1. TripleTalk służy do nauki słówek i zwrotów w językach obcych metodą fiszek. Umożliwia w szczególności:
-   - tworzenie własnych lekcji i fiszek, ręcznie lub ze zdjęcia tekstu,
+   - tworzenie własnych zestawów fiszek (w Aplikacji „Zestawy”, wcześniej nazywanych lekcjami), ręcznie lub ze zdjęcia tekstu,
    - automatyczne uzupełnianie fiszek przez TripleTalk AI (tłumaczenie, przykładowe zdanie, informacje gramatyczne, nagranie wymowy),
-   - naukę z systemem powtórek rozłożonych w czasie oraz tryb odsłuchu całych lekcji,
-   - śledzenie postępów i synchronizację danych między urządzeniami,
-   - gotowe kolekcje fiszek (Premium),
+   - naukę z systemem powtórek rozłożonych w czasie oraz tryb odsłuchu całych zestawów,
+   - śledzenie postępów, dzienny cel nauki, serię dni nauki, odznaki za serię i ranking (pkt 5 ust. 6), a także synchronizację danych między urządzeniami,
+   - przypomnienia o powtórkach i o serii,
+   - gotowe kolekcje fiszek, darmowe i Premium. Nowe konto otrzymuje na start dwa darmowe zestawy z kolekcji,
    - tryb Szkoła, w którym nauczyciel udostępnia lekcje swoim uczniom (pkt 9).
 2. Aplikacja jest narzędziem wspomagającym naukę. Nie jest kursem językowym, nie prowadzi oceniania i nie wydaje certyfikatów. Nie gwarantujemy osiągnięcia określonego poziomu znajomości języka.
 3. Aplikację stale rozwijamy. Możemy dodawać, zmieniać i wycofywać funkcje, jeśli jest to uzasadnione względami technicznymi, prawnymi, bezpieczeństwa lub rozwojem produktu. Zmiana nie może pozbawić Cię bez odpowiedniej rekompensaty funkcji, za które zapłaciłeś i których okres jeszcze trwa. O istotnych zmianach informujemy w Aplikacji.
@@ -45,10 +46,10 @@ _Obowiązuje od 1 października 2026._
    | Czego dotyczy | Konto darmowe | Premium |
    | --- | --- | --- |
    | Języki nauki uczone jednocześnie | 1 | 2 |
-   | Własne lekcje | do 10 | do 50 |
-   | Fiszki w jednej lekcji | do 400 | do 400 |
+   | Własne zestawy (bez archiwum) | do 10 | do 50 |
+   | Fiszki w jednym zestawie | do 400 | do 400 |
    | Analizy zdjęć przez TripleTalk AI | do 10 dziennie | do 30 dziennie |
-   | Słówka wybierane przez AI z jednego zdjęcia | do 50 | do 100 |
+   | Słowa i wyrażenia rozpoznane przez AI na jednym zdjęciu | do 100 | do 300 |
    | Urządzenia zalogowane jednocześnie na jednym koncie | do 2 | do 2 |
 
    Limity Szkoły (rola nauczyciela, wymaga Premium):
@@ -63,10 +64,12 @@ _Obowiązuje od 1 października 2026._
    | Lekcje nauczyciela (bez archiwum) | do 50 |
    | Lekcje w archiwum nauczyciela | do 50 |
    | Fiszki w jednej lekcji | do 200 |
+   | Słówka wybierane przez AI z jednego zdjęcia | do 100 |
    | Lekcje udostępnione jednej klasie | do 100 |
 
    Limity mogą się zmieniać. Aktualne wartości są widoczne w Aplikacji. Zmniejszenie limitu nie usuwa treści, które już utworzyłeś.
 5. Stosujemy też limity techniczne chroniące przed nadużyciami, np. maksymalną długość tekstu przekazywanego do AI, dzienną liczbę znaków zamienianych na nagrania wymowy oraz dzienną liczbę nieudanych prób utworzenia fiszki. Przy zwykłym korzystaniu z aplikacji nie są odczuwalne dla użytkownika. Po przekroczeniu limitu dana funkcja może być niedostępna do następnego dnia. Fiszka TripleTalk AI za fiszkę, której nie utworzono z powodu limitu, nie jest pobierana z salda.
+6. Seria, odznaki i ranking. Dzień, w którym potwierdzisz wymaganą liczbę fiszek (cel dnia, widoczny w Aplikacji), wydłuża Twoją serię dni nauki. Za serię o określonej długości dostajesz odznakę, która zostaje na koncie także po przerwie w nauce. W rankingu pozycję wyznacza najdłuższa seria, a przy równej serii liczba fiszek potwierdzonych od początku. W rankingu jest każde konto. Inni użytkownicy widzą przy Twojej pozycji tylko skrócony identyfikator konta (kilka pierwszych znaków), najdłuższą serię, liczbę fiszek i odznakę, bez imienia i adresu e-mail. Ranking, odznaki i nagrody za nie (pkt 7 ust. 8) możemy zmienić, czasowo wyłączyć lub wycofać zgodnie z ust. 3.
 
 ## 6. TripleTalk AI
 
@@ -80,14 +83,15 @@ _Obowiązuje od 1 października 2026._
 1. Sprzedaż przez sklepy. Zakupy realizuje sklep App Store (Apple) lub Google Play (Google). Płatności, faktury lub paragony, odnowienia, anulowanie subskrypcji i zwroty pieniędzy obsługuje sklep na swoich zasadach. Ceny są widoczne w sklepie przed zakupem i obejmują podatki.
 2. Subskrypcja Premium jest odnawiana automatycznie (miesięcznie, kwartalnie lub rocznie, zależnie od wyboru). Możesz ją anulować w dowolnym momencie w ustawieniach swojego konta Apple (Apple ID) albo konta Google, w zależności od tego, gdzie ją kupiłeś. Skrót do tych ustawień znajdziesz na ekranie Premium w Aplikacji. Anulowanie działa od końca bieżącego okresu rozliczeniowego. Usunięcie Aplikacji ani usunięcie konta TripleTalk nie anuluje subskrypcji. Subskrypcja jest umową rozliczaną przez Apple lub Google i powiązaną z Twoim kontem w sklepie, a nie z kontem TripleTalk. Nie mamy dostępu do Twojego konta w sklepie, więc nie możemy anulować subskrypcji ani zwrócić za nią pieniędzy w Twoim imieniu.
 3. Premium obejmuje funkcje opisane w Aplikacji na ekranie zakupu, w tym rolę nauczyciela w Szkole.
-4. Pakiety TripleTalk AI to jednorazowo kupowane fiszki TripleTalk AI. Jedna fiszka TripleTalk AI pozwala utworzyć lub uzupełnić z pomocą AI jedną fiszkę, zarówno w lekcjach własnych, jak i w Szkole. Dostępne pakiety: S (100 fiszek), L (500 fiszek) i XL (1000 fiszek). Jeśli wygenerowanie fiszki się nie uda, fiszka TripleTalk AI wraca na saldo. Fiszki TripleTalk AI nie wygasają z upływem czasu. Nie mają wartości pieniężnej, nie podlegają wymianie na pieniądze ani przeniesieniu na inne konto i przepadają z chwilą usunięcia konta.
+4. Pakiety TripleTalk AI to jednorazowo kupowane fiszki TripleTalk AI. Jedna fiszka TripleTalk AI pozwala utworzyć lub uzupełnić z pomocą AI jedną fiszkę, zarówno we własnych zestawach, jak i w Szkole. Dostępne pakiety: S (100 fiszek), L (500 fiszek) i XL (1000 fiszek). Jeśli wygenerowanie fiszki się nie uda, fiszka TripleTalk AI wraca na saldo. Fiszki TripleTalk AI nie wygasają z upływem czasu. Nie mają wartości pieniężnej, nie podlegają wymianie na pieniądze ani przeniesieniu na inne konto i przepadają z chwilą usunięcia konta.
 5. Bonus powitalny. Nowe, zweryfikowane konto może jednorazowo otrzymać 3-dniowy okres próbny Premium i 100 darmowych fiszek TripleTalk AI. Okres próbny z bonusu nie jest subskrypcją w sklepie, nie odnawia się automatycznie i nie zamienia się w płatną subskrypcję. Bonus przysługuje raz na osobę i raz na urządzenie. Aby zapobiec nadużyciom, stosujemy zabezpieczenia opisane w Polityce Prywatności. Możemy odmówić bonusu lub go cofnąć, jeśli został uzyskany z obejściem tych zasad. Jeśli uważasz, że bonus odmówiono Ci niesłusznie, napisz do nas.
 6. Prawo odstąpienia. Jako konsument możesz co do zasady odstąpić od umowy zawartej na odległość w ciągu 14 dni. Przy treściach i usługach cyfrowych dostarczanych od razu po zakupie (subskrypcja aktywna od razu, fiszki TripleTalk AI dodane od razu) tracisz to prawo, jeśli przed zakupem wyraziłeś zgodę na natychmiastowe dostarczenie i przyjąłeś do wiadomości utratę prawa odstąpienia. Wnioski o zwrot składasz w sklepie, w którym dokonałeś zakupu. Nie ogranicza to Twoich praw w razie niezgodności usługi z umową (pkt 12).
 7. Jedna subskrypcja, jedno konto. Subskrypcja Premium daje Premium jednemu kontu TripleTalk naraz: temu, na którym ją kupiono albo na którym ostatnio przywrócono zakupy. Jeśli z tym samym kontem w sklepie zalogujesz się na inne konto TripleTalk i przywrócisz zakupy, subskrypcja zostanie przeniesiona na to konto, a poprzednie straci Premium. Poprzednie konto dostanie o tym powiadomienie. Fiszki TripleTalk AI zostają na koncie, na którym je kupiono (ust. 4). Sklep nie pozwala kupić drugiej takiej samej subskrypcji na tym samym koncie w sklepie.
+8. Nagrody za odznaki. Każda odznaka za serię dni nauki (pkt 5 ust. 6) daje jednorazowo nagrodę: określoną liczbę dni Premium, fiszek TripleTalk AI albo jedno i drugie. Nagroda każdej odznaki jest widoczna w Aplikacji przy odznace. Nagrody przysługują tylko kontu, które otrzymało bonus powitalny (ust. 5), więc nowe konto założone na tym samym urządzeniu lub z tymi samymi danymi logowania ich nie dostaje. Nagrodę przyznajemy za serię zaliczaną na bieżąco, każdą odznakę raz na konto. Dni Premium z nagród nie są subskrypcją w sklepie, nie odnawiają się automatycznie i nie zamieniają się w płatną subskrypcję. Jeśli masz płatną subskrypcję, dni z nagród doliczamy po jej zakończeniu, a jeśli kupisz subskrypcję w trakcie Premium z nagród, pozostałe dni przesuwamy na czas po subskrypcji. Fiszki TripleTalk AI z nagród podlegają zasadom z ust. 4. Nagrody nie mają wartości pieniężnej, nie podlegają wymianie na pieniądze ani przeniesieniu na inne konto i przepadają z chwilą usunięcia konta. Możemy zmienić wysokość nagród lub je wycofać na przyszłość. Przyznanych nagród to nie dotyczy. Możemy odmówić nagrody lub ją cofnąć, jeśli została uzyskana z obejściem Regulaminu (pkt 10).
 
 ## 8. Twoje treści
 
-1. Treści, które tworzysz (lekcje, fiszki, zdjęcia, nazwy klas, zgłoszenia), pozostają Twoje. Odpowiadasz za nie.
+1. Treści, które tworzysz (zestawy, lekcje w Szkole, fiszki, zdjęcia, nazwy klas, zgłoszenia), pozostają Twoje. Odpowiadasz za nie.
 2. Udzielasz nam niewyłącznej, nieodpłatnej, ogólnoświatowej licencji na przechowywanie, zwielokrotnianie, przetwarzanie przez AI, generowanie nagrań i wyświetlanie Twoich treści w zakresie potrzebnym do działania Aplikacji. W Szkole licencja obejmuje także udostępnianie lekcji uczniom klas, którym je przypisałeś. Licencja wygasa z chwilą usunięcia treści, z wyjątkiem pkt 13 ust. 4 (archiwum zanonimizowanych treści) i kopii zapasowych usuwanych w zwykłym cyklu.
 3. Nie wolno dodawać treści, które:
    - naruszają prawo, prawa autorskie lub inne prawa osób trzecich,
@@ -144,7 +148,7 @@ _Obowiązuje od 1 października 2026._
 
 Zabronione jest w szczególności:
 
-1. obchodzenie limitów, zabezpieczeń i weryfikacji (w tym zakładanie wielu kont w celu uzyskania bonusu powitalnego),
+1. obchodzenie limitów, zabezpieczeń i weryfikacji (w tym zakładanie wielu kont w celu uzyskania bonusu powitalnego lub nagród za odznaki),
 2. ingerowanie w działanie Aplikacji lub serwerów, inżynieria wsteczna w zakresie niedozwolonym przez prawo, automatyczne pobieranie danych,
 3. masowe lub niechciane zapraszanie uczniów, podszywanie się pod inne osoby lub placówki,
 4. korzystanie z Aplikacji w sposób sprzeczny z prawem, Regulaminem lub dobrymi obyczajami.
@@ -158,17 +162,17 @@ Zabronione jest w szczególności:
 
 ## 12. Reklamacje
 
-1. Reklamację dotyczącą działania Aplikacji złóż na support@tripletalk.app. Opisz problem, podaj e-mail konta i, jeśli możesz, datę zdarzenia oraz zrzut ekranu. Możesz też użyć funkcji "Wyślij opinię".
+1. Reklamację dotyczącą działania Aplikacji złóż na support@tripletalk.app. Opisz problem, podaj e-mail konta i, jeśli możesz, datę zdarzenia oraz zrzut ekranu. Możesz też użyć funkcji „Napisz do nas” w Aplikacji (`Więcej > Twoja opinia`).
 2. Odpowiemy w ciągu 14 dni od otrzymania reklamacji, e-mailem.
 3. Jako konsument masz ustawowe prawa w razie niezgodności treści lub usługi cyfrowej z umową (doprowadzenie do zgodności, obniżenie ceny, odstąpienie od umowy). Zwrot pieniędzy za zakupy realizuje sklep Apple lub Google.
 4. Możesz skorzystać z pozasądowych sposobów rozwiązywania sporów, np. pomocy miejskiego lub powiatowego rzecznika konsumentów albo wojewódzkiego inspektoratu Inspekcji Handlowej.
 
 ## 13. Usunięcie danych i konta
 
-1. Fiszki, lekcje, klasy i konto możesz usunąć w każdej chwili z poziomu Aplikacji.
-2. Usunięcie konta jest nieodwracalne. Usuwa dane konta, lekcje, fiszki, postęp, saldo fiszek TripleTalk AI i wszystkie dane Szkoły (w tym kod ucznia, klasy nauczyciela i udostępnione lekcje). Usunięcie konta nie anuluje subskrypcji Premium. Sklep Apple lub Google nadal będzie pobierał opłaty, dopóki nie anulujesz subskrypcji w ustawieniach swojego konta w sklepie (pkt 7 ust. 2). Najlepiej zrób to przed usunięciem konta TripleTalk. Zwroty za subskrypcję obsługuje sklep na swoich zasadach (pkt 7 ust. 1).
+1. Fiszki, zestawy, lekcje w Szkole, klasy i konto możesz usunąć w każdej chwili z poziomu Aplikacji.
+2. Usunięcie konta jest nieodwracalne. Usuwa dane konta, zestawy, fiszki, postęp, serię, odznaki, saldo fiszek TripleTalk AI, niewykorzystane dni Premium z nagród i wszystkie dane Szkoły (w tym kod ucznia, klasy nauczyciela i udostępnione lekcje). Usunięcie konta nie anuluje subskrypcji Premium. Sklep Apple lub Google nadal będzie pobierał opłaty, dopóki nie anulujesz subskrypcji w ustawieniach swojego konta w sklepie (pkt 7 ust. 2). Najlepiej zrób to przed usunięciem konta TripleTalk. Zwroty za subskrypcję obsługuje sklep na swoich zasadach (pkt 7 ust. 1).
 3. Po usunięciu konta zachowujemy tylko dane opisane w Polityce Prywatności (np. zanonimizowane treści, wspólne nagrania wymowy, pseudonimowe znaczniki zabezpieczające bonus powitalny, dane wymagane przepisami).
-4. Usunięte własne fiszki i lekcje (nie dotyczy Szkoły) mogą trafić do wewnętrznego archiwum w postaci pozbawionej danych o koncie. Możemy je wykorzystywać do ulepszania Aplikacji, materiałów i funkcji AI oraz do tworzenia ogólnodostępnych kolekcji, w tym w formie zmienionej lub połączonej, w sposób nieidentyfikujący autora. Nie umieszczaj w fiszkach danych osobowych. Jeśli to zrobiłeś, napisz do nas, a usuniemy taką treść z archiwum.
+4. Usunięte własne fiszki i zestawy (nie dotyczy Szkoły) mogą trafić do wewnętrznego archiwum w postaci pozbawionej danych o koncie. Możemy je wykorzystywać do ulepszania Aplikacji, materiałów i funkcji AI oraz do tworzenia ogólnodostępnych kolekcji, w tym w formie zmienionej lub połączonej, w sposób nieidentyfikujący autora. Nie umieszczaj w fiszkach danych osobowych. Jeśli to zrobiłeś, napisz do nas, a usuniemy taką treść z archiwum.
 5. Identyczne nagrania wymowy mogą być współdzielone między użytkownikami bez powiązania z ich tożsamością i pozostają w bibliotece nagrań po usunięciu konta.
 
 ## 14. Odpowiedzialność
