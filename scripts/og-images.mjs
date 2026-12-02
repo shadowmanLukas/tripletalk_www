@@ -70,12 +70,20 @@ const styles = `
 
 const brand = `<div class="brand"><img src="${asset("tripletalk-logo.png")}" alt="" /><b>Triple<span>Talk</span></b></div>`;
 
-function homeImage({ headline, lead, pills }) {
+function homeImage({
+  headline,
+  lead,
+  pills,
+  screenshots = [
+    "tripletalk-word-selection.webp",
+    "tripletalk-flashcard-details.webp",
+  ],
+}) {
   return `
     <div class="copy">${brand}<h1>${headline}</h1><p class="lead">${lead}</p></div>
     <div class="pills">${pills.map((pill, i) => `<span class="pill${i === 0 ? " dark" : ""}">${pill}</span>`).join("")}</div>
-    <div class="phone" style="right: 236px; top: 74px; transform: rotate(-7deg)"><img src="${asset("tripletalk-word-selection.webp")}" alt="" /></div>
-    <div class="phone" style="right: 52px; top: 40px; transform: rotate(5deg)"><img src="${asset("tripletalk-flashcard-details.webp")}" alt="" /></div>`;
+    <div class="phone" style="right: 236px; top: 74px; transform: rotate(-7deg)"><img src="${asset(screenshots[0])}" alt="" /></div>
+    <div class="phone" style="right: 52px; top: 40px; transform: rotate(5deg)"><img src="${asset(screenshots[1])}" alt="" /></div>`;
 }
 
 function pageImage({ title, subtitle, lead, icon, screenshot }) {
@@ -99,6 +107,15 @@ const images = {
     lead: "TripleTalk turns textbooks, notes or any text into flashcards with translations, examples and pronunciation.",
     pills: ["Free on iOS and Android", "AI flashcards"],
   }),
+  "home-de": homeImage({
+    headline: "Foto machen.<br /><em>Wörter lernen.</em>",
+    lead: "TripleTalk macht aus Lehrbuch, Notizen oder beliebigem Text Karteikarten mit Übersetzung, Beispielen und Aussprache.",
+    pills: ["Kostenlos für iOS und Android", "KI-Karteikarten"],
+    screenshots: [
+      "tripletalk-word-selection-de.webp",
+      "tripletalk-review-session-de.webp",
+    ],
+  }),
   "guide-pl": pageImage({
     title: "Instrukcja",
     lead: "Jak zacząć, zrobić fiszki z&nbsp;AI i&nbsp;uczyć się skuteczniej – krok po kroku.",
@@ -109,6 +126,11 @@ const images = {
     lead: "How to get started, make AI flashcards and learn more effectively – step by step.",
     screenshot: "tripletalk-lesson.webp",
   }),
+  "guide-de": pageImage({
+    title: "Anleitung",
+    lead: "Wie du loslegst, KI-Karteikarten erstellst und effektiver lernst – Schritt für Schritt.",
+    screenshot: "tripletalk-dashboard-de.webp",
+  }),
   "privacy-pl": pageImage({
     title: "Polityka prywatności",
     lead: "Jakie dane zbieramy, po co i&nbsp;jakie masz prawa – prostym językiem.",
@@ -117,6 +139,11 @@ const images = {
   "privacy-en": pageImage({
     title: "Privacy Policy",
     lead: "What data we collect, why, and what your rights are – in plain language.",
+    icon: "shield",
+  }),
+  "privacy-de": pageImage({
+    title: "Datenschutzerklärung",
+    lead: "Welche Daten wir erheben, wozu und welche Rechte du hast – in einfacher Sprache.",
     icon: "shield",
   }),
   "terms-pl": pageImage({
@@ -129,6 +156,11 @@ const images = {
     lead: "The rules for using TripleTalk, Premium and AI flashcards – in plain language.",
     icon: "document",
   }),
+  "terms-de": pageImage({
+    title: "Nutzungsbedingungen",
+    lead: "Die Regeln für TripleTalk, Premium und KI-Karteikarten – in einfacher Sprache.",
+    icon: "document",
+  }),
   "support-pl": pageImage({
     title: "Kontakt",
     lead: "Masz pytanie o&nbsp;aplikację, konto albo płatności? Napisz do nas, chętnie pomożemy.",
@@ -137,6 +169,11 @@ const images = {
   "support-en": pageImage({
     title: "Contact",
     lead: "Questions about the app, your account or payments? Write to us, we're happy to help.",
+    icon: "chat",
+  }),
+  "support-de": pageImage({
+    title: "Kontakt",
+    lead: "Fragen zur App, zum Konto oder zu Zahlungen? Schreib uns, wir helfen gern.",
     icon: "chat",
   }),
 };

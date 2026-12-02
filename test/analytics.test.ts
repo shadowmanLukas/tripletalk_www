@@ -101,6 +101,11 @@ describe("analytics consent", () => {
     expect(banner().querySelector("[data-consent-accept]")!.textContent).toBe(
       "Accept",
     );
+    document.documentElement.lang = "de";
+    await Promise.resolve();
+    expect(banner().querySelector("[data-consent-accept]")!.textContent).toBe(
+      "Akzeptieren",
+    );
   });
 
   describe("store button clicks", () => {

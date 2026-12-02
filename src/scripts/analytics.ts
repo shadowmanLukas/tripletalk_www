@@ -2,7 +2,7 @@
 // accepts, so nothing is sent to Google and no cookies are set before that (GDPR / ePrivacy).
 
 export type AnalyticsConsent = "granted" | "denied";
-type BannerLanguage = "pl" | "en";
+type BannerLanguage = "pl" | "en" | "de";
 
 const consentKey = "tripletalk-analytics-consent-v1";
 
@@ -19,6 +19,13 @@ const bannerCopy: Record<BannerLanguage, Record<string, string>> = {
     privacy: "Privacy Policy",
     accept: "Accept",
     decline: "Decline",
+    settings: "Cookies",
+  },
+  de: {
+    text: "Wir nutzen Google Analytics, um zu verstehen, wie Besucher diese Website nutzen. Analyse-Cookies speichern wir nur mit deiner Einwilligung.",
+    privacy: "Datenschutzerklärung",
+    accept: "Akzeptieren",
+    decline: "Ablehnen",
     settings: "Cookies",
   },
 };
@@ -129,7 +136,8 @@ export function trackStoreClicks(doc: Document = document) {
 }
 
 function pageLanguage(doc: Document): BannerLanguage {
-  return doc.documentElement.lang.toLowerCase().startsWith("pl") ? "pl" : "en";
+  const lang = doc.documentElement.lang.toLowerCase().split("-")[0];
+  return lang === "pl" || lang === "de" ? lang : "en";
 }
 
 export function translateConsentUi(root: ParentNode, language: BannerLanguage) {

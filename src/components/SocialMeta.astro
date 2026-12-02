@@ -8,7 +8,7 @@ interface Props {
   image: string;
   imageAlt: string;
   locale?: string;
-  alternateLocale?: string;
+  alternateLocale?: string[];
 }
 
 const { title, description, url, image, imageAlt, locale, alternateLocale } = Astro.props;
@@ -18,7 +18,7 @@ const imageUrl = new URL(`/og/${image}.jpg`, "https://tripletalk.app").href;
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="TripleTalk" />
 {locale && <meta property="og:locale" content={locale} />}
-{alternateLocale && <meta property="og:locale:alternate" content={alternateLocale} />}
+{alternateLocale?.map((alternate) => <meta property="og:locale:alternate" content={alternate} />)}
 <meta property="og:url" content={url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

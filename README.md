@@ -7,8 +7,9 @@ Statyczna strona Astro dla `tripletalk.app`, wraz ze statycznym panelem administ
 - Astro z routingiem plikowym w `src/pages`.
 - Tailwind CSS przez Vite oraz istniejące style projektu.
 - Wszystkie strony, łącznie z `/adminpanel`, są generowane do statycznych plików HTML/CSS/JS.
-- Każda strona publiczna ma osobny adres w każdym języku: polski bez prefiksu (`/`, `/guide/`, `/privacy/`, `/terms/`, `/support/`), angielski pod `/en/`. Wersje są połączone przez `hreflang` i `sitemap.xml`, a przełącznik języka w nagłówku prowadzi pod drugi adres. Adresy i tytuły podstron są w `src/lib/site-pages.ts`. Nie ma automatycznych przekierowań ani propozycji drugiej wersji — język wybiera się przełącznikiem PL/EN. Aplikacja mobilna otwiera polskie adresy dla języka polskiego, a `/en/` dla pozostałych języków.
-- Strona 404 (`src/pages/404.astro`) jest jedyną dwujęzyczną stroną przełączaną w przeglądarce (`src/scripts/visitor-language.ts`).
+- Każda strona publiczna ma osobny adres w każdym języku: polski bez prefiksu (`/`, `/guide/`, `/privacy/`, `/terms/`, `/support/`), angielski pod `/en/`, niemiecki pod `/de/`. Wersje są połączone przez `hreflang` (x-default: angielska) i `sitemap.xml`, a przełącznik PL/EN/DE w nagłówku prowadzi pod odpowiedni adres i zapamiętuje wybór. Adresy i tytuły podstron są w `src/lib/site-pages.ts`.
+- Wykrywanie języka (`src/scripts/visitor-language.ts`, wywoływane z `SiteHeader.astro`): raz na sesję przeglądarki strona sprawdza kraj z `/cdn-cgi/trace` Cloudflare (PL → polski, DE/AT/CH/LI → niemiecki, każdy inny kraj → angielski; lokalnie język przeglądarki/strefa czasowa) i przenosi pod odpowiednik z linków `hreflang`. Wybór z nagłówka ma pierwszeństwo przed krajem. Bez zapisanego wyboru strona zostaje, jeśli jej język jest jednym z języków przeglądarki (np. Polak za granicą). Roboty (Googlebot itd.) nigdy nie są przekierowywane, więc wszystkie wersje pozostają indeksowane. Aplikacja mobilna otwiera polskie adresy dla języka polskiego, a `/en/` dla pozostałych (do zmiany w repo aplikacji: `/de/` dla niemieckiego).
+- Strona 404 (`src/pages/404.astro`) jest jedyną stroną trójjęzyczną przełączaną w przeglądarce, tym samym mechanizmem.
 - Panel używa Firebase Web SDK bez SSR, własnego API, Firebase Admin SDK i procesu Node na produkcji.
 - Authentication chroni sesję użytkownika, a custom claim `admin: true` i Firebase Security Rules egzekwują dostęp do danych.
 - Firestore: projekt `lexigo-b2aee`, domyślna baza, kolekcja `feedback`.
@@ -18,16 +19,19 @@ Node.js jest wymagany wyłącznie podczas instalacji zależności, testów i sta
 
 ## Regulamin, Polityka Prywatności i instrukcja
 
-Treść `/terms/`, `/privacy/` i instrukcji na `/guide/` (oraz ich wersji pod `/en/`) to niezmienione kopie plików z repo aplikacji (`../tripletalk`, gałąź `main`):
+Treść `/terms/`, `/privacy/` i instrukcji na `/guide/` (oraz ich wersji pod `/en/` i `/de/`) to niezmienione kopie plików z repo aplikacji (`../tripletalk`, gałąź `main`):
 
-| Plik w tym repo                     | Źródło                                        |
-| ----------------------------------- | --------------------------------------------- |
-| `src/documents/legal/terms.pl.md`   | `docs/legal/terms/terms_2026-10-07.pl.md`     |
-| `src/documents/legal/terms.en.md`   | `docs/legal/terms/terms_2026-10-07.en.md`     |
-| `src/documents/legal/privacy.pl.md` | `docs/legal/privacy/privacy_2026-10-07.pl.md` |
-| `src/documents/legal/privacy.en.md` | `docs/legal/privacy/privacy_2026-10-07.en.md` |
-| `src/documents/guide/guide.pl.md`   | `docs/guide/guide_2026-10-07.pl.md`           |
-| `src/documents/guide/guide.en.md`   | `docs/guide/guide_2026-10-07.en.md`           |
+| Plik w tym repo                     | Źródło                                                                  |
+| ----------------------------------- | ----------------------------------------------------------------------- |
+| `src/documents/legal/terms.pl.md`   | `docs/legal/terms/terms_2026-10-07.pl.md`                               |
+| `src/documents/legal/terms.en.md`   | `docs/legal/terms/terms_2026-10-07.en.md`                               |
+| `src/documents/legal/privacy.pl.md` | `docs/legal/privacy/privacy_2026-10-07.pl.md`                           |
+| `src/documents/legal/privacy.en.md` | `docs/legal/privacy/privacy_2026-10-07.en.md`                           |
+| `src/documents/guide/guide.pl.md`   | `docs/guide/guide_2026-10-07.pl.md`                                     |
+| `src/documents/guide/guide.en.md`   | `docs/guide/guide_2026-10-07.en.md`                                     |
+| `src/documents/legal/terms.de.md`   | brak — wersja niemiecka powstała tu, do przeniesienia do repo aplikacji |
+| `src/documents/legal/privacy.de.md` | jw.                                                                     |
+| `src/documents/guide/guide.de.md`   | jw.                                                                     |
 
 Aktualizacja to podmiana tych plików. Nie edytuj ich ręcznie. Placeholdery `[UZUPEŁNIJ: ...]` / `[FILL IN: ...]` są zastępowane danymi firmy z `src/lib/company.ts`, a build produkcyjny przerywa się, jeśli któryś placeholder zostanie na stronie. Przekształcenia HTML (kotwice z prefiksem języka, tabele, FAQ jako `<details>`, linki w instrukcji) są w `src/lib/markdown-document.ts`.
 

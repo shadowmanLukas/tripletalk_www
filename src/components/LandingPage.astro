@@ -10,7 +10,13 @@ import SiteFooter from "./SiteFooter.astro";
 import SiteHeader from "./SiteHeader.astro";
 import SocialMeta from "./SocialMeta.astro";
 import StoreButtons from "./StoreButtons.astro";
-import { pagePath } from "../lib/site-pages";
+import {
+  defaultLanguage,
+  ogLocales,
+  pagePath,
+  pageUrl,
+  siteLanguages,
+} from "../lib/site-pages";
 
 interface Props {
   language: LandingLanguage;
@@ -37,8 +43,7 @@ const benefitIcons: Record<string, string> = {
     '<rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/>',
 };
 
-const canonicalUrl =
-  language === "pl" ? "https://tripletalk.app/" : "https://tripletalk.app/en/";
+const canonicalUrl = pageUrl("home", language);
 const structuredData = [
   {
     "@context": "https://schema.org",
@@ -76,7 +81,7 @@ const structuredData = [
     "@id": "https://tripletalk.app/#website",
     name: "TripleTalk AI",
     url: "https://tripletalk.app/",
-    inLanguage: ["pl", "en"],
+    inLanguage: siteLanguages,
     publisher: {
       "@id": "https://tripletalk.app/#organization",
     },
@@ -97,13 +102,22 @@ const structuredData = [
       image={`home-${language}`}
       imageAlt={seo.imageAlt}
       locale={seo.locale}
-      alternateLocale={language === "pl" ? "en_US" : "pl_PL"}
+      alternateLocale={siteLanguages
+        .filter((code) => code !== language)
+        .map((code) => ogLocales[code])}
     />
     <title>{seo.title}</title>
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="pl" href="https://tripletalk.app/" />
-    <link rel="alternate" hreflang="en" href="https://tripletalk.app/en/" />
-    <link rel="alternate" hreflang="x-default" href="https://tripletalk.app/" />
+    {
+      siteLanguages.map((code) => (
+        <link rel="alternate" hreflang={code} href={pageUrl("home", code)} />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={pageUrl("home", defaultLanguage)}
+    />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/assets/tripletalk-logo.png" />
     <script

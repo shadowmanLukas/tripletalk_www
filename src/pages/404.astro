@@ -58,7 +58,7 @@ import SiteHeader from "../components/SiteHeader.astro";
     <SiteFooter currentPage="notFound" />
 
     <script>
-      import { getVisitorLanguage } from "../scripts/visitor-language";
+      import { getVisitorLanguage, type VisitorLanguage } from "../scripts/visitor-language";
 
       const translations = {
         pl: {
@@ -93,18 +93,35 @@ import SiteHeader from "../components/SiteHeader.astro";
           footerSupport: "Contact",
           pageTitle: "Page not found | TripleTalk",
         },
+        de: {
+          navFeatures: "Über die App",
+          navHow: "So funktioniert's",
+          navTeachers: "Für Lehrkräfte",
+          navPricing: "Premium",
+          eyebrow: "Fehler 404",
+          title: "Diese Seite hat sich verlaufen",
+          intro:
+            "Die Adresse hat sich vielleicht geändert oder enthält einen Tippfehler. Geh zurück zur Startseite und mach dort weiter.",
+          home: "Zur Startseite",
+          footerPrivacy: "Datenschutz",
+          footerTerms: "Nutzungsbedingungen",
+          footerGuide: "Anleitung",
+          footerSupport: "Kontakt",
+          pageTitle: "Seite nicht gefunden | TripleTalk",
+        },
       };
 
       const translatedNodes = document.querySelectorAll("[data-i18n]");
       const homeLink = document.querySelector<HTMLAnchorElement>("[data-home-link]");
       const localizedLinks = document.querySelectorAll<HTMLAnchorElement>("[data-href-pl][data-href-en]");
+      const localizedHref = { pl: "hrefPl", en: "hrefEn", de: "hrefDe" } as const;
 
-      function setLanguage(language: "pl" | "en") {
+      function setLanguage(language: VisitorLanguage) {
         document.documentElement.lang = language;
         document.title = translations[language].pageTitle;
-        if (homeLink) homeLink.href = language === "en" ? "/en/" : "/";
+        if (homeLink) homeLink.href = language === "pl" ? "/" : `/${language}/`;
         localizedLinks.forEach((link) => {
-          link.href = (language === "en" ? link.dataset.hrefEn : link.dataset.hrefPl) ?? link.href;
+          link.href = link.dataset[localizedHref[language]] ?? link.href;
         });
 
         translatedNodes.forEach((node) => {
@@ -116,7 +133,7 @@ import SiteHeader from "../components/SiteHeader.astro";
       }
 
       document.addEventListener("tripletalk:language", (event) => {
-        setLanguage((event as CustomEvent<"pl" | "en">).detail);
+        setLanguage((event as CustomEvent<VisitorLanguage>).detail);
       });
 
       setLanguage(await getVisitorLanguage());

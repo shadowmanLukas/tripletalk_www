@@ -1,14 +1,22 @@
-// Every public page exists in Polish (no prefix) and English (/en/), linked with hreflang.
+// Every public page exists in Polish (no prefix), English (/en/) and German (/de/), linked with hreflang.
 
-export type SiteLanguage = "pl" | "en";
+export type SiteLanguage = "pl" | "en" | "de";
 export type SitePage = "home" | "guide" | "privacy" | "terms" | "support";
 export type SubPage = Exclude<SitePage, "home">;
 
 export const siteOrigin = "https://tripletalk.app";
-export const siteLanguages: SiteLanguage[] = ["pl", "en"];
+export const siteLanguages: SiteLanguage[] = ["pl", "en", "de"];
+// hreflang="x-default": visitors from countries without their own version get English.
+export const defaultLanguage: SiteLanguage = "en";
+
+export const ogLocales: Record<SiteLanguage, string> = {
+  pl: "pl_PL",
+  en: "en_US",
+  de: "de_DE",
+};
 
 export function pagePath(page: SitePage, language: SiteLanguage): string {
-  const prefix = language === "en" ? "/en" : "";
+  const prefix = language === "pl" ? "" : `/${language}`;
   return page === "home" ? `${prefix}/` : `${prefix}/${page}/`;
 }
 
@@ -42,6 +50,13 @@ export const subPageMeta: Record<SubPage, Record<SiteLanguage, SubPageMeta>> = {
       shareTitle: "TripleTalk user guide – step by step",
       imageAlt: "TripleTalk user guide with a lesson screen from the app",
     },
+    de: {
+      title: "TripleTalk Anleitung – KI-Karteikarten erstellen und lernen",
+      description:
+        "So startest du, erstellst Karteikarten aus einem Foto, lernst mit Wiederholungen und Audio und nutzt die Schule. Schritt für Schritt.",
+      shareTitle: "TripleTalk Anleitung – Schritt für Schritt",
+      imageAlt: "TripleTalk Anleitung mit einem Lernset-Bildschirm aus der App",
+    },
   },
   privacy: {
     pl: {
@@ -57,6 +72,13 @@ export const subPageMeta: Record<SubPage, Record<SiteLanguage, SubPageMeta>> = {
         "What data the TripleTalk app and website collect, why, how long we keep it and what your rights are. In plain language.",
       shareTitle: "TripleTalk Privacy Policy",
       imageAlt: "TripleTalk Privacy Policy",
+    },
+    de: {
+      title: "Datenschutzerklärung | TripleTalk",
+      description:
+        "Welche Daten die TripleTalk App und Website erheben, wozu, wie lange wir sie speichern und welche Rechte du hast. In einfacher Sprache.",
+      shareTitle: "TripleTalk Datenschutzerklärung",
+      imageAlt: "TripleTalk Datenschutzerklärung",
     },
   },
   terms: {
@@ -74,6 +96,13 @@ export const subPageMeta: Record<SubPage, Record<SiteLanguage, SubPageMeta>> = {
       shareTitle: "TripleTalk Terms of Service",
       imageAlt: "TripleTalk Terms of Service",
     },
+    de: {
+      title: "Nutzungsbedingungen | TripleTalk",
+      description:
+        "Die Regeln für TripleTalk: Konto, Premium, TripleTalk AI-Karteikarten, Schule, Zahlungen und Reklamationen. In einfacher Sprache.",
+      shareTitle: "TripleTalk Nutzungsbedingungen",
+      imageAlt: "TripleTalk Nutzungsbedingungen",
+    },
   },
   support: {
     pl: {
@@ -89,6 +118,13 @@ export const subPageMeta: Record<SubPage, Record<SiteLanguage, SubPageMeta>> = {
         "Questions about the TripleTalk app, your account or payments? Email us, check the user guide or report a problem from the app.",
       shareTitle: "Contact TripleTalk",
       imageAlt: "Contact TripleTalk",
+    },
+    de: {
+      title: "Kontakt | TripleTalk",
+      description:
+        "Fragen zur TripleTalk App, zu deinem Konto oder zu Zahlungen? Schreib uns, schau in die Anleitung oder melde ein Problem in der App.",
+      shareTitle: "Kontakt zu TripleTalk",
+      imageAlt: "Kontakt zu TripleTalk",
     },
   },
 };

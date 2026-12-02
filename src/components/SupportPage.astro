@@ -1,5 +1,5 @@
 ---
-// The contact page, one language per URL (/support/ and /en/support/).
+// The contact page, one language per URL (/support/, /en/support/ and /de/support/).
 import "../styles/global.css";
 import { pagePath, type SiteLanguage } from "../lib/site-pages";
 import PageHead from "./PageHead.astro";
@@ -26,7 +26,7 @@ const content = {
     guideLink: "Otwórz instrukcję",
     appTitle: "Zgłoś problem w aplikacji",
     appText:
-      "W aplikacji wybierz Więcej › Wyślij opinię. Jeśli dołączysz zrzut ekranu, szybciej rozwiążemy Twoje zgłoszenie.",
+      "W aplikacji wybierz Więcej › Twoja opinia › Napisz do nas. Jeśli dołączysz zrzut ekranu, szybciej rozwiążemy Twoje zgłoszenie.",
     purchasesTitle: "Subskrypcja i zakupy",
     purchasesText:
       "Masz pytania o subskrypcję Premium albo zakupione pakiety fiszek? Zasady płatności, odnowień i zwrotów znajdziesz w regulaminie.",
@@ -44,11 +44,30 @@ const content = {
     guideText: "Every feature explained step by step, plus answers to the most common questions.",
     guideLink: "Open the guide",
     appTitle: "Report a problem in the app",
-    appText: "In the app, go to More › Send Feedback. Adding a screenshot helps us resolve your report faster.",
+    appText: "In the app, go to More › Your feedback › Write to us. Adding a screenshot helps us resolve your report faster.",
     purchasesTitle: "Subscription and purchases",
     purchasesText:
       "Questions about your Premium subscription or flashcard packs you've bought? You'll find the rules on payments, renewals and refunds in the Terms of Service.",
     purchasesLink: "Terms of Service",
+  },
+  de: {
+    eyebrow: "Kontakt",
+    title: "Wie können wir helfen?",
+    intro: "Etwas funktioniert nicht, oder du hast eine Frage zur App oder zu deinem Konto? Schreib uns, wir helfen gern.",
+    emailLabel: "Schreib uns",
+    emailCopy: "Adresse kopieren",
+    emailCopied: "Kopiert",
+    optionsLabel: "Weitere Hilfe",
+    guideTitle: "Finde die Antwort in der Anleitung",
+    guideText: "Alle Funktionen Schritt für Schritt erklärt, dazu Antworten auf die häufigsten Fragen.",
+    guideLink: "Anleitung öffnen",
+    appTitle: "Problem in der App melden",
+    appText:
+      "Wähle in der App Mehr › Dein Feedback › Schreib uns. Mit einem Screenshot können wir deine Meldung schneller bearbeiten.",
+    purchasesTitle: "Abo und Käufe",
+    purchasesText:
+      "Fragen zu deinem Premium-Abo oder zu gekauften Kartenpaketen? Die Regeln zu Zahlungen, Verlängerungen und Erstattungen findest du in den Nutzungsbedingungen.",
+    purchasesLink: "Nutzungsbedingungen",
   },
 }[language];
 ---

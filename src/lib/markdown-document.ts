@@ -1,7 +1,7 @@
 // Build-time transforms for the Terms, Privacy and user guide pages. The input is the HTML that Astro
 // compiles from the Markdown files in src/documents, which are copied verbatim from the app repo.
 
-export type DocumentLanguage = "pl" | "en";
+export type DocumentLanguage = "pl" | "en" | "de";
 
 export interface DocumentSection {
   id: string;
@@ -21,7 +21,7 @@ export interface LinkRule {
   href: string;
 }
 
-const placeholderPattern = /\[(?:UZUPEŁNIJ|FILL IN):[^\]]*\]/g;
+const placeholderPattern = /\[(?:UZUPEŁNIJ|FILL IN|ERGÄNZEN):[^\]]*\]/g;
 
 export function hasPlaceholder(html: string): boolean {
   return new RegExp(placeholderPattern.source).test(html);
@@ -31,7 +31,7 @@ export function fillPlaceholders(html: string, replacement: string): string {
   return replacement ? html.replace(placeholderPattern, replacement) : html;
 }
 
-// PL and EN versions share one page and some headings ("6. TripleTalk AI"), so ids and in-page links get a language prefix.
+// Language versions can share one page and some headings ("6. TripleTalk AI"), so ids and in-page links get a language prefix.
 export function prefixAnchors(html: string, prefix: string): string {
   return html
     .replace(/ id="([^"]+)"/g, ` id="${prefix}-$1"`)
@@ -184,6 +184,7 @@ const letter = "\\p{L}";
 export const guideCallouts: Record<DocumentLanguage, CalloutLabels> = {
   pl: { leads: ["Dobrze wiedzieć", "Warto pamiętać"], warning: "Uwaga" },
   en: { leads: ["Good to know", "Worth remembering"], warning: "Note" },
+  de: { leads: ["Gut zu wissen", "Wichtig"], warning: "Achtung" },
 };
 
 export const guideLinkRules: Record<DocumentLanguage, LinkRule[]> = {
@@ -213,6 +214,26 @@ export const guideLinkRules: Record<DocumentLanguage, LinkRule[]> = {
     {
       pattern: /(?<![\p{L}\p{N}@.])tripletalk\.app(?![\p{L}\p{N}/])/u,
       href: "/en/",
+    },
+  ],
+  de: [
+    {
+      pattern: new RegExp(
+        `(?<!${letter})Nutzungsbedingungen(?!${letter})`,
+        "u",
+      ),
+      href: "/de/terms/",
+    },
+    {
+      pattern: new RegExp(
+        `(?<!${letter})Datenschutzerklärung(?!${letter})`,
+        "u",
+      ),
+      href: "/de/privacy/",
+    },
+    {
+      pattern: /(?<![\p{L}\p{N}@.])tripletalk\.app(?![\p{L}\p{N}/])/u,
+      href: "/de/",
     },
   ],
 };

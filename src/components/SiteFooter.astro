@@ -1,10 +1,10 @@
 ---
 import { landingContent } from "../lib/landing-content";
-import { pagePath, type SitePage } from "../lib/site-pages";
+import { pagePath, type SiteLanguage, type SitePage } from "../lib/site-pages";
 import CookieConsent from "./CookieConsent.astro";
 
 type Page = SitePage | "notFound";
-type Language = "pl" | "en";
+type Language = SiteLanguage;
 
 interface Props {
   currentPage?: Page;
@@ -34,6 +34,7 @@ const links = [
             data-i18n={link.key}
             data-href-pl={pagePath(link.page, "pl")}
             data-href-en={pagePath(link.page, "en")}
+            data-href-de={pagePath(link.page, "de")}
             aria-current={currentPage === link.page ? "page" : undefined}
           >
             {link.label}

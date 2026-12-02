@@ -10,13 +10,13 @@ const { language } = Astro.props;
 // Each language is shown by how it says hello and a round flag. The flags are drawn as SVG,
 // because Windows does not render flag emoji.
 const greetings = [
-  { code: "en", hello: "Hello", pl: "Angielski", en: "English" },
-  { code: "de", hello: "Hallo", pl: "Niemiecki", en: "German" },
-  { code: "es", hello: "Hola", pl: "Hiszpański", en: "Spanish" },
-  { code: "fr", hello: "Bonjour", pl: "Francuski", en: "French" },
-  { code: "it", hello: "Ciao", pl: "Włoski", en: "Italian" },
-  { code: "pl", hello: "Cześć", pl: "Polski", en: "Polish" },
-  { code: "uk", hello: "Привіт", pl: "Ukraiński", en: "Ukrainian" },
+  { code: "en", hello: "Hello", pl: "Angielski", en: "English", de: "Englisch" },
+  { code: "de", hello: "Hallo", pl: "Niemiecki", en: "German", de: "Deutsch" },
+  { code: "es", hello: "Hola", pl: "Hiszpański", en: "Spanish", de: "Spanisch" },
+  { code: "fr", hello: "Bonjour", pl: "Francuski", en: "French", de: "Französisch" },
+  { code: "it", hello: "Ciao", pl: "Włoski", en: "Italian", de: "Italienisch" },
+  { code: "pl", hello: "Cześć", pl: "Polski", en: "Polish", de: "Polnisch" },
+  { code: "uk", hello: "Привіт", pl: "Ukraiński", en: "Ukrainian", de: "Ukrainisch" },
 ] as const;
 const flags: Record<string, { viewBox: string; shapes: string }> = {
   en: {
@@ -58,6 +58,7 @@ const flags: Record<string, { viewBox: string; shapes: string }> = {
 const listLabel = {
   pl: "Dostępne języki nauki",
   en: "Available learning languages",
+  de: "Verfügbare Lernsprachen",
 }[language];
 ---
 

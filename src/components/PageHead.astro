@@ -1,6 +1,14 @@
 ---
 // <head> content for the subpages: title, description, canonical, hreflang and link previews.
-import { pageUrl, siteLanguages, subPageMeta, type SiteLanguage, type SubPage } from "../lib/site-pages";
+import {
+  defaultLanguage,
+  ogLocales,
+  pageUrl,
+  siteLanguages,
+  subPageMeta,
+  type SiteLanguage,
+  type SubPage,
+} from "../lib/site-pages";
 import SocialMeta from "./SocialMeta.astro";
 
 interface Props {
@@ -23,12 +31,12 @@ const canonical = pageUrl(page, language);
   url={canonical}
   image={`${page}-${language}`}
   imageAlt={meta.imageAlt}
-  locale={language === "pl" ? "pl_PL" : "en_US"}
-  alternateLocale={language === "pl" ? "en_US" : "pl_PL"}
+  locale={ogLocales[language]}
+  alternateLocale={siteLanguages.filter((code) => code !== language).map((code) => ogLocales[code])}
 />
 <title>{meta.title}</title>
 <link rel="canonical" href={canonical} />
 {siteLanguages.map((code) => <link rel="alternate" hreflang={code} href={pageUrl(page, code)} />)}
-<link rel="alternate" hreflang="x-default" href={pageUrl(page, "pl")} />
+<link rel="alternate" hreflang="x-default" href={pageUrl(page, defaultLanguage)} />
 <link rel="icon" href="/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/assets/tripletalk-logo.png" />

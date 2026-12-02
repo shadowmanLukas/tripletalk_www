@@ -1,9 +1,9 @@
 ---
 import { landingContent } from "../lib/landing-content";
-import { pagePath, type SitePage } from "../lib/site-pages";
+import { pagePath, siteLanguages, type SiteLanguage, type SitePage } from "../lib/site-pages";
 
 type Page = SitePage | "notFound";
-type Language = "pl" | "en";
+type Language = SiteLanguage;
 
 interface Props {
   currentPage?: Page;
@@ -12,7 +12,7 @@ interface Props {
 
 const { currentPage = "home", language = "pl" } = Astro.props;
 const isHome = currentPage === "home";
-const homeHref = language === "en" ? "/en/" : "/";
+const homeHref = pagePath("home", language);
 const sectionPrefix = isHome ? "" : homeHref;
 const labels = landingContent[language].navigation;
 const sectionLinks = [
@@ -21,14 +21,15 @@ const sectionLinks = [
   { id: "teachers", key: "navTeachers", label: labels.teachers },
   { id: "premium", key: "navPricing", label: labels.pricing },
 ];
-// Every page except the bilingual 404 has a separate URL per language.
+// Every page except the multilingual 404 has a separate URL per language.
 const switchesByUrl = currentPage !== "notFound";
 const languageHref = (code: Language) =>
   currentPage === "notFound" ? pagePath("home", code) : pagePath(currentPage, code);
-const languages: { code: Language; label: string; href: string }[] = [
-  { code: "pl", label: "PL", href: languageHref("pl") },
-  { code: "en", label: "EN", href: languageHref("en") },
-];
+// Each language is named in itself, so a visitor finds theirs whatever page they are on.
+const languageNames: Record<Language, string> = { pl: "Polski", en: "English", de: "Deutsch" };
+const languages = siteLanguages
+  .map((code) => ({ code, name: languageNames[code], href: languageHref(code) }))
+  .sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <header class="site-header">
@@ -60,26 +61,46 @@ const languages: { code: Language; label: string; href: string }[] = [
       }
 
       <div class="nav-actions">
-        <div class="language-switch" role="group" aria-label={labels.languageLabel}>
-          {
-            languages.map((item) =>
-              switchesByUrl ? (
-                <a
-                  href={item.href}
-                  lang={item.code}
-                  hreflang={item.code}
-                  data-language={item.code}
-                  aria-current={item.code === language ? "true" : undefined}
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <button type="button" lang={item.code} data-language={item.code}>
-                  {item.label}
-                </button>
-              ),
-            )
-          }
+        <div class="language-menu" data-language-menu>
+          <button
+            class="language-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="language-list"
+            aria-label={labels.languageLabel}
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z" />
+            </svg>
+            <span data-language-current>{language.toUpperCase()}</span>
+            <svg class="language-menu-chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <ul class="language-list" id="language-list" role="list">
+            {
+              languages.map((item) => (
+                <li>
+                  {switchesByUrl ? (
+                    <a
+                      href={item.href}
+                      lang={item.code}
+                      hreflang={item.code}
+                      data-language={item.code}
+                      aria-current={item.code === language ? "true" : undefined}
+                    >
+                      {item.name}
+                    </a>
+                  ) : (
+                    <button type="button" lang={item.code} data-language={item.code}>
+                      {item.name}
+                    </button>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
         </div>
       </div>
     </div>
@@ -87,7 +108,14 @@ const languages: { code: Language; label: string; href: string }[] = [
 </header>
 
 <script>
-  import { setPreferredLanguage, type VisitorLanguage } from "../scripts/visitor-language";
+  import {
+    redirectToVisitorLanguage,
+    setPreferredLanguage,
+    type VisitorLanguage,
+  } from "../scripts/visitor-language";
+
+  // Pages with language versions move a first-time visitor to the version for their country.
+  void redirectToVisitorLanguage();
 
   const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
   const navLinks = document.querySelector<HTMLElement>(".nav-links");
@@ -110,12 +138,13 @@ const languages: { code: Language; label: string; href: string }[] = [
     if (event.key === "Escape") setMenuOpen(false);
   });
 
-  // Pages switch language by URL; the bilingual 404 page translates in place, so its buttons
+  // Pages switch language by URL; the multilingual 404 page translates in place, so its buttons
   // remember the choice and ask the page to re-render.
   document.querySelectorAll<HTMLElement>("[data-language]").forEach((control) => {
     control.addEventListener("click", () => {
       const language = control.dataset.language as VisitorLanguage;
       setPreferredLanguage(language);
+      setLanguageMenuOpen(false);
       if (control instanceof HTMLButtonElement) {
         document.dispatchEvent(new CustomEvent("tripletalk:language", { detail: language }));
         setMenuOpen(false);
@@ -123,12 +152,40 @@ const languages: { code: Language; label: string; href: string }[] = [
     });
   });
 
+  // The language menu is a dropdown on wide screens; in the mobile menu the list is always shown.
+  const languageMenu = document.querySelector<HTMLElement>("[data-language-menu]");
+  const languageToggle = languageMenu?.querySelector<HTMLButtonElement>(".language-menu-toggle");
+  function setLanguageMenuOpen(open: boolean) {
+    languageToggle?.setAttribute("aria-expanded", String(open));
+    languageMenu?.classList.toggle("is-open", open);
+  }
+  languageToggle?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setLanguageMenuOpen(languageToggle.getAttribute("aria-expanded") !== "true");
+  });
+  document.addEventListener("click", (event) => {
+    if (languageMenu && !languageMenu.contains(event.target as Node)) setLanguageMenuOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && languageMenu?.classList.contains("is-open")) {
+      setLanguageMenuOpen(false);
+      languageToggle?.focus();
+    }
+  });
+
   // On the 404 page, links to the landing page follow the language the page is shown in.
   const homeLinks = document.querySelectorAll<HTMLAnchorElement>("[data-home-hash]");
   function syncHomeLinks() {
-    const home = document.documentElement.lang === "en" ? "/en/" : "/";
+    const lang = document.documentElement.lang;
+    const home = lang === "en" || lang === "de" ? `/${lang}/` : "/";
     homeLinks.forEach((link) => {
       link.href = `${home}${link.dataset.homeHash ?? ""}`;
+    });
+    const current = document.querySelector("[data-language-current]");
+    if (current) current.textContent = lang.toUpperCase();
+    document.querySelectorAll<HTMLButtonElement>("button[data-language]").forEach((button) => {
+      if (button.dataset.language === lang) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
     });
   }
   if (!document.querySelector("[data-section-link]")) {

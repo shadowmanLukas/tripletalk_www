@@ -1,4 +1,4 @@
-export type LandingLanguage = "pl" | "en";
+export type LandingLanguage = "pl" | "en" | "de";
 
 export const landingSeo = {
   pl: {
@@ -22,6 +22,18 @@ export const landingSeo = {
     imageAlt:
       "TripleTalk: snap a photo and learn the words. App screens with AI flashcards.",
     locale: "en_US",
+  },
+  de: {
+    title:
+      "KI-Karteikarten zum Vokabellernen aus eigenem Material | TripleTalk",
+    description:
+      "Fotografiere eine Lehrbuchseite, und TripleTalk macht daraus Karteikarten mit Übersetzung, Beispielen und Aussprache. Kostenlos für iOS und Android.",
+    shareTitle: "TripleTalk – KI-Karteikarten aus deinem eigenen Material",
+    shareDescription:
+      "Fotografiere eine Lehrbuchseite, und TripleTalk macht daraus Karteikarten mit Übersetzung, Beispielen und Aussprache. Kostenlos für iOS und Android.",
+    imageAlt:
+      "TripleTalk: Foto machen und Vokabeln lernen. App-Bildschirme mit KI-Karteikarten.",
+    locale: "de_DE",
   },
 } as const;
 
@@ -638,6 +650,314 @@ export const landingContent = {
       terms: "Terms of Service",
       guide: "Guide",
       support: "Contact",
+    },
+  },
+  de: {
+    navigation: {
+      label: "Hauptnavigation",
+      brandHome: "TripleTalk Startseite",
+      menuOpen: "Menü öffnen",
+      features: "Über die App",
+      how: "So funktioniert's",
+      teachers: "Für Lehrkräfte",
+      pricing: "Premium",
+      languageLabel: "Sprache der Website",
+    },
+    hero: {
+      eyebrow: "KI-Karteikarten zum Sprachenlernen",
+      title: "Lerne Vokabeln aus deinen eigenen Materialien.",
+      description:
+        "Fotografiere eine Seite aus deinem Lehrbuch oder deinen Notizen. TripleTalk erstellt daraus Karteikarten mit Übersetzung, Beispielen und Aussprache. Lerne am Bildschirm oder hör dir deine Sets im Audiomodus an, auf dem Weg zur Arbeit oder beim Spaziergang.",
+      downloadLabel: "App herunterladen",
+      appStoreLabel: "Laden im App Store",
+      googlePlayLabel: "Jetzt bei Google Play",
+      appStoreCaption: "Laden im",
+      googlePlayCaption: "Jetzt bei",
+      previewLabel: "Vorschau der TripleTalk App",
+      image: "/assets/tripletalk-collections-de.webp",
+      imageAlt:
+        "Bildschirm Sammlungen in TripleTalk mit fertigen Karteikarten-Sets nach Thema und Niveau",
+    },
+    useCases: {
+      eyebrow: "Dein Material. Dein Set.",
+      title: "Aus jedem Material wird dein Lernset.",
+      description:
+        "Du bereitest eine Präsentation vor, planst eine Reise oder lernst für eine Prüfung? Sieh dir an, welche Karteikarten TripleTalk aus deinen Materialien macht.",
+      tabsLabel: "Lernziel wählen",
+      cardEyebrow: "TripleTalk AI erstellt deine Karteikarten",
+      processText: "Dein Material",
+      processFlashcards: "Fertige Karten",
+      items: [
+        {
+          id: "presentation",
+          label: "Präsentation",
+          title: "Entspannt auf Englisch präsentieren",
+          description:
+            "Fotografiere deine Folien oder Stichpunkte. Du übst genau die Wörter, die du brauchst, und sie fehlen dir nicht mitten im Satz.",
+          cards: [
+            { front: "key message", back: "Kernbotschaft" },
+            { front: "conclusion", back: "Fazit" },
+            { front: "audience", back: "Publikum" },
+          ],
+        },
+        {
+          id: "travel",
+          label: "Reisen",
+          title: "Unterwegs gut zurechtkommen",
+          description:
+            "Flughafen, Hotel, Restaurant. Fotografiere eine Seite aus dem Reiseführer und lerne vor der Abfahrt die Wörter, die du wirklich brauchst.",
+          cards: [
+            { front: "reservation", back: "Reservierung" },
+            { front: "boarding pass", back: "Bordkarte" },
+            { front: "check-in", back: "Check-in" },
+          ],
+        },
+        {
+          id: "business",
+          label: "Geschäftstermin",
+          title: "Sicher ins Kundengespräch",
+          description:
+            "Fotografiere die Tagesordnung oder deine Notizen. Du gehst mit dem passenden Wortschatz ins Meeting, statt im Gespräch nach Wörtern zu suchen.",
+          cards: [
+            { front: "agenda", back: "Tagesordnung" },
+            { front: "deadline", back: "Frist" },
+            { front: "follow-up", back: "Nachbereitung" },
+          ],
+        },
+        {
+          id: "studies",
+          label: "Studium",
+          title: "Entspannt durch die Prüfungszeit",
+          description:
+            "Fotografiere deine Vorlesungsnotizen oder eine Seite aus dem Lehrbuch. Die wichtigsten Begriffe warten als Karteikarten auf dich, bereit zur Wiederholung vor der Prüfung.",
+          cards: [
+            { front: "lecture", back: "Vorlesung" },
+            { front: "research", back: "Forschung" },
+            { front: "exam", back: "Prüfung" },
+          ],
+        },
+        {
+          id: "interview",
+          label: "Vorstellungsgespräch",
+          title: "Im Vorstellungsgespräch überzeugen",
+          description:
+            "Fotografiere die Stellenanzeige. Du lernst die Wörter rund um die Stelle und sprichst ohne Zögern über deine Erfahrung.",
+          cards: [
+            { front: "experience", back: "Erfahrung" },
+            { front: "responsibilities", back: "Aufgaben" },
+            { front: "strengths", back: "Stärken" },
+          ],
+        },
+      ],
+    },
+    benefits: {
+      eyebrow: "Warum TripleTalk",
+      title: "Alles, was du zum Vokabellernen brauchst.",
+      description:
+        "Wörter abschreiben, Übersetzungen suchen und Wiederholungen im Blick behalten kostet am meisten Zeit. TripleTalk übernimmt das für dich, und du kannst einfach lernen.",
+      items: [
+        {
+          icon: "camera",
+          title: "Foto statt Abschreiben",
+          description:
+            "Deine Vokabeln stehen im Lehrbuch, in den Notizen oder auf der Speisekarte? Mach ein Foto und hak die Wörter an, die du lernen willst. Den Rest erledigt TripleTalk.",
+        },
+        {
+          icon: "collection",
+          title: "Fertige Sammlungen",
+          description:
+            "Kein eigenes Material? Starte mit einem fertigen Set, zum Beispiel Reisewortschatz, Verben oder Vokabeln für Behördengänge.",
+        },
+        {
+          icon: "headphones",
+          title: "Lernen durch Zuhören",
+          description:
+            "Du hast nicht immer Zeit, dich mit dem Handy hinzusetzen. Spiel ein Set wie einen Podcast ab und wiederhole Wörter beim Spazierengehen, auf dem Rad oder beim Training.",
+        },
+        {
+          icon: "languages",
+          title: "Zwei Lernsprachen",
+          description:
+            "Du willst zwei Sprachen gleichzeitig lernen? Genau dafür ist TripleTalk gemacht. Wiederhole beide Sprachen in einer Sitzung, statt für jede extra Zeit einzuplanen.",
+        },
+        {
+          icon: "repeat",
+          title: "Wiederholung im richtigen Moment",
+          description:
+            "Du musst dir nicht merken, was du wann wiederholen sollst. Unser Algorithmus kümmert sich darum und bringt jedes Wort genau dann zurück, wenn du es zu vergessen beginnst.",
+        },
+        {
+          icon: "voice",
+          title: "Aussprache und Beispiele",
+          description:
+            "Du hörst jedes Wort mit natürlicher Stimme und siehst es in einem echten Satz. So merkst du es dir leichter und kannst es im Gespräch benutzen.",
+        },
+      ],
+    },
+    how: {
+      eyebrow: "So funktioniert's",
+      title: "Vom Material zum Lernen in drei einfachen Schritten.",
+      description:
+        "Du musst nichts abschreiben und nichts im Wörterbuch nachschlagen. Deine ersten Karteikarten sind in wenigen Minuten fertig.",
+      steps: [
+        {
+          number: "01",
+          title: "Material hinzufügen",
+          description:
+            "Fotografiere eine Seite aus dem Lehrbuch oder tippe ein Wort ein, das du lernen willst.",
+        },
+        {
+          number: "02",
+          title: "TripleTalk erstellt die Karten",
+          description:
+            "Kurz darauf hat jedes Wort eine Übersetzung, einen Beispielsatz und eine Aufnahme der Aussprache.",
+        },
+        {
+          number: "03",
+          title: "Lerne, wann du willst",
+          description:
+            "Eine kurze Sitzung beim Kaffee oder ein Hör-Set beim Spaziergang. TripleTalk zeigt dir, was du wiederholen solltest.",
+        },
+      ],
+    },
+    preview: {
+      eyebrow: "App-Vorschau",
+      title: "So hilft dir TripleTalk beim Lernen.",
+      description:
+        "So sieht Lernen mit TripleTalk aus. Vom Foto eines beliebigen Textes bis zur ersten Wiederholung sind es nur wenige Augenblicke.",
+      listLabel: "Screenshots der TripleTalk App",
+      items: [
+        {
+          image: "/assets/tripletalk-word-selection-de.webp",
+          imageAlt:
+            "Wortauswahl in TripleTalk mit der Zahl der gefundenen Wörter und einer Liste zum Anhaken",
+          title: "Wörter aus dem Foto auswählen",
+          description:
+            "TripleTalk AI findet die Wörter im Text, und du hakst die an, die du lernen willst.",
+        },
+        {
+          image: "/assets/tripletalk-review-session-de.webp",
+          imageAlt:
+            "Lernsitzung in TripleTalk mit einer Karteikarte, Beispielsätzen und Bewertungsknöpfen",
+          title: "Im richtigen Moment wiederholen",
+          description:
+            "Bewerte, wie gut du ein Wort kennst, und die App plant die nächste Wiederholung für dich.",
+        },
+        {
+          image: "/assets/tripletalk-dashboard-de.webp",
+          imageAlt:
+            "TripleTalk Dashboard mit Lernserie, Tagesziel und dem Fortschritt dieser Woche",
+          title: "Behalte deinen Fortschritt im Blick",
+          description:
+            "Jeder Lerntag bringt dich deinem Ziel näher. Sieh zu, wie dein Wissen wächst, und bleib länger motiviert.",
+        },
+      ],
+    },
+    school: {
+      eyebrow: "Für Lehrkräfte",
+      title: "Bereite Lektionen für deine Schüler vor.",
+      description:
+        "Du unterrichtest an einer Schule, gibst Nachhilfe oder leitest Sprachkurse? Im Bereich Schule bereitest du Lektionen für deine Schüler vor, und sie lernen damit auf ihrem eigenen Handy, wann immer sie wollen.",
+      points: [
+        "Erstelle eine Klasse und lade deine Schüler ein",
+        "Bereite eine Lektion vor und teile sie für einen gewählten Zeitraum mit der Klasse",
+        "Sieh dir die Lernstatistiken deiner Klassen an",
+        "Schüler sparen Zeit und lernen mit fertigen Materialien",
+      ],
+      linkLabel: "So funktioniert die Schule",
+      linkHref: "/de/guide/#de-10-schule-lernen-in-der-klasse",
+      imageAlt:
+        "Klassenansicht in TripleTalk mit aktiven und geplanten Lektionen für Schüler",
+      statsImageAlt:
+        "Lektionsstatistik in TripleTalk mit der Verteilung der Klassenergebnisse und den am besten und am schwächsten gekannten Karten",
+    },
+    pricing: {
+      eyebrow: "Kostenlos und Premium",
+      title: "Starte kostenlos.",
+      description:
+        "Zum Start schenken wir dir eine Premium-Testphase und TripleTalk AI-Karteikarten. Probier alles aus und entscheide dann, was du wirklich brauchst.",
+      plans: [
+        {
+          name: "Kostenloses Konto",
+          price: "0 €",
+          priceNote: "für immer",
+          badge: "",
+          description: "Alles, was du für den Start brauchst.",
+          features: [
+            "Karteikarten mit TripleTalk AI, sogar aus Handschrift*",
+            "Übersetzung, Beispielsatz und Aussprache auf jeder Karte",
+            "Eigene Sets mit bis zu 400 Karten",
+            "Übersetzungen in alle Sprachen der App",
+            "Ausgereiftes, bewährtes Wiederholungssystem",
+            "Verbformen und kostenlose Sammlungen",
+            "Erinnerungen ans Wiederholen",
+            "Schülerrolle in der Schule",
+          ],
+          note: "* Ein Paket mit AI-Karteikarten reicht, ohne Abo.",
+          featured: false,
+        },
+        {
+          name: "Premium",
+          price: "Pläne, die zu dir passen",
+          priceNote: "",
+          badge: "Am meisten drin",
+          description: "Für alle, die mehr wollen.",
+          features: [
+            "Alles aus dem kostenlosen Konto, dazu:",
+            "Zwei Sprachen gleichzeitig lernen",
+            "Viel mehr Platz für deine Sets",
+            "Fertige Premium-Sammlungen, sofort lernbereit",
+            "Sets im Hintergrund anhören",
+            "Erinnerungen zu jeder Wiederholungszeit und an deine Serie",
+            "Rolle als Lehrkraft in der Schule",
+          ],
+          note: "Monats-, Quartals- oder Jahresplan. Den Preis siehst du im App Store oder bei Google Play.",
+          featured: true,
+        },
+      ],
+    },
+    faq: {
+      eyebrow: "Fragen",
+      title: "Häufige Fragen",
+      items: [
+        {
+          question: "Ist TripleTalk kostenlos?",
+          answer:
+            "Ja. Mit dem kostenlosen Konto erstellst du eigene Sets, lernst eine Sprache und nutzt Wiederholungen, Erinnerungen und kostenlose Sammlungen. Zum Start bekommst du außerdem AI-Karteikarten und eine Premium-Testphase geschenkt.",
+        },
+        {
+          question: "Woher kommen die Übersetzungen und Aufnahmen?",
+          answer:
+            "TripleTalk AI erstellt sie. Du kannst jede Karte danach ansehen und korrigieren und die Beispielsätze an deine Interessen anpassen.",
+        },
+        {
+          question: "Kann ich TripleTalk auf mehreren Geräten nutzen?",
+          answer:
+            "Ja. Melde dich mit demselben Konto an, und deine Sets, dein Fortschritt und deine Einstellungen sind auf Handy und Tablet gleich.",
+        },
+        {
+          question: "Was passiert mit den Fotos, die ich hinzufüge?",
+          answer:
+            "Sie dienen nur dazu, Karteikarten zu erstellen. Wir löschen sie zusammen mit dem Set oder deinem Konto.",
+        },
+      ],
+      moreLabel: "Weitere Antworten findest du in der Anleitung",
+      contactTitle: "Deine Frage ist nicht dabei?",
+      contactText: "Schreib uns, wir helfen gern.",
+      contactLabel: "Kontakt aufnehmen",
+    },
+    download: {
+      eyebrow: "Download",
+      title: "Lerne den Wortschatz, den du wirklich brauchst.",
+      description:
+        "Lade TripleTalk kostenlos herunter und erstelle noch heute deine ersten Karteikarten aus deinem eigenen Material.",
+    },
+    footer: {
+      navigationLabel: "Fußzeilennavigation",
+      privacy: "Datenschutz",
+      terms: "Nutzungsbedingungen",
+      guide: "Anleitung",
+      support: "Kontakt",
     },
   },
 } as const;

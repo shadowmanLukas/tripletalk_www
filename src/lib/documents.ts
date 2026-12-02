@@ -1,7 +1,10 @@
+import * as guideDe from "../documents/guide/guide.de.md";
 import * as guideEn from "../documents/guide/guide.en.md";
 import * as guidePl from "../documents/guide/guide.pl.md";
+import * as privacyDe from "../documents/legal/privacy.de.md";
 import * as privacyEn from "../documents/legal/privacy.en.md";
 import * as privacyPl from "../documents/legal/privacy.pl.md";
+import * as termsDe from "../documents/legal/terms.de.md";
 import * as termsEn from "../documents/legal/terms.en.md";
 import * as termsPl from "../documents/legal/terms.pl.md";
 import { companyDetails } from "./company";
@@ -24,9 +27,9 @@ import {
 type CompiledMarkdown = { compiledContent: () => string | Promise<string> };
 
 const sources = {
-  terms: { pl: termsPl, en: termsEn },
-  privacy: { pl: privacyPl, en: privacyEn },
-  guide: { pl: guidePl, en: guideEn },
+  terms: { pl: termsPl, en: termsEn, de: termsDe },
+  privacy: { pl: privacyPl, en: privacyEn, de: privacyDe },
+  guide: { pl: guidePl, en: guideEn, de: guideDe },
 } satisfies Record<string, Record<DocumentLanguage, CompiledMarkdown>>;
 
 async function compiled(

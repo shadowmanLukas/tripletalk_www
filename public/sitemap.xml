@@ -4,60 +4,105 @@
     <loc>https://tripletalk.app/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/" />
   </url>
   <url>
     <loc>https://tripletalk.app/en/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/" />
+  </url>
+  <url>
+    <loc>https://tripletalk.app/de/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/" />
   </url>
   <url>
     <loc>https://tripletalk.app/guide/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/guide/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/guide/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/guide/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/guide/" />
   </url>
   <url>
     <loc>https://tripletalk.app/en/guide/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/guide/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/guide/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/guide/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/guide/" />
+  </url>
+  <url>
+    <loc>https://tripletalk.app/de/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/guide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/guide/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/guide/" />
   </url>
   <url>
     <loc>https://tripletalk.app/support/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/support/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/support/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/support/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/support/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/support/" />
   </url>
   <url>
     <loc>https://tripletalk.app/en/support/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/support/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/support/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/support/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/support/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/support/" />
+  </url>
+  <url>
+    <loc>https://tripletalk.app/de/support/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/support/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/support/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/support/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/support/" />
   </url>
   <url>
     <loc>https://tripletalk.app/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/privacy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/privacy/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/privacy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/privacy/" />
   </url>
   <url>
     <loc>https://tripletalk.app/en/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/privacy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/privacy/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/privacy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://tripletalk.app/de/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/privacy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/privacy/" />
   </url>
   <url>
     <loc>https://tripletalk.app/terms/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/terms/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/terms/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/terms/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/terms/" />
   </url>
   <url>
     <loc>https://tripletalk.app/en/terms/</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/terms/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/terms/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/terms/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/terms/" />
+  </url>
+  <url>
+    <loc>https://tripletalk.app/de/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://tripletalk.app/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tripletalk.app/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tripletalk.app/de/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tripletalk.app/en/terms/" />
   </url>
 </urlset>
