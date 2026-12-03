@@ -6,6 +6,9 @@ interface Props {
   appStoreCaption: string;
   googlePlayCaption: string;
   language: "pl" | "en" | "de";
+  /** Campaign links override the website's own tracked links (used by /get). */
+  appStoreUrl?: string;
+  googlePlayUrl?: string;
 }
 
 const {
@@ -15,6 +18,8 @@ const {
   appStoreCaption,
   googlePlayCaption,
   language,
+  appStoreUrl: appStoreOverride,
+  googlePlayUrl: googlePlayOverride,
 } = Astro.props;
 
 // On Android this https link opens the listing in the Play Store app, and the
@@ -23,8 +28,11 @@ const {
 // to the visitor's own storefront, and ct=website shows up under Acquisition >
 // Campaigns in App Analytics.
 const appStoreUrl =
+  appStoreOverride ??
   "https://apps.apple.com/app/apple-store/id6785264376?pt=128482616&ct=website&mt=8";
-const googlePlayUrl = `https://play.google.com/store/apps/details?id=com.craftapp.tripletalk&hl=${language}&referrer=utm_source%3Dtripletalk.app%26utm_medium%3Dwebsite`;
+const googlePlayUrl =
+  googlePlayOverride ??
+  `https://play.google.com/store/apps/details?id=com.craftapp.tripletalk&hl=${language}&referrer=utm_source%3Dtripletalk.app%26utm_medium%3Dwebsite`;
 ---
 
 <div class="store-actions" aria-label={label}>

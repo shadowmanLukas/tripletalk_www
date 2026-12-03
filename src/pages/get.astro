@@ -1,0 +1,90 @@
+---
+// Campaign link: /get?s=<source>&c=<campaign>[&m=<medium>]
+// Phones go straight to their store with the campaign tag (src/scripts/store-redirect.ts);
+// other devices see both store buttons. Not indexed and not in the sitemap.
+import "../styles/global.css";
+import StoreButtons from "../components/StoreButtons.astro";
+import { DEFAULT_MEDIUM, DEFAULT_SOURCE, storeLinks } from "../lib/store-redirect";
+
+const fallback = storeLinks(DEFAULT_SOURCE, DEFAULT_MEDIUM, null);
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>TripleTalk – pobierz aplikację</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/tripletalk-logo.png" />
+  </head>
+  <body class="support-body">
+    <main class="get-page" data-store-redirect>
+      <img src="/assets/tripletalk-logo-96.webp" alt="" width="96" height="96" class="get-logo" />
+      <h1>TripleTalk</h1>
+      <p class="get-status">Otwieramy sklep z aplikacją…</p>
+      <p class="get-hint">Jeśli nic się nie dzieje, wybierz swój sklep:</p>
+      <p class="get-choose">Wybierz swój sklep i pobierz aplikację:</p>
+      <StoreButtons
+        label="Pobierz aplikację TripleTalk"
+        appStoreLabel="Pobierz TripleTalk w App Store"
+        googlePlayLabel="Pobierz TripleTalk z Google Play"
+        appStoreCaption="Pobierz w"
+        googlePlayCaption="Pobierz z"
+        language="pl"
+        appStoreUrl={fallback.appStore}
+        googlePlayUrl={fallback.googlePlay}
+      />
+      <a class="get-home" href="/">tripletalk.app</a>
+    </main>
+    <script>
+      import "../scripts/store-redirect";
+    </script>
+  </body>
+</html>
+
+<style>
+  .get-page {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    text-align: center;
+  }
+  .get-logo {
+    border-radius: 22px;
+  }
+  .get-page h1 {
+    margin: 16px 0 0;
+    font-size: 2rem;
+  }
+  .get-status {
+    margin: 12px 0 0;
+    font-size: 1.1rem;
+  }
+  .get-choose,
+  [data-state="choose"] .get-status,
+  [data-state="choose"] .get-hint {
+    display: none;
+  }
+  [data-state="choose"] .get-choose {
+    display: block;
+    margin: 16px 0 0;
+    font-size: 1.1rem;
+  }
+  .get-hint {
+    margin: 24px 0 0;
+    color: var(--text-muted);
+  }
+  .get-page :global(.store-actions) {
+    margin-top: 16px;
+  }
+  .get-home {
+    margin-top: 28px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+</style>

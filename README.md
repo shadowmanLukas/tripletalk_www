@@ -17,6 +17,16 @@ Statyczna strona Astro dla `tripletalk.app`, wraz ze statycznym panelem administ
 
 Node.js jest wymagany wyłącznie podczas instalacji zależności, testów i statycznego builda.
 
+## Link kampanii `/get`
+
+`https://tripletalk.app/get?s=<źródło>&c=<kampania>[&m=<typ>]` to jeden link do reklam i kampanii. iPhone i iPad trafiają od razu do App Store, Android do Google Play, a komputer widzi oba przyciski. Przykład: `/get?s=tiktok&c=weekend_1204`.
+
+- App Store dostaje `ct=<s>_<c>` (App Store Connect → App Analytics → Acquisition → Campaigns, maks. 40 znaków).
+- Google Play dostaje `referrer=utm_source=<s>&utm_medium=<m>&utm_campaign=<c>` (Play Console i GA4/Firebase jako źródło pierwszego użytkownika).
+- Domyślnie `s=link`, `m=paid`, a bez `c` kampania nazywa się jak źródło. Parametry są oczyszczane do `[a-z0-9_-]`, maks. 30 znaków.
+- Pełny opis i przykłady: `docs/link-kampanii.md`.
+- Logika: `src/lib/store-redirect.ts` (testy w `test/store-redirect.test.ts`), skrypt `src/scripts/store-redirect.ts`, strona `src/pages/get.astro`. Strona ma `noindex` i `no-store` (`public/_headers`) i nie jest w `sitemap.xml`.
+
 ## Regulamin, Polityka Prywatności i instrukcja
 
 Treść `/terms/`, `/privacy/` i instrukcji na `/guide/` (oraz ich wersji pod `/en/` i `/de/`) to niezmienione kopie plików z repo aplikacji (`../tripletalk`, gałąź `main`):
