@@ -379,6 +379,8 @@ function initializePanel(): void {
     for (const item of navigationItems) {
       if (item.dataset.adminView === view) {
         item.setAttribute("aria-current", "page");
+        // On phones the menu is a horizontal strip; keep the tab in view.
+        item.scrollIntoView?.({ block: "nearest", inline: "nearest" });
       } else {
         item.removeAttribute("aria-current");
       }

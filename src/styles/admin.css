@@ -165,6 +165,14 @@ html {
 .admin-header .brand > span {
   gap: 0;
 }
+/* "Admin" follows "TripleTalk"; keep "Talk" in the accent color. */
+.admin-header .brand span span:nth-child(2) {
+  color: var(--admin-accent);
+}
+.admin-header .brand span span.brand-suffix {
+  margin-left: 0.3em;
+  color: var(--admin-text);
+}
 .admin-workspace {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -675,8 +683,11 @@ input:focus {
     font-size: 1rem;
   }
   .admin-header .brand img {
-    width: 40px;
-    height: 40px;
+    width: 32px;
+    height: 32px;
+  }
+  .admin-header .brand {
+    gap: 8px;
   }
   .admin-workspace {
     display: block;
