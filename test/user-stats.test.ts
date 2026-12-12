@@ -3,9 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   AUTH_PROVIDERS,
   PREMIUM_SOURCES,
-  countActiveLearners,
   mapPremiumSummary,
-  learningDayWindow,
   deriveUserTotals,
   summarizeUserCreatedLessons,
 } from "../src/lib/user-stats";
@@ -27,7 +25,6 @@ import { renderUserTotals } from "../src/scripts/user-stats";
 
 const snapshot = {
   users: 10,
-  activeLearners: { last7: 4, last30: 6 },
   premium: 3,
   premiumBySource: { trial: 2, apple: 1, google: 0 },
   authProviders: { "google.com": 5, "apple.com": 2, password: 2 },
@@ -50,9 +47,6 @@ describe("user statistics", () => {
     expect(totals).toMatchObject({
       lessons: 7,
       flashcards: 382,
-      active7: 4,
-      active30: 6,
-      active7Share: 0.4,
       premiumShare: 0.3,
     });
     expect(totals.flashcardsPerLesson).toBeCloseTo(54.57, 2);
@@ -81,13 +75,10 @@ describe("user statistics", () => {
     const totals = deriveUserTotals({
       ...snapshot,
       users: 0,
-      activeLearners: { last7: 2, last30: 2 },
       commonLessons: { lessons: 20, flashcards: 9999 },
     });
     expect(totals).toMatchObject({
       users: 0,
-      active7: 0,
-      active7Share: null,
       lessons: 0,
       flashcards: 0,
       premiumShare: null,
@@ -127,47 +118,6 @@ describe("user statistics", () => {
     expect(utcDayStart("2026-10-01").toISOString()).toBe(
       "2026-10-01T00:00:00.000Z",
     );
-  });
-
-  it("matches learning days by the user's local date", () => {
-    const window = learningDayWindow("2026-10-01");
-    expect(window.start.toISOString()).toBe("2026-09-30T12:00:00.000Z");
-    expect(window.end.toISOString()).toBe("2026-10-01T12:00:00.000Z");
-    // Local midnight of 1 October in Warsaw (UTC+2) and New York (UTC−4).
-    const warsaw = new Date("2026-09-30T22:00:00Z");
-    const newYork = new Date("2026-10-01T04:00:00Z");
-    for (const date of [warsaw, newYork]) {
-      expect(date >= window.start && date < window.end).toBe(true);
-    }
-  });
-
-  it("counts distinct active learners in the last 7 and 30 days", () => {
-    const day = (dayKey: string) => new Date(`${dayKey}T00:00:00Z`);
-    expect(
-      countActiveLearners(
-        [
-          { uid: "a", date: day("2026-10-01") },
-          { uid: "a", date: day("2026-09-30") },
-          { uid: "b", date: day("2026-09-25") },
-          { uid: "c", date: day("2026-09-24") },
-          { uid: "d", date: day("2026-09-02") },
-          { uid: "e", date: day("2026-09-01") },
-        ],
-        "2026-10-01",
-      ),
-    ).toEqual({ last7: 2, last30: 4 });
-  });
-
-  it("shows activity as unavailable without learning data", () => {
-    const container = document.createElement("div");
-    const value = document.createElement("span");
-    value.dataset.userTotal = "active-7-share";
-    container.append(value);
-    renderUserTotals(
-      container,
-      deriveUserTotals({ ...snapshot, activeLearners: null }),
-    );
-    expect(value.textContent).toBe("Activity data unavailable");
   });
 
   it("renders totals and breakdown rows as text", () => {

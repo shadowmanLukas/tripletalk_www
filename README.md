@@ -100,6 +100,8 @@ Do zastosowania (wygenerowany na `tripletalk` `main` z 2026-10-18):
 
 5. [firebase-rules/admin-lesson-flashcard-sum.indexes.patch](firebase-rules/admin-lesson-flashcard-sum.indexes.patch) (indeksy) dodaje indeks collection group dla `lessons.flashcardCount` (z zachowaniem domyślnych indeksów kolekcji) i indeks złożony collection group `createdFromCommonCollection` + `flashcardCount`. Bez nich User Stats nie może zsumować fiszek zapytaniem `sum()` i liczy lekcje, czytając każdy dokument lekcji (komunikat „Lessons were counted by reading every lesson document…”).
 
+6. [firebase-rules/admin-learning-stats.rules.patch](firebase-rules/admin-learning-stats.rules.patch) (reguły, wygenerowany na `tripletalk` `main` `1b5c6af0` z 2026-12-12) pozwala adminowi czytać `users/*/private/monetization` (plan: Google Play, App Store, Trial, Reward, Free) i `users/*/devices` (platforma i wersja aplikacji) w zakładce Learning Stats. Inne dokumenty `private` (np. `aiUsage`) pozostają tylko dla właściciela, a zapis i odczyt `collectionGroup("devices")` dalej są zablokowane. Uwaga: reguły nie ograniczają pól, więc admin widzi cały dokument `monetization`, łącznie z identyfikatorami zakupów; panel czyta go wyłącznie dla wyświetlanych top użytkowników i pokazuje tylko plan. Testy reguł: 83/83. **Zastosowany w `tripletalk` `main` (commit `f0f7d717`) i wdrożony 2026-12-12 — nie nakładaj ponownie.**
+
 Sprawdzenie i zastosowanie, z katalogu `tripletalk_www`:
 
 ```bash
@@ -110,7 +112,7 @@ git -C ../tripletalk apply --check ../tripletalk_www/firebase-rules/admin-lesson
 git -C ../tripletalk apply ../tripletalk_www/firebase-rules/admin-lesson-flashcard-sum.indexes.patch
 ```
 
-Testy reguł (patche 1–3 dodały je do `rules-tests/admin-panel.rules.test.js`; patch 5 zmienia tylko indeksy):
+Testy reguł (patche 1–3 i 6 dodają je do `rules-tests/admin-panel.rules.test.js`; patch 5 zmienia tylko indeksy):
 
 ```bash
 cd ../tripletalk/rules-tests && npm test
@@ -141,6 +143,8 @@ Zmiana Firestore pozwala administratorowi czytać i usuwać feedback oraz aktual
 Osobny patch statystyk pozwala administratorowi wyłącznie odczytywać dokumenty `users` i `users/*/lessons`. Panel używa ich do agregatów liczbowych; prywatne podkolekcje użytkowników i operacje zapisu pozostają niedostępne.
 
 Uzupełniający patch collection group zezwala administratorowi na odczyt zapytań `collectionGroup("lessons")`, których panel używa do zsumowania liczby lekcji i pól `flashcardCount`.
+
+Zakładka Learning Stats (`#learning-stats`) czyta dni nauki z ostatnich 35 dni (`collectionGroup("learningStats")`, ten sam indeks i reguła co User Stats), profile uczących się i kont z ostatnich 4 tygodni (`users`) oraz `statistics/premium`. Pokazuje uczących się dziś i w okresie 7/14/30 dni, regularnych (4+ dni nauki w okresie), odsetek dni z celem dziennym, karty na dzień nauki, wykres uczących się według liczby kart (1–19, 20–29, 30+), top 20 uczących się z paskiem dni, serią, planem i oznaczeniem „Idle” (brak nauki od 2+ dni) oraz tygodniowe kohorty nowych kont. Dni to lokalne daty użytkownika, konta liczone są wg daty w Polsce. Konta testowe właściciela są pomijane (lista w `src/lib/learning-stats.ts`, `isInternalTester`); po wyczyszczeniu konta testowego dopisz tam jego nowy uid. Plan i urządzenie wymagają patcha 6 (wdrożony); bez niego tabela pokazuje „—” w kolumnie planu, platformę bierze z dokumentu użytkownika i wyświetla nazwę brakującego patcha.
 
 Indeks `lessons.createdFromCommonCollection` pozwala User Stats liczyć lekcje i fiszki zapytaniami agregującymi (`count()`/`sum()`) zamiast pobierać każdą lekcję. Bez niego panel działa dalej, ale czyta wszystkie dokumenty lekcji i pokazuje o tym informację. Bez reguły lub indeksu dla `learningStats` kafelki aktywności pokazują „Activity data unavailable” z nazwą brakującego patcha, a reszta zakładki działa normalnie.
 

@@ -44,6 +44,7 @@ import { createFunctionStatsView } from "./function-stats";
 import { createSchoolStatsView } from "./school-stats";
 import { createAppCheckStatsView } from "./app-check-stats";
 import { createUserStatsView } from "./user-stats";
+import { createLearningStatsView } from "./learning-stats";
 
 const PAGE_SIZE = 50;
 const DATE_FORMAT = new Intl.DateTimeFormat("pl-PL", {
@@ -289,6 +290,9 @@ async function verifyAdministrator(user: User): Promise<boolean> {
   return hasAdminClaim(token.claims);
 }
 
+/** The tab shown when the panel is entered. */
+export const START_VIEW = "app-feedback";
+
 function initializePanel(): void {
   initializeAdminTheme(
     document.querySelector<HTMLButtonElement>("#theme-toggle"),
@@ -311,6 +315,12 @@ function initializePanel(): void {
   let items: FeedbackRecord[] = [];
   const userStats = createUserStatsView(
     document.querySelector<HTMLElement>('[data-admin-section="user-stats"]')!,
+    () => Boolean(currentAdmin),
+  );
+  const learningStats = createLearningStatsView(
+    document.querySelector<HTMLElement>(
+      '[data-admin-section="learning-stats"]',
+    )!,
     () => Boolean(currentAdmin),
   );
   const schoolStats = createSchoolStatsView(
@@ -342,6 +352,7 @@ function initializePanel(): void {
   );
   const loadView = (view: string) => {
     if (view === "user-stats") return userStats.load();
+    if (view === "learning-stats") return learningStats.load();
     if (view === "school-stats") return schoolStats.load();
     if (view === "functions-stats") {
       // Limits & errors sits at the bottom of Functions Stats, same range.
@@ -382,7 +393,19 @@ function initializePanel(): void {
   window.addEventListener("hashchange", () => {
     void loadView(showSection(window.location.hash.slice(1)));
   });
-  showSection(window.location.hash.slice(1));
+  // Entering the panel (page load or sign-in) always opens App Feedback,
+  // whatever tab the address still names; tabs are switched from the menu.
+  const showStartSection = (): string => {
+    if (window.location.hash !== `#${START_VIEW}`) {
+      history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${window.location.search}#${START_VIEW}`,
+      );
+    }
+    return showSection(START_VIEW);
+  };
+  showStartSection();
 
   const showLogin = (error?: string) => {
     authLoading.hidden = true;
@@ -580,6 +603,7 @@ function initializePanel(): void {
         items = [];
         cursor = null;
         userStats.reset();
+        learningStats.reset();
         schoolStats.reset();
         functionStats.reset();
         aiOutcomeStats.reset();
@@ -595,9 +619,8 @@ function initializePanel(): void {
         }
         currentAdmin = user;
         showPanel();
-        const view = showSection(window.location.hash.slice(1));
-        if (view === "app-feedback") await load(false);
-        else await loadView(view);
+        showStartSection();
+        await load(false);
       } catch {
         await signOut(auth);
         showLogin("Unable to verify administrator access.");

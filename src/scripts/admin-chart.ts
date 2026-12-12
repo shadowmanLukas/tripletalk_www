@@ -107,6 +107,8 @@ export function renderUsageChart(
   series: string[],
   format: (value: number) => string,
   line?: ChartLine,
+  /** How day keys are labelled; Learning Stats uses local days. */
+  zone = "UTC",
 ): void {
   const maximum = Math.max(
     ...days.map((day) => day.total),
@@ -125,8 +127,8 @@ export function renderUsageChart(
       column.setAttribute(
         "aria-label",
         !day.aggregated && !day.live
-          ? `${day.dayKey} UTC: no data`
-          : `${day.dayKey} UTC${day.live ? " (incomplete day)" : ""}: ${format(day.total)}${day.unpriced ? " plus usage without price" : ""}${line && line.values[index] !== null ? `, ${line.label}: ${format(line.values[index] ?? 0)}` : ""}`,
+          ? `${day.dayKey} ${zone}: no data`
+          : `${day.dayKey} ${zone}${day.live ? " (incomplete day)" : ""}: ${format(day.total)}${day.unpriced ? " plus usage without price" : ""}${line && line.values[index] !== null ? `, ${line.label}: ${format(line.values[index] ?? 0)}` : ""}`,
       );
       const stack = element("div", "stats-chart-stack");
       stack.style.height = maximum ? `${(day.total / maximum) * 100}%` : "0";
@@ -164,8 +166,11 @@ export function renderChartTooltip(
   format: (value: number) => string,
   label?: (name: string) => string,
   extra?: string,
+  zone = "UTC",
 ): void {
-  const nodes: Node[] = [element("strong", undefined, `${day.dayKey} UTC`)];
+  const nodes: Node[] = [
+    element("strong", undefined, `${day.dayKey}${zone ? ` ${zone}` : ""}`),
+  ];
   if (day.live) nodes.push(element("span", "stats-tag", "Incomplete day"));
   else if (!day.aggregated) nodes.push(element("span", "stats-tag", "No data"));
   if (day.segments.length > 1 || series.length > 1) {

@@ -1336,3 +1336,52 @@ input:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* Learning Stats */
+.ls-table-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ls-strip {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+.ls-strip span {
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--admin-surface-sunken);
+}
+.ls-strip span.is-learned {
+  background: var(--series-1);
+}
+.ls-strip span.is-goal {
+  background: var(--series-3);
+}
+.ls-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ls-platform {
+  display: inline-block;
+  min-width: 52px;
+  border-radius: 6px;
+  padding: 2px 6px;
+  background: var(--admin-surface-sunken);
+  color: var(--admin-text-secondary);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-align: center;
+}
+.ls-plan-paid {
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+}
+.ls-table td.is-dim {
+  color: var(--admin-text-subtle);
+}

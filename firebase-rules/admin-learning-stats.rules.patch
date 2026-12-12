@@ -1,0 +1,73 @@
+diff --git a/firestore.rules b/firestore.rules
+index 3cd0f8b0..e2c0095c 100644
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -234,8 +234,11 @@ service cloud.firestore {
+         !changesProtectedMonetizationFields();
+       allow delete: if false;
+ 
++      // The admin panel (Learning Stats) reads the entitlement of its top
++      // learners to show their plan; other private documents stay owner-only.
+       match /private/{documentId} {
+-        allow read: if owns(userId);
++        allow read: if owns(userId) ||
++          (isAdmin() && documentId == 'monetization');
+         allow write: if false;
+       }
+ 
+@@ -246,8 +249,9 @@ service cloud.firestore {
+ 
+       // Signed-in devices; only registerDevice and signOutDevice write them,
+       // so a client cannot skip the per-account device limit.
++      // The admin panel reads them for the platform and app version.
+       match /devices/{deviceKey} {
+-        allow read: if owns(userId);
++        allow read: if owns(userId) || isAdmin();
+         allow write: if false;
+       }
+ 
+diff --git a/rules-tests/admin-panel.rules.test.js b/rules-tests/admin-panel.rules.test.js
+index 8a0d023a..ec9287f0 100644
+--- a/rules-tests/admin-panel.rules.test.js
++++ b/rules-tests/admin-panel.rules.test.js
+@@ -102,6 +102,40 @@ describe("learning activity", () => {
+   });
+ });
+ 
++describe("Learning Stats", () => {
++  beforeEach(async () => {
++    await seed({
++      "users/user2/private/monetization": {premiumSource: "google"},
++      "users/user2/private/aiUsage": {count: 3},
++      "users/user2/devices/device1": {platform: "android", appVersion: "1.0.11"},
++    });
++  });
++
++  it("an admin reads a user's entitlement and devices", async () => {
++    await assertSucceeds(
++        getDoc(doc(admin(), "users/user2/private/monetization")));
++    await assertSucceeds(getDocs(collection(admin(), "users/user2/devices")));
++  });
++
++  it("an admin still cannot read other private documents", async () => {
++    await assertFails(getDoc(doc(admin(), "users/user2/private/aiUsage")));
++  });
++
++  it("an admin cannot change entitlements or devices", async () => {
++    await assertFails(setDoc(
++        doc(admin(), "users/user2/private/monetization"),
++        {premiumSource: "apple"}));
++    await assertFails(setDoc(
++        doc(admin(), "users/user2/devices/device1"), {platform: "ios"}));
++  });
++
++  it("other users still cannot read them", async () => {
++    await assertFails(getDoc(doc(user(), "users/user2/private/monetization")));
++    await assertFails(getDocs(collection(user(), "users/user2/devices")));
++    await assertFails(getDocs(collectionGroup(admin(), "devices")));
++  });
++});
++
+ describe("School", () => {
+   const counted = [
+     "schoolUsers",

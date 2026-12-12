@@ -151,6 +151,18 @@ import "../styles/admin.css";
               </svg>
               <span>User Stats</span>
             </a>
+            <a
+              class="admin-nav-item"
+              href="#learning-stats"
+              data-admin-view="learning-stats"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5v-15Zm16 0A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5v-15ZM7 8h1m-1 3h2"
+                ></path>
+              </svg>
+              <span>Learning Stats</span>
+            </a>
           </nav>
         </aside>
 
@@ -235,7 +247,7 @@ import "../styles/admin.css";
             <div id="us-content" hidden>
               <div id="us-totals">
                 <h2 class="stats-section-title">Users now</h2>
-                <div class="statistics-grid stats-summary">
+                <div class="statistics-grid stats-summary stats-summary-auto">
                   <article class="statistic-card statistic-card-primary">
                     <p>Users</p>
                     <strong data-user-total="users">—</strong>
@@ -245,16 +257,6 @@ import "../styles/admin.css";
                     <p>Premium active</p>
                     <strong data-user-total="premium">—</strong>
                     <span data-user-total="premium-share">—</span>
-                  </article>
-                  <article class="statistic-card">
-                    <p>Active learners, last 7 days</p>
-                    <strong data-user-total="active-7">—</strong>
-                    <span data-user-total="active-7-share">—</span>
-                  </article>
-                  <article class="statistic-card">
-                    <p>Active learners, last 30 days</p>
-                    <strong data-user-total="active-30">—</strong>
-                    <span data-user-total="active-30-share">—</span>
                   </article>
                 </div>
                 <h2 class="stats-section-title">Content now</h2>
@@ -286,10 +288,9 @@ import "../styles/admin.css";
                   </article>
                 </div>
                 <p class="stats-muted stats-definition">
-                  Active learner: marked at least one flashcard as known on that
-                  day (learningStats, the user's local date).
+                  Learning activity, top learners and cohorts are in Learning
+                  Stats.
                 </p>
-                <p class="stats-live-note" id="us-activity-note" hidden></p>
                 <p class="stats-live-note" id="us-scan-note" hidden>
                   Lessons were counted by reading every lesson document, because
                   Firestore is missing the collection-group indexes for counting
@@ -304,25 +305,16 @@ import "../styles/admin.css";
                     <h2 id="us-chart-title">New users per day (UTC)</h2>
                     <p class="stats-muted" id="us-chart-summary"></p>
                   </div>
-                  <div
-                    class="stats-segmented"
-                    role="group"
-                    aria-label="Chart metric"
-                  >
-                    <button type="button" data-us-metric="new-users">
-                      New users
-                    </button>
-                    <button type="button" data-us-metric="active-learners">
-                      Active learners
-                    </button>
-                  </div>
                 </div>
                 <div class="stats-chart-body">
                   <span class="stats-chart-max" data-chart-max></span>
                   <div class="stats-chart" id="us-chart"></div>
                 </div>
                 <div class="stats-tooltip" id="us-tooltip" hidden></div>
-                <p class="stats-muted stats-chart-note" id="us-chart-note"></p>
+                <p class="stats-muted stats-chart-note">
+                  Counted by the account's createdAt. Accounts without createdAt
+                  are not included.
+                </p>
               </section>
               <div class="stats-tables">
                 <section aria-labelledby="us-provider-title">
@@ -361,6 +353,160 @@ import "../styles/admin.css";
                   <p class="stats-muted" id="us-premium-note"></p>
                 </section>
               </div>
+            </div>
+          </section>
+
+          <section
+            data-admin-section="learning-stats"
+            aria-labelledby="learning-stats-title"
+            hidden
+          >
+            <div class="admin-title-row">
+              <div>
+                <p class="eyebrow">Learning</p>
+                <h1 id="learning-stats-title">Learning Stats</h1>
+              </div>
+              <button
+                class="admin-button secondary"
+                id="ls-refresh-button"
+                type="button"
+              >
+                Refresh
+              </button>
+            </div>
+            <div class="stats-controls">
+              <div
+                class="stats-segmented"
+                role="group"
+                aria-label="Period"
+                id="ls-period"
+              >
+                <button type="button" data-ls-period="7">7 days</button>
+                <button type="button" data-ls-period="14">14 days</button>
+                <button type="button" data-ls-period="30">30 days</button>
+              </div>
+            </div>
+            <p class="stats-freshness" id="ls-freshness" role="status" hidden></p>
+            <div id="ls-message" class="admin-state" role="status">
+              Loading learning statistics…
+            </div>
+            <div id="ls-content" hidden>
+              <p class="stats-live-note" id="ls-note" hidden></p>
+              <div
+                class="statistics-grid stats-summary stats-summary-auto"
+                id="ls-totals"
+              >
+                <article class="statistic-card statistic-card-primary">
+                  <p>Learners today</p>
+                  <strong data-ls-total="today">—</strong>
+                  <span data-ls-total="today-goal">—</span>
+                </article>
+                <article class="statistic-card">
+                  <p data-ls-total="learners-label">Learners</p>
+                  <strong data-ls-total="learners">—</strong>
+                  <span data-ls-total="learner-days">—</span>
+                </article>
+                <article class="statistic-card statistic-card-positive">
+                  <p>Regular learners</p>
+                  <strong data-ls-total="regular">—</strong>
+                  <span data-ls-total="regular-note">—</span>
+                </article>
+                <article class="statistic-card">
+                  <p>Daily goal reached</p>
+                  <strong data-ls-total="goal-share">—</strong>
+                  <span>Share of learner-days</span>
+                </article>
+                <article class="statistic-card">
+                  <p>Cards per learner-day</p>
+                  <strong data-ls-total="average">—</strong>
+                  <span data-ls-total="median">—</span>
+                </article>
+                <article class="statistic-card">
+                  <p>Paying users</p>
+                  <strong data-ls-total="paying">—</strong>
+                  <span data-ls-total="paying-note">—</span>
+                </article>
+              </div>
+              <section class="stats-chart-card" aria-labelledby="ls-chart-title">
+                <div class="stats-chart-header">
+                  <h2 id="ls-chart-title">
+                    Learners per day by cards marked as known
+                  </h2>
+                  <p class="stats-muted" id="ls-chart-summary"></p>
+                </div>
+                <ul class="stats-legend" id="ls-legend"></ul>
+                <div class="stats-chart-body">
+                  <span class="stats-chart-max" data-chart-max></span>
+                  <div class="stats-chart" id="ls-chart"></div>
+                </div>
+                <div class="stats-tooltip" id="ls-tooltip" hidden></div>
+                <p class="stats-muted">
+                  By the learner's local date. Today is still being counted.
+                </p>
+              </section>
+              <section aria-labelledby="ls-top-title">
+                <div class="ls-table-header">
+                  <h2 class="stats-section-title" id="ls-top-title">
+                    Top learners
+                  </h2>
+                  <div
+                    class="stats-segmented"
+                    role="group"
+                    aria-label="Filter learners"
+                  >
+                    <button type="button" data-ls-filter="all">All</button>
+                    <button type="button" data-ls-filter="ios">iOS</button>
+                    <button type="button" data-ls-filter="android">
+                      Android
+                    </button>
+                    <button type="button" data-ls-filter="idle">
+                      Not learning 2+ days
+                    </button>
+                  </div>
+                </div>
+                <div class="stats-table-wrap">
+                  <table class="admin-table stats-table ls-table">
+                    <thead>
+                      <tr>
+                        <th class="numeric">#</th><th>User</th><th
+                          >Learning days</th
+                        ><th class="numeric">Days</th><th class="numeric"
+                          >Cards known</th
+                        ><th class="numeric">Goal days</th><th
+                          class="numeric">Total known</th
+                        ><th class="numeric">Streak</th><th>Plan</th><th
+                          >Last learned</th
+                        >
+                      </tr>
+                    </thead>
+                    <tbody id="ls-top-rows"></tbody>
+                  </table>
+                </div>
+                <p class="stats-muted" id="ls-top-note"></p>
+              </section>
+              <section aria-labelledby="ls-cohort-title">
+                <h2 class="stats-section-title" id="ls-cohort-title">
+                  New accounts by week
+                </h2>
+                <div class="stats-table-wrap">
+                  <table class="admin-table stats-table">
+                    <thead>
+                      <tr>
+                        <th>Week</th><th class="numeric">Accounts</th><th
+                          class="numeric">Learned on day 1</th
+                        ><th class="numeric">Learned 2+ days</th><th
+                          class="numeric">Learned 4+ days</th
+                        >
+                      </tr>
+                    </thead>
+                    <tbody id="ls-cohort-rows"></tbody>
+                  </table>
+                </div>
+                <p class="stats-muted">
+                  Accounts by creation date in Poland. Learning days count up
+                  to today, so recent weeks keep growing.
+                </p>
+              </section>
             </div>
           </section>
 
