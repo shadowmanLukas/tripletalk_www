@@ -64,7 +64,7 @@ _Obowiązuje od 1 grudnia 2026._
    | Lekcje nauczyciela (bez archiwum) | do 50 |
    | Lekcje w archiwum nauczyciela | do 50 |
    | Fiszki w jednej lekcji | do 200 |
-   | Słówka wybierane przez AI z jednego zdjęcia | do 100 |
+   | Słowa i wyrażenia rozpoznane przez AI na jednym zdjęciu | do 300 |
    | Lekcje udostępnione jednej klasie | do 100 |
 
    Limity mogą się zmieniać. Aktualne wartości są widoczne w Aplikacji. Zmniejszenie limitu nie usuwa treści, które już utworzyłeś.

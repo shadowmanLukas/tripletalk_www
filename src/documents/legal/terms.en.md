@@ -64,7 +64,7 @@ _Effective from December 1, 2026._
    | Teacher's lessons (excluding the archive) | up to 50 |
    | Lessons in a teacher's archive | up to 50 |
    | Flashcards per lesson | up to 200 |
-   | Words picked by AI from one photo | up to 100 |
+   | Words and phrases recognised by AI in one photo | up to 300 |
    | Lessons shared with one class | up to 100 |
 
    Limits may change. Current values are shown in the App. Lowering a limit does not delete content you have already created.

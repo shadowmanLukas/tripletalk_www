@@ -64,7 +64,7 @@ _Gültig ab 1. Dezember 2026._
    | Lektionen einer Lehrkraft (ohne Archiv) | bis zu 50 |
    | Lektionen im Archiv einer Lehrkraft | bis zu 50 |
    | Karten in einer Lektion | bis zu 200 |
-   | Von der KI aus einem Foto ausgewählte Wörter | bis zu 100 |
+   | Von der KI auf einem Foto erkannte Wörter und Wendungen | bis zu 300 |
    | Mit einer Klasse geteilte Lektionen | bis zu 100 |
 
    Limits können sich ändern. Die aktuellen Werte siehst du in der App. Wird ein Limit gesenkt, werden bereits erstellte Inhalte nicht gelöscht.
