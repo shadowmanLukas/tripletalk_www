@@ -1,11 +1,13 @@
 ---
 // Rendered only when a GA4 measurement ID is configured; without it the site has no analytics.
+// The Meta pixel (dataset "TripleTalk" in the CraftApp business portfolio) loads with the same consent.
 interface Props {
   privacyHref?: string;
 }
 
 const { privacyHref = "/privacy/" } = Astro.props;
 const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim();
+const metaPixelId = import.meta.env.PUBLIC_META_PIXEL_ID?.trim() || "1206893371663823";
 ---
 
 {
@@ -17,12 +19,13 @@ const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim();
         role="region"
         aria-label="Cookies"
         data-measurement-id={measurementId}
+        data-meta-pixel-id={metaPixelId}
         hidden
       >
         <p>
           <span data-consent-i18n="text">
-            We use Google Analytics to understand how visitors use this site. Analytics cookies are
-            only stored if you agree.
+            We use Google Analytics and the Meta pixel to understand how visitors use this site and
+            which ads work. Cookies are only stored if you agree.
           </span>{" "}
           <a href={privacyHref} data-consent-i18n="privacy">
             Privacy Policy

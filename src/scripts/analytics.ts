@@ -1,5 +1,6 @@
-// Google Analytics 4 behind a cookie consent banner. gtag.js is only loaded after the visitor
-// accepts, so nothing is sent to Google and no cookies are set before that (GDPR / ePrivacy).
+// Google Analytics 4 and the Meta pixel behind a cookie consent banner. gtag.js and fbevents.js
+// are only loaded after the visitor accepts, so nothing is sent to Google or Meta and no cookies
+// are set before that (GDPR / ePrivacy). The Privacy Policy (section 14) describes both.
 
 export type AnalyticsConsent = "granted" | "denied";
 type BannerLanguage = "pl" | "en" | "de";
@@ -8,21 +9,21 @@ const consentKey = "tripletalk-analytics-consent-v1";
 
 const bannerCopy: Record<BannerLanguage, Record<string, string>> = {
   pl: {
-    text: "Używamy Google Analytics, żeby sprawdzać, jak odwiedzający korzystają ze strony. Pliki cookie analityczne zapiszemy tylko za Twoją zgodą.",
+    text: "Używamy Google Analytics i piksela Meta, żeby sprawdzać, jak odwiedzający korzystają ze strony i które reklamy działają. Pliki cookie zapiszemy tylko za Twoją zgodą.",
     privacy: "Polityka prywatności",
     accept: "Akceptuję",
     decline: "Odrzucam",
     settings: "Cookies",
   },
   en: {
-    text: "We use Google Analytics to understand how visitors use this site. Analytics cookies are only stored if you agree.",
+    text: "We use Google Analytics and the Meta pixel to understand how visitors use this site and which ads work. Cookies are only stored if you agree.",
     privacy: "Privacy Policy",
     accept: "Accept",
     decline: "Decline",
     settings: "Cookies",
   },
   de: {
-    text: "Wir nutzen Google Analytics, um zu verstehen, wie Besucher diese Website nutzen. Analyse-Cookies speichern wir nur mit deiner Einwilligung.",
+    text: "Wir nutzen Google Analytics und das Meta-Pixel, um zu verstehen, wie Besucher diese Website nutzen und welche Anzeigen wirken. Cookies speichern wir nur mit deiner Einwilligung.",
     privacy: "Datenschutzerklärung",
     accept: "Akzeptieren",
     decline: "Ablehnen",
@@ -34,6 +35,12 @@ export function isValidMeasurementId(
   id: string | undefined | null,
 ): id is string {
   return typeof id === "string" && /^G-[A-Z0-9]{4,}$/.test(id);
+}
+
+export function isValidMetaPixelId(
+  id: string | undefined | null,
+): id is string {
+  return typeof id === "string" && /^\d{10,20}$/.test(id);
 }
 
 export function readConsent(): AnalyticsConsent | null {
@@ -57,7 +64,18 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    fbq?: MetaPixel;
+    _fbq?: MetaPixel;
   }
+}
+
+interface MetaPixel {
+  (...args: unknown[]): void;
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[][];
+  push: MetaPixel;
+  loaded: boolean;
+  version: string;
 }
 
 export function loadGoogleAnalytics(
@@ -88,7 +106,34 @@ export function loadGoogleAnalytics(
   doc.head.append(script);
 }
 
-// Removes the _ga cookies when the visitor withdraws consent.
+// Meta's standard base code, without automatic event detection (autoConfig): it only sends
+// PageView and the store clicks below, as the Privacy Policy says.
+export function loadMetaPixel(pixelId: string, doc: Document = document) {
+  const win = doc.defaultView;
+  if (!win || win.fbq) return;
+
+  const fbq = function (...args: unknown[]) {
+    if (fbq.callMethod) fbq.callMethod(...args);
+    else fbq.queue.push(args);
+  } as MetaPixel;
+  fbq.push = fbq;
+  fbq.loaded = true;
+  fbq.version = "2.0";
+  fbq.queue = [];
+  win.fbq = fbq;
+  win._fbq = fbq;
+
+  fbq("set", "autoConfig", false, pixelId);
+  fbq("init", pixelId);
+  fbq("track", "PageView");
+
+  const script = doc.createElement("script");
+  script.async = true;
+  script.src = "https://connect.facebook.net/en_US/fbevents.js";
+  doc.head.append(script);
+}
+
+// Removes the _ga and Meta pixel (_fbp, _fbc) cookies when the visitor withdraws consent.
 export function clearAnalyticsCookies(doc: Document = document) {
   const host = doc.location.hostname;
   const domains = [
@@ -100,7 +145,13 @@ export function clearAnalyticsCookies(doc: Document = document) {
   doc.cookie
     .split(";")
     .map((cookie) => cookie.split("=")[0].trim())
-    .filter((name) => name === "_ga" || name.startsWith("_ga_"))
+    .filter(
+      (name) =>
+        name === "_ga" ||
+        name.startsWith("_ga_") ||
+        name === "_fbp" ||
+        name === "_fbc",
+    )
     .forEach((name) => {
       domains.forEach((domain) => {
         const domainPart = domain ? `; domain=${domain}` : "";
@@ -110,7 +161,8 @@ export function clearAnalyticsCookies(doc: Document = document) {
 }
 
 // Store button clicks are the site's conversions (GA4 key events, imported into Google Ads).
-// gtag only exists after consent, so without it nothing is sent.
+// The Meta pixel gets them as a custom StoreClick event. gtag and fbq only exist after consent,
+// so without it nothing is sent.
 const storeEvents: Record<string, string> = {
   app_store: "click_app_store",
   google_play: "click_google_play",
@@ -125,13 +177,14 @@ export function trackStoreClicks(doc: Document = document) {
     const target = event.target as Element | null;
     const link = target?.closest?.<HTMLAnchorElement>("a[data-store]");
     const eventName = link && storeEvents[link.dataset.store ?? ""];
-    const gtag = doc.defaultView?.gtag;
-    if (!link || !eventName || !gtag) return;
-    gtag("event", eventName, {
+    if (!link || !eventName) return;
+    const win = doc.defaultView;
+    win?.gtag?.("event", eventName, {
       store: link.dataset.store,
       link_url: link.href,
       transport_type: "beacon",
     });
+    win?.fbq?.("trackCustom", "StoreClick", { store: link.dataset.store });
   });
 }
 
@@ -152,6 +205,11 @@ export function initAnalytics(doc: Document = document) {
   const banner = doc.querySelector<HTMLElement>("#cookie-consent");
   const measurementId = banner?.dataset.measurementId;
   if (!banner || !isValidMeasurementId(measurementId)) return;
+  const metaPixelId = banner.dataset.metaPixelId;
+  const loadTrackers = () => {
+    loadGoogleAnalytics(measurementId, doc);
+    if (isValidMetaPixelId(metaPixelId)) loadMetaPixel(metaPixelId, doc);
+  };
 
   const settingsButton =
     doc.querySelector<HTMLButtonElement>("#cookie-settings");
@@ -167,7 +225,7 @@ export function initAnalytics(doc: Document = document) {
   trackStoreClicks(doc);
 
   const consent = readConsent();
-  if (consent === "granted") loadGoogleAnalytics(measurementId, doc);
+  if (consent === "granted") loadTrackers();
   // gtag.js can rewrite its cookies while the page unloads after a decline, so clear them again.
   if (consent === "denied") clearAnalyticsCookies(doc);
   banner.hidden = consent !== null;
@@ -178,7 +236,7 @@ export function initAnalytics(doc: Document = document) {
     ?.addEventListener("click", () => {
       saveConsent("granted");
       banner.hidden = true;
-      loadGoogleAnalytics(measurementId, doc);
+      loadTrackers();
     });
 
   banner
@@ -188,9 +246,9 @@ export function initAnalytics(doc: Document = document) {
       saveConsent("denied");
       banner.hidden = true;
       clearAnalyticsCookies(doc);
-      // A loaded gtag.js keeps running until the page is reloaded.
-      if (wasGranted && doc.defaultView?.gtag)
-        doc.defaultView.location.reload();
+      // Loaded gtag.js and fbevents.js keep running until the page is reloaded.
+      const win = doc.defaultView;
+      if (wasGranted && (win?.gtag || win?.fbq)) win.location.reload();
     });
 
   settingsButton?.addEventListener("click", () => {

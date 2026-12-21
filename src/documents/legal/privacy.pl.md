@@ -1,6 +1,6 @@
 # Polityka prywatności TripleTalk
 
-_Obowiązuje od 1 grudnia 2026._
+_Obowiązuje od 22 grudnia 2026._
 
 ## 1. Administrator
 
@@ -90,7 +90,7 @@ Podanie danych jest dobrowolne, ale bez danych konta nie da się korzystać z Ap
    - Cloudflare: udostępnianie strony tripletalk.app (pkt 14),
    - Google Analytics: statystyki odwiedzin strony tripletalk.app, tylko za Twoją zgodą (pkt 14).
 2. Apple i Google jako operatorom sklepów i logowania. Zakupy i logowanie przez Apple lub Google podlegają także ich politykom prywatności.
-3. Google (Google Ads) i Meta (Facebook), do mierzenia naszych reklam, tylko za Twoją zgodą (pkt 15).
+3. Google (Google Ads) i Meta (Facebook), do mierzenia naszych reklam, tylko za Twoją zgodą (pkt 14 i 15).
 4. Innym użytkownikom: w Szkole w zakresie z pkt 4 ust. 3, a w rankingu skrócony identyfikator konta, najdłuższą serię, liczbę fiszek i odznakę.
 5. Organom państwowym, gdy wymaga tego prawo.
 
@@ -119,6 +119,7 @@ Część dostawców (Google, Meta, RevenueCat, Apple, Cloudflare) może przetwar
 | Zgłoszenia i korespondencja | Do 3 lat od zakończenia sprawy (okres przedawnienia roszczeń) |
 | Raporty awarii i statystyki | Zgodnie z ustawieniami usług Firebase, nie dłużej niż 14 miesięcy |
 | Statystyki odwiedzin strony (Google Analytics) | 14 miesięcy |
+| Plik cookie piksela Meta na stronie (`_fbp`) | 90 dni od ostatniej wizyty. Meta przechowuje przekazane dane zgodnie ze swoimi zasadami |
 | Dane do pomiaru reklam | Przekazujemy je, dopóki zgoda jest włączona. Google i Meta przechowują je zgodnie ze swoimi zasadami. Zapis Twojej decyzji o zgodzie trzymamy do usunięcia konta |
 | Dzienne liczniki użycia AI i nagrań | Do usunięcia konta (wartości z poprzednich dni są nadpisywane) |
 | Lista zalogowanych urządzeń | Wpis urządzenia do wylogowania się na nim, a wpis urządzenia wylogowanego automatycznie lub z innego urządzenia do usunięcia konta. Cała lista jest usuwana razem z kontem |
@@ -155,8 +156,9 @@ Napisz na support@tripletalk.app z adresu przypisanego do konta. Odpowiemy w ci�
 
 1. Stronę tripletalk.app udostępniamy za pośrednictwem Cloudflare. Przy każdej wizycie Cloudflare przetwarza adres IP, dane przeglądarki i adres odwiedzanej podstrony, aby dostarczyć stronę i chronić ją przed atakami. Na tej podstawie strona rozpoznaje też kraj odwiedzającego, aby przy pierwszym wejściu pokazać ją w odpowiednim języku (polskim, niemieckim lub angielskim). Wybrany w nagłówku język zapamiętujemy w pamięci przeglądarki. Podstawą jest nasz prawnie uzasadniony interes (f).
 2. Jeśli wyrazisz zgodę w banerze cookies, korzystamy z Google Analytics, aby sprawdzać, jak odwiedzający korzystają ze strony: które podstrony oglądają, jak je przewijają, w które linki wychodzące klikają, z jakiego kraju lub miasta (w przybliżeniu), urządzenia i przeglądarki korzystają. Google Analytics zapisuje w przeglądarce pliki cookie `_ga` i `_ga_*` z pseudonimowym identyfikatorem. Podstawą jest Twoja zgoda (a).
-3. Bez zgody Google Analytics nie jest wczytywany i nie zapisuje plików cookie. Danych ze strony nie używamy do reklam i nie łączymy ich z kontem w Aplikacji.
-4. Zgodę możesz w każdej chwili zmienić lub cofnąć przyciskiem "Cookies" w stopce strony. Cofnięcie zgody usuwa pliki cookie Google Analytics. Wybór zgody i języka strona zapamiętuje w pamięci przeglądarki i nie przesyła ich do nas.
+3. Za tą samą zgodą wczytujemy piksel Meta (Facebook). Przekazuje on Mecie informację, że odwiedzasz stronę (adres podstrony, w tym oznaczenie reklamy, z której przyszedłeś) i klikasz przycisk sklepu z aplikacjami, razem z adresem IP i danymi przeglądarki, oraz zapisuje plik cookie `_fbp` z pseudonimowym identyfikatorem. Dzięki temu wiemy, ile osób przychodzi z naszych reklam na Facebooku i Instagramie, a Meta może lepiej dopasować te reklamy. Za zebranie i przekazanie tych danych odpowiadamy razem z Metą, a dalej Meta przetwarza je jako odrębny administrator według własnej polityki prywatności. Podstawą jest Twoja zgoda (a).
+4. Bez zgody ani Google Analytics, ani piksel Meta nie są wczytywane i nie zapisują plików cookie. Danych ze strony nie łączymy z kontem w Aplikacji.
+5. Zgodę możesz w każdej chwili zmienić lub cofnąć przyciskiem "Cookies" w stopce strony. Cofnięcie zgody usuwa pliki cookie Google Analytics i piksela Meta. Wybór zgody i języka strona zapamiętuje w pamięci przeglądarki i nie przesyła ich do nas.
 
 ## 15. Pomiar naszych reklam
 

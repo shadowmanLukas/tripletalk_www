@@ -1,6 +1,6 @@
 # TripleTalk Privacy Policy
 
-_Effective from December 1, 2026._
+_Effective from December 22, 2026._
 
 ## 1. Controller
 
@@ -90,7 +90,7 @@ Providing data is voluntary, but the App cannot be used without account data. We
    - Cloudflare: serving the tripletalk.app website (section 14),
    - Google Analytics: visit statistics for the tripletalk.app website, only with your consent (section 14).
 2. Apple and Google as operators of the app stores and sign-in services. Purchases and sign-in via Apple or Google are also subject to their privacy policies.
-3. Google (Google Ads) and Meta (Facebook), to measure our ads, only with your consent (section 15).
+3. Google (Google Ads) and Meta (Facebook), to measure our ads, only with your consent (sections 14 and 15).
 4. Other users: in School as described in section 4(3), and on the leaderboard your shortened account identifier, longest streak, number of flashcards and badge.
 5. Public authorities, where required by law.
 
@@ -119,6 +119,7 @@ Some providers (Google, Meta, RevenueCat, Apple, Cloudflare) may process data ou
 | Feedback and correspondence | Up to 3 years after the matter is closed (limitation period for claims) |
 | Crash reports and statistics | According to Firebase settings, no longer than 14 months |
 | Website visit statistics (Google Analytics) | 14 months |
+| Meta pixel cookie on the website (`_fbp`) | 90 days from the last visit. Meta keeps the data it receives under its own rules |
 | Data for measuring ads | Shared while your consent is on. Google and Meta keep it under their own rules. We keep the record of your consent choice until the account is deleted |
 | Daily AI and audio usage counters | Until the account is deleted (earlier days' values are overwritten) |
 | List of signed-in devices | A device's entry until you sign out on it. The entry of a device signed out automatically or from another device stays until the account is deleted. The whole list is deleted with the account |
@@ -155,8 +156,9 @@ Write to support@tripletalk.app from the email address linked to your account. W
 
 1. The tripletalk.app website is served through Cloudflare. On every visit Cloudflare processes your IP address, browser details and the address of the page you open, to deliver the website and protect it from attacks. The website also uses this to recognise the visitor's country and show the right language version (Polish, German or English) on the first visit. A language picked in the header is remembered in your browser's storage. The legal basis is our legitimate interest (f).
 2. If you consent in the cookie banner, we use Google Analytics to understand how visitors use the website: which pages they view, how they scroll, which outbound links they click, their approximate country or city, and the device and browser they use. Google Analytics stores the `_ga` and `_ga_*` cookies with a pseudonymous identifier in your browser. The legal basis is your consent (a).
-3. Without consent, Google Analytics is not loaded and stores no cookies. We do not use website data for advertising and do not link it to your App account.
-4. You can change or withdraw your consent at any time with the "Cookies" button in the website footer. Withdrawing consent deletes the Google Analytics cookies. The website remembers your consent and language choice in your browser's storage and does not send them to us.
+3. With the same consent we load the Meta (Facebook) pixel. It tells Meta that you visited the website (the page address, including the tag of the ad you came from) and clicked an app store button, together with your IP address and browser details, and it stores the `_fbp` cookie with a pseudonymous identifier. This lets us know how many people come from our ads on Facebook and Instagram, and lets Meta target those ads better. We and Meta are jointly responsible for collecting and transmitting this data; after that, Meta processes it as a separate controller under its own privacy policy. The legal basis is your consent (a).
+4. Without consent, neither Google Analytics nor the Meta pixel is loaded, and neither stores cookies. We do not link website data to your App account.
+5. You can change or withdraw your consent at any time with the "Cookies" button in the website footer. Withdrawing consent deletes the Google Analytics and Meta pixel cookies. The website remembers your consent and language choice in your browser's storage and does not send them to us.
 
 ## 15. Measuring our ads
 

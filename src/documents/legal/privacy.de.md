@@ -1,6 +1,6 @@
 # Datenschutzerklärung von TripleTalk
 
-_Gültig ab 1. Dezember 2026._
+_Gültig ab 22. Dezember 2026._
 
 ## 1. Verantwortlicher
 
@@ -90,7 +90,7 @@ Die Angabe von Daten ist freiwillig, ohne Kontodaten kann die App aber nicht gen
    - Cloudflare: Bereitstellung der Website tripletalk.app (Ziffer 14),
    - Google Analytics: Besuchsstatistiken der Website tripletalk.app, nur mit deiner Einwilligung (Ziffer 14).
 2. An Apple und Google als Betreiber der Stores und Anmeldedienste. Käufe und die Anmeldung über Apple oder Google unterliegen auch deren Datenschutzerklärungen.
-3. An Google (Google Ads) und Meta (Facebook) zur Messung unserer Werbung, nur mit deiner Einwilligung (Ziffer 15).
+3. An Google (Google Ads) und Meta (Facebook) zur Messung unserer Werbung, nur mit deiner Einwilligung (Ziffern 14 und 15).
 4. An andere Nutzer: in der Schule im Umfang von Ziffer 4 Abs. 3 und in der Rangliste die verkürzte Kontokennung, die längste Serie, die Zahl der Karten und das Abzeichen.
 5. An staatliche Stellen, wenn das Gesetz es verlangt.
 
@@ -119,6 +119,7 @@ Einige Anbieter (Google, Meta, RevenueCat, Apple, Cloudflare) können Daten auß
 | Meldungen und Korrespondenz | Bis zu 3 Jahre nach Abschluss des Vorgangs (Verjährungsfrist für Ansprüche) |
 | Absturzberichte und Statistiken | Nach den Einstellungen der Firebase-Dienste, höchstens 14 Monate |
 | Besuchsstatistiken der Website (Google Analytics) | 14 Monate |
+| Cookie des Meta-Pixels auf der Website (`_fbp`) | 90 Tage ab dem letzten Besuch. Meta speichert die übermittelten Daten nach eigenen Regeln |
 | Daten zur Werbemessung | Wir geben sie weiter, solange die Einwilligung besteht. Google und Meta speichern sie nach ihren eigenen Regeln. Die Aufzeichnung deiner Entscheidung zur Einwilligung behalten wir bis zur Löschung des Kontos |
 | Tägliche Zähler für KI-Nutzung und Aufnahmen | Bis zur Löschung des Kontos (Werte früherer Tage werden überschrieben) |
 | Liste angemeldeter Geräte | Der Eintrag eines Geräts bis zur Abmeldung auf diesem Gerät, der Eintrag eines automatisch oder von einem anderen Gerät abgemeldeten Geräts bis zur Löschung des Kontos. Die ganze Liste wird mit dem Konto gelöscht |
@@ -155,8 +156,9 @@ Schreib an support@tripletalk.app von der Adresse, die deinem Konto zugeordnet i
 
 1. Die Website tripletalk.app wird über Cloudflare bereitgestellt. Bei jedem Besuch verarbeitet Cloudflare deine IP-Adresse, Browserdaten und die Adresse der aufgerufenen Seite, um die Website auszuliefern und vor Angriffen zu schützen. Auf dieser Grundlage erkennt die Website auch das Land des Besuchers, um sie beim ersten Besuch in der passenden Sprache (Polnisch, Deutsch oder Englisch) anzuzeigen. Eine im Kopfbereich gewählte Sprache speichern wir im Speicher deines Browsers. Grundlage ist unser berechtigtes Interesse (f).
 2. Wenn du im Cookie-Banner zustimmst, nutzen wir Google Analytics, um zu verstehen, wie Besucher die Website nutzen: welche Seiten sie ansehen, wie sie scrollen, welche ausgehenden Links sie anklicken, aus welchem Land oder welcher Stadt (ungefähr) sie kommen und welches Gerät und welchen Browser sie nutzen. Google Analytics speichert im Browser die Cookies `_ga` und `_ga_*` mit einer pseudonymen Kennung. Grundlage ist deine Einwilligung (a).
-3. Ohne Einwilligung wird Google Analytics nicht geladen und speichert keine Cookies. Daten der Website nutzen wir nicht für Werbung und verknüpfen sie nicht mit deinem Konto in der App.
-4. Deine Einwilligung kannst du jederzeit über die Schaltfläche "Cookies" in der Fußzeile der Website ändern oder widerrufen. Der Widerruf löscht die Cookies von Google Analytics. Deine Wahl zur Einwilligung und zur Sprache speichert die Website im Speicher deines Browsers und sendet sie nicht an uns.
+3. Mit derselben Einwilligung laden wir das Meta-Pixel (Facebook). Es teilt Meta mit, dass du die Website besuchst (die Adresse der Seite, einschließlich der Kennung der Anzeige, über die du gekommen bist) und auf eine App-Store-Schaltfläche klickst, zusammen mit deiner IP-Adresse und Browserdaten, und speichert das Cookie `_fbp` mit einer pseudonymen Kennung. So wissen wir, wie viele Menschen über unsere Anzeigen auf Facebook und Instagram kommen, und Meta kann diese Anzeigen besser ausrichten. Für die Erhebung und Übermittlung dieser Daten sind wir gemeinsam mit Meta verantwortlich; danach verarbeitet Meta sie als eigenständig Verantwortlicher nach seiner eigenen Datenschutzrichtlinie. Grundlage ist deine Einwilligung (a).
+4. Ohne Einwilligung werden weder Google Analytics noch das Meta-Pixel geladen, und keines von beiden speichert Cookies. Daten der Website verknüpfen wir nicht mit deinem Konto in der App.
+5. Deine Einwilligung kannst du jederzeit über die Schaltfläche "Cookies" in der Fußzeile der Website ändern oder widerrufen. Der Widerruf löscht die Cookies von Google Analytics und des Meta-Pixels. Deine Wahl zur Einwilligung und zur Sprache speichert die Website im Speicher deines Browsers und sendet sie nicht an uns.
 
 ## 15. Messung unserer Werbung
 

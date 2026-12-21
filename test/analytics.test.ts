@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   initAnalytics,
   isValidMeasurementId,
+  isValidMetaPixelId,
   readConsent,
 } from "../src/scripts/analytics";
 
@@ -11,7 +12,7 @@ function render(lang = "en") {
   document.head.innerHTML = "";
   document.body.innerHTML = `
     <button id="cookie-settings" data-consent-i18n="settings" hidden>Cookies</button>
-    <div id="cookie-consent" data-measurement-id="G-TEST1234" hidden>
+    <div id="cookie-consent" data-measurement-id="G-TEST1234" data-meta-pixel-id="1206893371663823" hidden>
       <span data-consent-i18n="text"></span>
       <button data-consent-decline data-consent-i18n="decline">Decline</button>
       <button data-consent-accept data-consent-i18n="accept">Accept</button>
@@ -21,12 +22,47 @@ function render(lang = "en") {
 const banner = () => document.querySelector<HTMLElement>("#cookie-consent")!;
 const gtagScript = () =>
   document.head.querySelector("script[src*='googletagmanager']");
+const pixelScript = () =>
+  document.head.querySelector("script[src*='connect.facebook.net']");
 
 describe("analytics consent", () => {
   beforeEach(() => {
     localStorage.clear();
     delete window.gtag;
     delete window.dataLayer;
+    delete window.fbq;
+    delete window._fbq;
+  });
+
+  it("validates Meta pixel IDs", () => {
+    expect(isValidMetaPixelId("1206893371663823")).toBe(true);
+    expect(isValidMetaPixelId("abc")).toBe(false);
+    expect(isValidMetaPixelId(undefined)).toBe(false);
+  });
+
+  it("loads the Meta pixel with PageView only after accepting", () => {
+    render();
+    initAnalytics();
+    expect(pixelScript()).toBeNull();
+    expect(window.fbq).toBeUndefined();
+
+    banner().querySelector<HTMLElement>("[data-consent-accept]")!.click();
+    expect(pixelScript()?.getAttribute("src")).toBe(
+      "https://connect.facebook.net/en_US/fbevents.js",
+    );
+    expect(window.fbq!.queue).toEqual([
+      ["set", "autoConfig", false, "1206893371663823"],
+      ["init", "1206893371663823"],
+      ["track", "PageView"],
+    ]);
+  });
+
+  it("does not load the Meta pixel after declining", () => {
+    render();
+    initAnalytics();
+    banner().querySelector<HTMLElement>("[data-consent-decline]")!.click();
+    expect(pixelScript()).toBeNull();
+    expect(window.fbq).toBeUndefined();
   });
 
   it("validates GA4 measurement IDs", () => {
@@ -73,10 +109,12 @@ describe("analytics consent", () => {
   it("clears leftover GA cookies on load after a decline", () => {
     localStorage.setItem("tripletalk-analytics-consent-v1", "denied");
     document.cookie = "_ga_TEST1234=GS1.1.1; path=/";
+    document.cookie = "_fbp=fb.1.1.1; path=/";
     document.cookie = "other=1; path=/";
     render();
     initAnalytics();
     expect(document.cookie).not.toContain("_ga_TEST1234");
+    expect(document.cookie).not.toContain("_fbp");
     expect(document.cookie).toContain("other=1");
   });
 
@@ -126,6 +164,8 @@ describe("analytics consent", () => {
       initAnalytics();
       const gtag = vi.fn();
       window.gtag = gtag;
+      const fbq = vi.fn();
+      window.fbq = fbq as unknown as typeof window.fbq;
 
       document
         .querySelector<HTMLElement>("[data-store='app_store'] span")!
@@ -147,6 +187,12 @@ describe("analytics consent", () => {
         "click_google_play",
         expect.objectContaining({ store: "google_play" }),
       );
+      expect(fbq).toHaveBeenCalledWith("trackCustom", "StoreClick", {
+        store: "app_store",
+      });
+      expect(fbq).toHaveBeenCalledWith("trackCustom", "StoreClick", {
+        store: "google_play",
+      });
     });
 
     it("sends nothing without consent", () => {
@@ -156,6 +202,7 @@ describe("analytics consent", () => {
       document.querySelector<HTMLElement>("[data-store='app_store']")!.click();
       expect(window.gtag).toBeUndefined();
       expect(window.dataLayer).toBeUndefined();
+      expect(window.fbq).toBeUndefined();
     });
   });
 });
