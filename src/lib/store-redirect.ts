@@ -69,3 +69,25 @@ export function redirectTarget(
   if (platform === "android") return links.googlePlay;
   return null;
 }
+
+export interface Campaign {
+  source: string;
+  medium: string;
+  campaign: string | null;
+}
+
+/**
+ * Reads utm_source / utm_medium / utm_campaign from an ad's landing URL
+ * (e.g. /?utm_source=meta&utm_medium=paid&utm_campaign=web_2026-12).
+ * Without utm_source there is no campaign and the site keeps its own store links.
+ */
+export function campaignFromSearch(search: string): Campaign | null {
+  const params = new URLSearchParams(search);
+  const source = sanitizeToken(params.get("utm_source"));
+  if (!source) return null;
+  return {
+    source,
+    medium: sanitizeToken(params.get("utm_medium")) ?? DEFAULT_MEDIUM,
+    campaign: sanitizeToken(params.get("utm_campaign")),
+  };
+}

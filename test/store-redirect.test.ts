@@ -59,3 +59,33 @@ describe("store redirect", () => {
     expect(redirectTarget("other", links)).toBeNull();
   });
 });
+
+describe("campaign from landing URL", () => {
+  it("reads and sanitizes utm parameters", async () => {
+    const { campaignFromSearch } = await import("../src/lib/store-redirect");
+    expect(
+      campaignFromSearch(
+        "?utm_source=Meta&utm_medium=paid&utm_campaign=web_2026-12",
+      ),
+    ).toEqual({ source: "meta", medium: "paid", campaign: "web_2026-12" });
+    expect(campaignFromSearch("?utm_source=meta")).toEqual({
+      source: "meta",
+      medium: "paid",
+      campaign: null,
+    });
+    expect(campaignFromSearch("?utm_campaign=x")).toBeNull();
+    expect(campaignFromSearch("")).toBeNull();
+  });
+
+  it("builds tagged store links for the Meta website campaign", async () => {
+    const { campaignFromSearch } = await import("../src/lib/store-redirect");
+    const c = campaignFromSearch(
+      "?utm_source=meta&utm_medium=paid&utm_campaign=web_2026-12",
+    )!;
+    const links = storeLinks(c.source, c.medium, c.campaign);
+    expect(links.appStore).toContain("ct=meta_web_2026-12");
+    expect(decodeURIComponent(links.googlePlay)).toContain(
+      "utm_source=meta&utm_medium=paid&utm_campaign=web_2026-12",
+    );
+  });
+});

@@ -35,7 +35,11 @@ const googlePlayUrl =
   `https://play.google.com/store/apps/details?id=com.craftapp.tripletalk&hl=${language}&referrer=utm_source%3Dtripletalk.app%26utm_medium%3Dwebsite`;
 ---
 
-<div class="store-actions" aria-label={label}>
+<div
+  class="store-actions"
+  aria-label={label}
+  data-campaign-links={appStoreOverride || googlePlayOverride ? undefined : ""}
+>
   <a href={appStoreUrl} aria-label={appStoreLabel} data-store="app_store">
     <svg class="store-icon" viewBox="0 0 24 24" aria-hidden="true">
       <path
@@ -68,3 +72,7 @@ const googlePlayUrl =
     </span>
   </a>
 </div>
+
+<script>
+  import "../scripts/store-campaign";
+</script>
