@@ -79,7 +79,7 @@ Strony publiczne domyślnie działają według ustawienia systemu. Przycisk obok
 
 Aby wymienić zrzut, podmień plik pod tą samą nazwą. Ekrany i opisy przypisuje `src/lib/landing-content.ts` (`image` to tryb ciemny, `imageLight` jasny), a wyświetla `src/components/ThemedScreenshot.astro`, który pobiera tylko obraz dla bieżącego trybu.
 
-Starsze pliki `tripletalk-*.webp` bezpośrednio w `public/assets/` nie są już używane na stronie głównej. Część z nich potrzebuje `npm run og`, więc przed usunięciem sprawdź `scripts/og-images.mjs`.
+Pliki `tripletalk-*.webp` bezpośrednio w `public/assets/` to logo i starsze zrzuty, których używa `npm run og` (`scripts/og-images.mjs`).
 
 ## Podglądy linków
 
