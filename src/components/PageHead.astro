@@ -10,6 +10,7 @@ import {
   type SubPage,
 } from "../lib/site-pages";
 import SocialMeta from "./SocialMeta.astro";
+import ThemeInit from "./ThemeInit.astro";
 
 interface Props {
   page: SubPage;
@@ -23,6 +24,7 @@ const canonical = pageUrl(page, language);
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<ThemeInit />
 <meta name="description" content={meta.description} />
 <meta name="robots" content="index, follow" />
 <SocialMeta

@@ -7,8 +7,8 @@ Statyczna strona Astro dla `tripletalk.app`, wraz ze statycznym panelem administ
 - Astro z routingiem plikowym w `src/pages`.
 - Tailwind CSS przez Vite oraz istniejące style projektu.
 - Wszystkie strony, łącznie z `/adminpanel`, są generowane do statycznych plików HTML/CSS/JS.
-- Każda strona publiczna ma osobny adres w każdym języku: polski bez prefiksu (`/`, `/guide/`, `/privacy/`, `/terms/`, `/support/`), angielski pod `/en/`, niemiecki pod `/de/`. Wersje są połączone przez `hreflang` (x-default: angielska) i `sitemap.xml`, a przełącznik PL/EN/DE w nagłówku prowadzi pod odpowiedni adres i zapamiętuje wybór. Adresy i tytuły podstron są w `src/lib/site-pages.ts`.
-- Wykrywanie języka (`src/scripts/visitor-language.ts`, wywoływane z `SiteHeader.astro`): raz na sesję przeglądarki strona sprawdza kraj z `/cdn-cgi/trace` Cloudflare (PL → polski, DE/AT/CH/LI → niemiecki, każdy inny kraj → angielski; lokalnie język przeglądarki/strefa czasowa) i przenosi pod odpowiednik z linków `hreflang`. Wybór z nagłówka ma pierwszeństwo przed krajem. Bez zapisanego wyboru strona zostaje, jeśli jej język jest jednym z języków przeglądarki (np. Polak za granicą). Roboty (Googlebot itd.) nigdy nie są przekierowywane, więc wszystkie wersje pozostają indeksowane. Aplikacja mobilna otwiera polskie adresy dla języka polskiego, a `/en/` dla pozostałych (do zmiany w repo aplikacji: `/de/` dla niemieckiego).
+- Każda strona publiczna ma osobny adres w każdym języku: polski bez prefiksu (`/`, `/guide/`, `/privacy/`, `/terms/`, `/support/`), angielski pod `/en/`, niemiecki pod `/de/`. Wersje są połączone przez `hreflang` (x-default: angielska) i `sitemap.xml`, a pływający przełącznik języka (ikona globusa w prawym dolnym rogu, `src/components/LanguageSwitch.astro`) prowadzi pod odpowiedni adres i zapamiętuje wybór. Adresy i tytuły podstron są w `src/lib/site-pages.ts`.
+- Wykrywanie języka (`src/scripts/visitor-language.ts`, wywoływane z `SiteHeader.astro`): raz na sesję przeglądarki strona sprawdza kraj z `/cdn-cgi/trace` Cloudflare (PL → polski, DE/AT/CH/LI → niemiecki, każdy inny kraj → angielski; lokalnie język przeglądarki/strefa czasowa) i przenosi pod odpowiednik z linków `hreflang`. Wybór z przełącznika ma pierwszeństwo przed krajem. Bez zapisanego wyboru strona zostaje, jeśli jej język jest jednym z języków przeglądarki (np. Polak za granicą). Roboty (Googlebot itd.) nigdy nie są przekierowywane, więc wszystkie wersje pozostają indeksowane. Aplikacja mobilna otwiera polskie adresy dla języka polskiego, a `/en/` dla pozostałych (do zmiany w repo aplikacji: `/de/` dla niemieckiego).
 - Strona 404 (`src/pages/404.astro`) jest jedyną stroną trójjęzyczną przełączaną w przeglądarce, tym samym mechanizmem.
 - Panel używa Firebase Web SDK bez SSR, własnego API, Firebase Admin SDK i procesu Node na produkcji.
 - Authentication chroni sesję użytkownika, a custom claim `admin: true` i Firebase Security Rules egzekwują dostęp do danych.
@@ -65,6 +65,21 @@ admin: true
 ```
 
 Claim należy nadać przez zaufane narzędzie administracyjne lub backend aplikacji mobilnej korzystający z Firebase Admin SDK — nie z tej strony. Po zmianie claimu wyloguj użytkownika, aby panel pobrał świeży token.
+
+## Tryb jasny i ciemny
+
+Strony publiczne domyślnie działają według ustawienia systemu. Przycisk obok wyboru języka (`src/components/ThemeToggle.astro`) zapisuje wybór w `localStorage` (`tripletalk-theme`) i ustawia `data-theme` na `<html>`. `src/components/ThemeInit.astro` robi to przed pierwszym wyświetleniem strony, żeby nie mignął drugi tryb. Logika: `src/scripts/site-theme.ts`, testy: `test/site-theme.test.ts`.
+
+## Zrzuty ekranu i grafiki
+
+| Folder                         | Nazwa pliku                            | Zawartość                                                                                       |
+| ------------------------------ | -------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `public/assets/screens/`       | `<ekran>-<pl/en/de>-<light/dark>.webp` | Ekrany aplikacji, 920×2000: `collections` (góra strony), `word-selection`, `audio`, `dashboard` |
+| `public/assets/illustrations/` | `<grafika>-<light/dark>.webp`          | `school-classroom` (sekcja dla nauczycieli), `mascot-on-heading` (smok na nagłówku)             |
+
+Aby wymienić zrzut, podmień plik pod tą samą nazwą. Ekrany i opisy przypisuje `src/lib/landing-content.ts` (`image` to tryb ciemny, `imageLight` jasny), a wyświetla `src/components/ThemedScreenshot.astro`, który pobiera tylko obraz dla bieżącego trybu.
+
+Starsze pliki `tripletalk-*.webp` bezpośrednio w `public/assets/` nie są już używane na stronie głównej. Część z nich potrzebuje `npm run og`, więc przed usunięciem sprawdź `scripts/og-images.mjs`.
 
 ## Podglądy linków
 

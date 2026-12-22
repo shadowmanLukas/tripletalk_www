@@ -10,6 +10,8 @@ import SiteFooter from "./SiteFooter.astro";
 import SiteHeader from "./SiteHeader.astro";
 import SocialMeta from "./SocialMeta.astro";
 import StoreButtons from "./StoreButtons.astro";
+import ThemedScreenshot from "./ThemedScreenshot.astro";
+import ThemeInit from "./ThemeInit.astro";
 import {
   defaultLanguage,
   ogLocales,
@@ -93,6 +95,7 @@ const structuredData = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <ThemeInit />
     <meta name="description" content={seo.description} />
     <meta name="robots" content="index, follow" />
     <SocialMeta
@@ -149,14 +152,12 @@ const structuredData = [
 
           <div class="phone-mockup" aria-label={copy.hero.previewLabel}>
             <div class="phone-frame">
-              <img
+              <ThemedScreenshot
                 class="hero-phone-screenshot"
-                src={copy.hero.image}
+                light={copy.hero.imageLight}
+                dark={copy.hero.image}
                 alt={copy.hero.imageAlt}
-                width="920"
-                height="2000"
-                decoding="async"
-                fetchpriority="high"
+                priority
               />
             </div>
           </div>
@@ -170,7 +171,17 @@ const structuredData = [
       >
         <div class="container">
           <div class="section-heading section-heading--center">
-            <p class="eyebrow">{copy.useCases.eyebrow}</p>
+            <div class="mascot-heading">
+              <ThemedScreenshot
+                class="mascot-heading-image"
+                light="/assets/illustrations/mascot-on-heading-light.webp"
+                dark="/assets/illustrations/mascot-on-heading-dark.webp"
+                alt=""
+                width={606}
+                height={434}
+              />
+              <p class="eyebrow">{copy.useCases.eyebrow}</p>
+            </div>
             <h2 id="use-cases-title">{copy.useCases.title}</h2>
             <p class="section-description">{copy.useCases.description}</p>
           </div>
@@ -348,14 +359,11 @@ const structuredData = [
                 <figure class="app-preview-card">
                   <div class="app-preview-phone">
                     <div class="app-preview-screen">
-                      <img
+                      <ThemedScreenshot
                         class="app-preview-screenshot"
-                        src={preview.image}
+                        light={preview.imageLight}
+                        dark={preview.image}
                         alt={preview.imageAlt}
-                        width="920"
-                        height="2000"
-                        loading="lazy"
-                        decoding="async"
                       />
                     </div>
                   </div>
@@ -388,26 +396,14 @@ const structuredData = [
               </a>
             </div>
             <div class="school-visual">
-              <div class="school-phone">
-                <img
-                  src="/assets/tripletalk-school-class.webp"
-                  alt={copy.school.imageAlt}
-                  width="920"
-                  height="2000"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="school-phone school-phone-small">
-                <img
-                  src="/assets/tripletalk-school-statistics.webp"
-                  alt={copy.school.statsImageAlt}
-                  width="920"
-                  height="2000"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <ThemedScreenshot
+                class="school-illustration"
+                light="/assets/illustrations/school-classroom-light.webp"
+                dark="/assets/illustrations/school-classroom-dark.webp"
+                alt={copy.school.imageAlt}
+                width={1200}
+                height={999}
+              />
             </div>
           </div>
         </div>

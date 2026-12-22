@@ -2,6 +2,8 @@
 import { landingContent } from "../lib/landing-content";
 import { pagePath, type SiteLanguage, type SitePage } from "../lib/site-pages";
 import CookieConsent from "./CookieConsent.astro";
+import LanguageSwitch from "./LanguageSwitch.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 
 type Page = SitePage | "notFound";
 type Language = SiteLanguage;
@@ -47,4 +49,8 @@ const links = [
     </nav>
   </div>
 </footer>
+<div class="floating-controls">
+  <LanguageSwitch currentPage={currentPage} language={language} />
+  <ThemeToggle />
+</div>
 <CookieConsent privacyHref={pagePath("privacy", language)} />

@@ -46,21 +46,22 @@ export const landingContent = {
       features: "O aplikacji",
       how: "Jak to działa",
       teachers: "Dla nauczycieli",
-      pricing: "Premium",
+      pricing: "Zacznij za darmo",
       languageLabel: "Język strony",
     },
     hero: {
       eyebrow: "Fiszki AI do nauki języków",
       title: "Ucz się słówek z\u00a0własnych materiałów.",
       description:
-        "Zrób zdjęcie podręcznika albo wklej tekst. TripleTalk przygotuje fiszki z tłumaczeniami, przykładami i wymową. Ucz się na ekranie albo słuchaj lekcji w trybie audio, w drodze do pracy czy na spacerze.",
+        "Zrób zdjęcie podręcznika albo wklej tekst. TripleTalk przygotuje fiszki z tłumaczeniami, przykładami i wymową. Ucz się na ekranie albo słuchaj zestawów w trybie audio, w drodze do pracy czy na spacerze.",
       downloadLabel: "Pobierz aplikację",
       appStoreLabel: "Pobierz w App Store",
       googlePlayLabel: "Pobierz z Google Play",
       appStoreCaption: "Pobierz w",
       googlePlayCaption: "Pobierz z",
       previewLabel: "Podgląd aplikacji TripleTalk",
-      image: "/assets/tripletalk-collections-pl.webp",
+      image: "/assets/screens/collections-pl-dark.webp",
+      imageLight: "/assets/screens/collections-pl-light.webp",
       imageAlt:
         "Ekran Kolekcje w TripleTalk z gotowymi zestawami fiszek według tematu i poziomu",
     },
@@ -158,7 +159,7 @@ export const landingContent = {
           icon: "headphones",
           title: "Nauka ze słuchu",
           description:
-            "Nie zawsze masz czas, żeby usiąść z telefonem. Włącz lekcję jak podcast i powtarzaj słówka na spacerze, na rowerze albo podczas treningu.",
+            "Nie zawsze masz czas, żeby usiąść z telefonem. Włącz zestaw jak podcast i powtarzaj słówka na spacerze, na rowerze albo podczas treningu.",
         },
         {
           icon: "languages",
@@ -202,7 +203,7 @@ export const landingContent = {
           number: "03",
           title: "Ucz się, kiedy chcesz",
           description:
-            "Krótka sesja przy kawie albo lekcja audio na spacerze. TripleTalk podpowie Ci, co warto powtórzyć.",
+            "Krótka sesja przy kawie albo zestaw w trybie audio na spacerze. TripleTalk podpowie Ci, co warto powtórzyć.",
         },
       ],
     },
@@ -214,28 +215,31 @@ export const landingContent = {
       listLabel: "Zrzuty ekranu aplikacji TripleTalk",
       items: [
         {
-          image: "/assets/tripletalk-word-selection-pl.webp",
+          image: "/assets/screens/word-selection-pl-dark.webp",
+          imageLight: "/assets/screens/word-selection-pl-light.webp",
           imageAlt:
             "Ekran wyboru słówek w TripleTalk z liczbą znalezionych słów i listą do zaznaczenia",
-          title: "Wybierz słówka ze zdjęcia",
+          title: "Twoje materiały. Twoje fiszki.",
           description:
-            "TripleTalk AI znajduje słówka w tekście, a Ty zaznaczasz te, których chcesz się uczyć.",
+            "Zrób zdjęcie notatek, książki lub dowolnego tekstu. TripleTalk\u00a0AI rozpozna słówka, przetłumaczy je i pozwoli Ci wybrać te, których chcesz się nauczyć.",
         },
         {
-          image: "/assets/tripletalk-review-session-pl.webp",
+          image: "/assets/screens/audio-pl-dark.webp",
+          imageLight: "/assets/screens/audio-pl-light.webp",
           imageAlt:
-            "Sesja nauki TripleTalk z fiszką, przykładowymi zdaniami i przyciskami oceny",
+            "Tryb audio w TripleTalk ze zdaniem do słuchania, falą dźwięku i przyciskami odtwarzacza",
           title: "Powtarzaj we właściwym momencie",
           description:
-            "Oceń, jak dobrze pamiętasz słowo, a aplikacja sama zaplanuje kolejną powtórkę.",
+            "Włącz lekcję audio i utrwalaj słówka w drodze do pracy, podczas spaceru czy treningu.",
         },
         {
-          image: "/assets/tripletalk-dashboard-pl.webp",
+          image: "/assets/screens/dashboard-pl-dark.webp",
+          imageLight: "/assets/screens/dashboard-pl-light.webp",
           imageAlt:
             "Dashboard TripleTalk z serią dni nauki, powtórką dnia i postępem w tym tygodniu",
-          title: "Śledź swoje postępy",
+          title: "Zobacz, jak każdego dnia robisz postępy",
           description:
-            "Każdy dzień nauki przybliża Cię do celu. Zobacz, jak rośnie Twoja wiedza, i zachowaj motywację na dłużej.",
+            "Śledź swoje wyniki, buduj nawyk nauki i zapamiętuj coraz więcej.",
         },
       ],
     },
@@ -245,56 +249,55 @@ export const landingContent = {
       description:
         "Uczysz w szkole, dajesz korepetycje albo prowadzisz kursy językowe? W zakładce Szkoła przygotujesz lekcje dla swoich uczniów, a oni nauczą się z nich na własnych telefonach, kiedy tylko chcą.",
       points: [
-        "Utwórz klasę i zaproś do niej uczniów",
-        "Przygotuj lekcję i udostępnij ją klasie w wybranym terminie",
-        "Przeglądaj statystyki nauki twoich klas",
-        "Uczniowie oszczędzają czas i uczą się z gotowych materiałów",
+        "Twórz klasy i zapraszaj uczniów",
+        "Przygotowuj lekcje i udostępniaj je jednym kliknięciem",
+        "Planuj naukę i kontroluj postępy swoich klas",
+        "Uczniowie dostają gotowe lekcje i mogą od razu zacząć naukę",
       ],
       linkLabel: "Jak działa Szkoła",
       linkHref: "/guide/#pl-10-szkoła-nauka-w-klasie",
       imageAlt:
-        "Ekran klasy w TripleTalk z aktywnymi i zaplanowanymi lekcjami dla uczniów",
-      statsImageAlt:
-        "Ekran statystyk lekcji w TripleTalk z rozkładem wyników klasy oraz fiszkami znanymi najlepiej i najsłabiej",
+        "Ilustracja: na ekranie telefonu smok TripleTalk prowadzi lekcję przy tablicy z fiszkami, a małe smoki uczą się na swoich telefonach",
     },
     pricing: {
-      eyebrow: "Za darmo i Premium",
-      title: "Zacznij za darmo.",
+      eyebrow: "Twoja nauka. Twoje możliwości.",
+      title: "Mniej wkuwania. Więcej\u00a0zapamiętywania.",
       description:
-        "Na dobry początek dostajesz od nas w prezencie okres Premium i fiszki TripleTalk AI. Wypróbuj wszystko, a potem zdecyduj, czego naprawdę potrzebujesz.",
+        "Zacznij za darmo i przekonaj się, jak TripleTalk pomaga Ci skuteczniej uczyć się języków. Odkryj możliwości TripleTalk\u00a0AI.",
       plans: [
         {
           name: "Darmowe konto",
           price: "0 zł",
           priceNote: "na zawsze",
           badge: "",
-          description: "Wszystko, czego potrzebujesz, żeby zacząć.",
+          description:
+            "Wszystko, by rozpocząć naukę i robić postępy we własnym tempie.",
           features: [
-            "Fiszki z TripleTalk AI, nawet z pisma odręcznego*",
-            "Tłumaczenie, przykładowe zdanie i wymowa na każdej fiszce",
-            "Własne lekcje, do 400 fiszek w każdej",
-            "Tłumaczenia na wszystkie języki dostępne w aplikacji",
-            "Zaawansowany i sprawdzony mechanizm powtórek",
-            "Odmiana czasowników i darmowe kolekcje",
-            "Rola ucznia w Szkole",
+            "Zamieniaj zdjęcia notatek i własne materiały w fiszki dzięki TripleTalk\u00a0AI.*",
+            "Rozumiej i zapamiętuj. Poznaj tłumaczenie, kontekst i poprawną wymowę każdego słówka.",
+            "Twórz własne zestawy i ucz się dokładnie tego, czego potrzebujesz.",
+            "Ucz się w swoim języku. Tłumacz fiszki na wszystkie dostępne języki.",
+            "Zapamiętuj na dłużej dzięki inteligentnym powtórkom.",
+            "Poznawaj odmiany czasowników i korzystaj z darmowych, gotowych kolekcji.",
+            "Nie zapominaj o nauce. Otrzymuj przypomnienia o powtórkach.",
+            "Dołączaj do klas i ucz się z materiałów udostępnionych przez nauczyciela.",
           ],
           note: "* Wystarczy pakiet fiszek AI, bez subskrypcji.",
           featured: false,
         },
         {
           name: "Premium",
-          price: "Plany dopasowane do Ciebie",
+          price: "Rozwiń swoją naukę",
           priceNote: "",
           badge: "Najwięcej możliwości",
-          description: "Dla tych, którzy chcą więcej.",
+          description: "Więcej możliwości. Więcej nauki.\nWięcej postępów.",
           features: [
             "Wszystko z darmowego konta, a do tego:",
-            "Nauka dwóch języków naraz",
-            "Dużo więcej miejsca na lekcje",
-            "Gotowe kolekcje Premium, od razu do nauki",
-            "Odtwarzanie lekcji w trybie audio",
-            "Przypomnienia, kiedy czas na powtórkę",
-            "Rola nauczyciela w Szkole",
+            "Rozwijaj dwa języki jednocześnie, na tych samych fiszkach.",
+            "Twórz dużo więcej zestawów i rozwijaj własne kolekcje słówek.",
+            "Odkrywaj gotowe kolekcje Premium i zacznij naukę bez przygotowywania materiałów.",
+            "Słuchaj całych zestawów i ucz się nawet wtedy, gdy nie patrzysz na ekran.",
+            "Twórz własne klasy, udostępniaj lekcje i wspieraj naukę swoich uczniów.",
           ],
           note: "Plan miesięczny, kwartalny lub roczny. Cenę zobaczysz w App Store lub Google Play.",
           featured: true,
@@ -308,22 +311,22 @@ export const landingContent = {
         {
           question: "Czy TripleTalk jest darmowy?",
           answer:
-            "Tak. Na darmowym koncie tworzysz własne lekcje, uczysz się jednego języka i korzystasz z powtórek oraz darmowych kolekcji. Na start dostajesz też pulę fiszek AI i okres Premium w prezencie.",
+            "Tak! Możesz korzystać z TripleTalk bezpłatnie, tworzyć własne zestawy i uczyć się jednego wybranego języka. Masz dostęp do inteligentnych powtórek i darmowych kolekcji. Na start otrzymujesz również pakiet fiszek AI i okres Premium w prezencie.",
         },
         {
           question: "Skąd biorą się tłumaczenia i nagrania?",
           answer:
-            "Przygotowuje je TripleTalk AI. Każdą fiszkę możesz potem przejrzeć i poprawić, a przykładowe zdania dopasować do swoich zainteresowań.",
+            "Przygotowuje je TripleTalk AI. Każdą fiszkę możesz edytować, poprawić tłumaczenie i dostosować przykładowe zdania do swoich zainteresowań.",
         },
         {
           question: "Czy mogę korzystać z TripleTalk na kilku urządzeniach?",
           answer:
-            "Tak. Zaloguj się na to samo konto, a lekcje, postępy i ustawienia będą takie same na telefonie i tablecie.",
+            "Tak! Zaloguj się na to samo konto, aby korzystać ze swoich zestawów, postępów i ustawień na różnych urządzeniach.",
         },
         {
           question: "Co dzieje się ze zdjęciami, które dodaję?",
           answer:
-            "Służą wyłącznie do przygotowania fiszek. Usuwamy je razem z lekcją albo kontem.",
+            "Zdjęcia wykorzystujemy do tworzenia fiszek. Usuwamy je razem z zestawem lub kontem.",
         },
       ],
       moreLabel: "Więcej odpowiedzi znajdziesz w instrukcji",
@@ -353,21 +356,22 @@ export const landingContent = {
       features: "About the app",
       how: "How it works",
       teachers: "For teachers",
-      pricing: "Premium",
+      pricing: "Start for free",
       languageLabel: "Site language",
     },
     hero: {
       eyebrow: "AI flashcards for language learning",
       title: "Learn vocabulary from your own materials.",
       description:
-        "Snap a textbook page or paste text. TripleTalk creates flashcards with translations, examples and pronunciation. Learn on screen or listen to lessons in audio mode, on your commute or out for a walk.",
+        "Snap a textbook page or paste text. TripleTalk creates flashcards with translations, examples and pronunciation. Learn on screen or listen to sets in audio mode, on your commute or out for a walk.",
       downloadLabel: "Download the app",
       appStoreLabel: "Download on the App Store",
       googlePlayLabel: "Get it on Google Play",
       appStoreCaption: "Download on the",
       googlePlayCaption: "Get it on",
       previewLabel: "TripleTalk app preview",
-      image: "/assets/tripletalk-collections-en.webp",
+      image: "/assets/screens/collections-en-dark.webp",
+      imageLight: "/assets/screens/collections-en-light.webp",
       imageAlt:
         "TripleTalk Collections screen with ready-made flashcard sets by topic and level",
     },
@@ -465,7 +469,7 @@ export const landingContent = {
           icon: "headphones",
           title: "Learn by listening",
           description:
-            "You don't always have time to sit down with your phone. Play a lesson like a podcast and review words on a walk, on your bike or during a workout.",
+            "You don't always have time to sit down with your phone. Play a set like a podcast and review words on a walk, on your bike or during a workout.",
         },
         {
           icon: "languages",
@@ -509,7 +513,7 @@ export const landingContent = {
           number: "03",
           title: "Learn whenever you like",
           description:
-            "A short session over coffee or an audio lesson on a walk. TripleTalk shows you what's worth reviewing.",
+            "A short session over coffee or a set in audio mode on a walk. TripleTalk shows you what's worth reviewing.",
         },
       ],
     },
@@ -521,28 +525,31 @@ export const landingContent = {
       listLabel: "TripleTalk app screenshots",
       items: [
         {
-          image: "/assets/tripletalk-word-selection-en.webp",
+          image: "/assets/screens/word-selection-en-dark.webp",
+          imageLight: "/assets/screens/word-selection-en-light.webp",
           imageAlt:
             "TripleTalk word selection screen with the number of words found and a list to tick",
-          title: "Pick words from a photo",
+          title: "Your materials. Your flashcards.",
           description:
-            "TripleTalk AI finds the words in your text, and you tick the ones you want to learn.",
+            "Take a photo of your notes, a book or any text. TripleTalk\u00a0AI recognizes the words, translates them and lets you pick the ones you want to learn.",
         },
         {
-          image: "/assets/tripletalk-review-session-en.webp",
+          image: "/assets/screens/audio-en-dark.webp",
+          imageLight: "/assets/screens/audio-en-light.webp",
           imageAlt:
-            "TripleTalk study session with a flashcard, example sentences and rating buttons",
+            "TripleTalk audio mode with a sentence to listen to, a sound wave and player buttons",
           title: "Review at the right moment",
           description:
-            "Rate how well you remember a word, and the app schedules the next review for you.",
+            "Play an audio lesson and reinforce your vocabulary on your commute, on a walk or during a workout.",
         },
         {
-          image: "/assets/tripletalk-dashboard-en.webp",
+          image: "/assets/screens/dashboard-en-dark.webp",
+          imageLight: "/assets/screens/dashboard-en-light.webp",
           imageAlt:
             "TripleTalk dashboard with a learning streak, the daily review and this week's progress",
-          title: "Track your progress",
+          title: "See the progress you make every day",
           description:
-            "Every day of learning brings you closer to your goal. Watch your knowledge grow and stay motivated for longer.",
+            "Track your results, build a learning habit and remember more and more.",
         },
       ],
     },
@@ -552,56 +559,55 @@ export const landingContent = {
       description:
         "Do you teach at a school, give private lessons or run language courses? In the School tab you prepare lessons for your students, and they learn from them on their own phones whenever they like.",
       points: [
-        "Create a class and invite your students",
-        "Prepare a lesson and share it with the class for the dates you choose",
-        "Review your classes' learning statistics",
-        "Students save time by learning from ready-made materials",
+        "Create classes and invite students",
+        "Prepare lessons and share them with one click",
+        "Plan the learning and keep track of your classes' progress",
+        "Students get ready-made lessons and can start learning right away",
       ],
       linkLabel: "How School works",
       linkHref: "/en/guide/#en-10-school-learning-in-a-class",
       imageAlt:
-        "TripleTalk class screen with active and scheduled lessons for students",
-      statsImageAlt:
-        "TripleTalk lesson statistics screen with the class's results and the flashcards known best and worst",
+        "Illustration: on a phone screen the TripleTalk dragon teaches at a board with flashcards while little dragons learn on their own phones",
     },
     pricing: {
-      eyebrow: "Free and Premium",
-      title: "Start for free.",
+      eyebrow: "Your learning. Your possibilities.",
+      title: "Less cramming. More\u00a0remembering.",
       description:
-        "To get you started, we give you a Premium trial and TripleTalk AI flashcards as a gift. Try everything, then decide what you really need.",
+        "Start for free and see how TripleTalk helps you learn languages more effectively. Discover what TripleTalk\u00a0AI can do.",
       plans: [
         {
           name: "Free account",
           price: "Free",
           priceNote: "forever",
           badge: "",
-          description: "Everything you need to get started.",
+          description:
+            "Everything you need to start learning and make progress at your own pace.",
           features: [
-            "TripleTalk AI flashcards, even from handwriting*",
-            "A translation, example sentence and audio on every card",
-            "Your own lessons, up to 400 flashcards each",
-            "Translations into every language in the app",
-            "Advanced, proven spaced repetition",
-            "Verb forms and free collections",
-            "The student role in School",
+            "Turn photos of your notes and your own materials into flashcards with TripleTalk\u00a0AI.*",
+            "Understand and remember. Get the translation, context and correct pronunciation of every word.",
+            "Create your own sets and learn exactly what you need.",
+            "Learn in your own language. Translate flashcards into every available language.",
+            "Remember for longer with smart reviews.",
+            "Explore verb forms and use free, ready-made collections.",
+            "Keep up with your learning. Get reminders when it's time to review.",
+            "Join classes and learn from materials shared by your teacher.",
           ],
           note: "* Just add an AI flashcard pack, no subscription.",
           featured: false,
         },
         {
           name: "Premium",
-          price: "Plans that fit you",
+          price: "Take your learning further",
           priceNote: "",
           badge: "Get the most",
-          description: "For when you want more.",
+          description: "More possibilities. More learning.\nMore progress.",
           features: [
             "Everything in Free, plus:",
-            "Learn two languages at once",
-            "Much more room for your lessons",
-            "Ready-made Premium collections to start right away",
-            "Play lessons in audio mode",
-            "Reminders when it's time to review",
-            "The teacher role in School",
+            "Learn two languages at the same time, on the same flashcards.",
+            "Create many more sets and grow your own word collections.",
+            "Discover ready-made Premium collections and start learning with no prep.",
+            "Listen to whole sets and learn even when you're not looking at the screen.",
+            "Create your own classes, share lessons and support your students' learning.",
           ],
           note: "Monthly, quarterly or yearly plan. You'll see the price in the App Store or Google Play.",
           featured: true,
@@ -615,22 +621,22 @@ export const landingContent = {
         {
           question: "Is TripleTalk free?",
           answer:
-            "Yes. On a free account you create your own lessons, learn one language, and use reviews and free collections. You also get a set of AI flashcards and a Premium trial as a welcome gift.",
+            "Yes! You can use TripleTalk for free, create your own sets and learn one language of your choice. You get access to smart reviews and free collections. You also start with a pack of AI flashcards and a Premium trial as a gift.",
         },
         {
           question: "Where do the translations and recordings come from?",
           answer:
-            "TripleTalk AI prepares them. You can review and edit every flashcard, and tailor example sentences to your interests.",
+            "TripleTalk AI prepares them. You can edit every flashcard, correct the translation and adapt the example sentences to your interests.",
         },
         {
           question: "Can I use TripleTalk on more than one device?",
           answer:
-            "Yes. Sign in to the same account, and your lessons, progress and settings are the same on your phone and tablet.",
+            "Yes! Sign in to the same account to use your sets, progress and settings on different devices.",
         },
         {
           question: "What happens to the photos I add?",
           answer:
-            "They're used only to prepare flashcards. We delete them together with the lesson or your account.",
+            "We use photos to create flashcards. We delete them together with the set or your account.",
         },
       ],
       moreLabel: "Find more answers in the guide",
@@ -660,7 +666,7 @@ export const landingContent = {
       features: "Über die App",
       how: "So funktioniert's",
       teachers: "Für Lehrkräfte",
-      pricing: "Premium",
+      pricing: "Kostenlos starten",
       languageLabel: "Sprache der Website",
     },
     hero: {
@@ -674,7 +680,8 @@ export const landingContent = {
       appStoreCaption: "Laden im",
       googlePlayCaption: "Jetzt bei",
       previewLabel: "Vorschau der TripleTalk App",
-      image: "/assets/tripletalk-collections-de.webp",
+      image: "/assets/screens/collections-de-dark.webp",
+      imageLight: "/assets/screens/collections-de-light.webp",
       imageAlt:
         "Bildschirm Sammlungen in TripleTalk mit fertigen Karteikarten-Sets nach Thema und Niveau",
     },
@@ -828,28 +835,31 @@ export const landingContent = {
       listLabel: "Screenshots der TripleTalk App",
       items: [
         {
-          image: "/assets/tripletalk-word-selection-de.webp",
+          image: "/assets/screens/word-selection-de-dark.webp",
+          imageLight: "/assets/screens/word-selection-de-light.webp",
           imageAlt:
             "Wortauswahl in TripleTalk mit der Zahl der gefundenen Wörter und einer Liste zum Anhaken",
-          title: "Wörter aus dem Foto auswählen",
+          title: "Dein Material. Deine Karteikarten.",
           description:
-            "TripleTalk AI findet die Wörter im Text, und du hakst die an, die du lernen willst.",
+            "Fotografiere Notizen, ein Buch oder einen beliebigen Text. TripleTalk\u00a0AI erkennt die Wörter, übersetzt sie und lässt dich die auswählen, die du lernen willst.",
         },
         {
-          image: "/assets/tripletalk-review-session-de.webp",
+          image: "/assets/screens/audio-de-dark.webp",
+          imageLight: "/assets/screens/audio-de-light.webp",
           imageAlt:
-            "Lernsitzung in TripleTalk mit einer Karteikarte, Beispielsätzen und Bewertungsknöpfen",
+            "Audiomodus in TripleTalk mit einem Satz zum Anhören, einer Schallwelle und den Wiedergabetasten",
           title: "Im richtigen Moment wiederholen",
           description:
-            "Bewerte, wie gut du ein Wort kennst, und die App plant die nächste Wiederholung für dich.",
+            "Starte eine Audiolektion und festige deine Vokabeln auf dem Weg zur Arbeit, beim Spaziergang oder beim Training.",
         },
         {
-          image: "/assets/tripletalk-dashboard-de.webp",
+          image: "/assets/screens/dashboard-de-dark.webp",
+          imageLight: "/assets/screens/dashboard-de-light.webp",
           imageAlt:
             "TripleTalk Dashboard mit Lernserie, Tagesziel und dem Fortschritt dieser Woche",
-          title: "Behalte deinen Fortschritt im Blick",
+          title: "Sieh, wie du jeden Tag Fortschritte machst",
           description:
-            "Jeder Lerntag bringt dich deinem Ziel näher. Sieh zu, wie dein Wissen wächst, und bleib länger motiviert.",
+            "Verfolge deine Ergebnisse, mach Lernen zur Gewohnheit und merk dir immer mehr.",
         },
       ],
     },
@@ -859,57 +869,55 @@ export const landingContent = {
       description:
         "Du unterrichtest an einer Schule, gibst Nachhilfe oder leitest Sprachkurse? Im Bereich Schule bereitest du Lektionen für deine Schüler vor, und sie lernen damit auf ihrem eigenen Handy, wann immer sie wollen.",
       points: [
-        "Erstelle eine Klasse und lade deine Schüler ein",
-        "Bereite eine Lektion vor und teile sie für einen gewählten Zeitraum mit der Klasse",
-        "Sieh dir die Lernstatistiken deiner Klassen an",
-        "Schüler sparen Zeit und lernen mit fertigen Materialien",
+        "Erstelle Klassen und lade Schüler ein",
+        "Bereite Lektionen vor und teile sie mit einem Klick",
+        "Plane das Lernen und behalte die Fortschritte deiner Klassen im Blick",
+        "Schüler bekommen fertige Lektionen und können sofort loslegen",
       ],
       linkLabel: "So funktioniert die Schule",
       linkHref: "/de/guide/#de-10-schule-lernen-in-der-klasse",
       imageAlt:
-        "Klassenansicht in TripleTalk mit aktiven und geplanten Lektionen für Schüler",
-      statsImageAlt:
-        "Lektionsstatistik in TripleTalk mit der Verteilung der Klassenergebnisse und den am besten und am schwächsten gekannten Karten",
+        "Illustration: Auf einem Handydisplay unterrichtet der TripleTalk Drache an einer Tafel mit Karteikarten, und kleine Drachen lernen an ihren eigenen Handys",
     },
     pricing: {
-      eyebrow: "Kostenlos und Premium",
-      title: "Starte kostenlos.",
+      eyebrow: "Dein Lernen. Deine Möglichkeiten.",
+      title: "Weniger pauken. Mehr\u00a0behalten.",
       description:
-        "Zum Start schenken wir dir eine Premium-Testphase und TripleTalk AI-Karteikarten. Probier alles aus und entscheide dann, was du wirklich brauchst.",
+        "Starte kostenlos und erlebe, wie TripleTalk dir hilft, Sprachen effektiver zu lernen. Entdecke die Möglichkeiten von TripleTalk\u00a0AI.",
       plans: [
         {
           name: "Kostenloses Konto",
           price: "0 €",
           priceNote: "für immer",
           badge: "",
-          description: "Alles, was du für den Start brauchst.",
+          description:
+            "Alles, um mit dem Lernen zu beginnen und in deinem Tempo voranzukommen.",
           features: [
-            "Karteikarten mit TripleTalk AI, sogar aus Handschrift*",
-            "Übersetzung, Beispielsatz und Aussprache auf jeder Karte",
-            "Eigene Sets mit bis zu 400 Karten",
-            "Übersetzungen in alle Sprachen der App",
-            "Ausgereiftes, bewährtes Wiederholungssystem",
-            "Verbformen und kostenlose Sammlungen",
-            "Erinnerungen ans Wiederholen",
-            "Schülerrolle in der Schule",
+            "Verwandle Fotos deiner Notizen und eigenes Material mit TripleTalk\u00a0AI in Karteikarten.*",
+            "Verstehen und behalten. Entdecke Übersetzung, Kontext und richtige Aussprache zu jedem Wort.",
+            "Erstelle eigene Sets und lerne genau das, was du brauchst.",
+            "Lerne in deiner Sprache. Übersetze Karteikarten in alle verfügbaren Sprachen.",
+            "Behalte Wörter länger dank intelligenter Wiederholungen.",
+            "Entdecke Verbformen und nutze kostenlose, fertige Sammlungen.",
+            "Bleib dran. Lass dich ans Wiederholen erinnern.",
+            "Tritt Klassen bei und lerne mit Material, das deine Lehrkraft teilt.",
           ],
           note: "* Ein Paket mit AI-Karteikarten reicht, ohne Abo.",
           featured: false,
         },
         {
           name: "Premium",
-          price: "Pläne, die zu dir passen",
+          price: "Bring dein Lernen voran",
           priceNote: "",
           badge: "Am meisten drin",
-          description: "Für alle, die mehr wollen.",
+          description: "Mehr Möglichkeiten. Mehr Lernen.\nMehr Fortschritt.",
           features: [
             "Alles aus dem kostenlosen Konto, dazu:",
-            "Zwei Sprachen gleichzeitig lernen",
-            "Viel mehr Platz für deine Sets",
-            "Fertige Premium-Sammlungen, sofort lernbereit",
-            "Sets im Hintergrund anhören",
-            "Erinnerungen zu jeder Wiederholungszeit und an deine Serie",
-            "Rolle als Lehrkraft in der Schule",
+            "Lerne zwei Sprachen gleichzeitig, auf denselben Karteikarten.",
+            "Erstelle viel mehr Sets und baue deine eigenen Wortsammlungen aus.",
+            "Entdecke fertige Premium-Sammlungen und lerne ohne Vorbereitung los.",
+            "Hör dir ganze Sets an und lerne auch, wenn du nicht auf den Bildschirm schaust.",
+            "Erstelle eigene Klassen, teile Lektionen und unterstütze deine Lernenden.",
           ],
           note: "Monats-, Quartals- oder Jahresplan. Den Preis siehst du im App Store oder bei Google Play.",
           featured: true,
@@ -923,22 +931,22 @@ export const landingContent = {
         {
           question: "Ist TripleTalk kostenlos?",
           answer:
-            "Ja. Mit dem kostenlosen Konto erstellst du eigene Sets, lernst eine Sprache und nutzt Wiederholungen, Erinnerungen und kostenlose Sammlungen. Zum Start bekommst du außerdem AI-Karteikarten und eine Premium-Testphase geschenkt.",
+            "Ja! Du kannst TripleTalk kostenlos nutzen, eigene Sets erstellen und eine Sprache deiner Wahl lernen. Du hast Zugriff auf intelligente Wiederholungen und kostenlose Sammlungen. Zum Start bekommst du außerdem ein Paket AI-Karteikarten und eine Premium-Testphase geschenkt.",
         },
         {
           question: "Woher kommen die Übersetzungen und Aufnahmen?",
           answer:
-            "TripleTalk AI erstellt sie. Du kannst jede Karte danach ansehen und korrigieren und die Beispielsätze an deine Interessen anpassen.",
+            "TripleTalk AI erstellt sie. Du kannst jede Karte bearbeiten, die Übersetzung korrigieren und die Beispielsätze an deine Interessen anpassen.",
         },
         {
           question: "Kann ich TripleTalk auf mehreren Geräten nutzen?",
           answer:
-            "Ja. Melde dich mit demselben Konto an, und deine Sets, dein Fortschritt und deine Einstellungen sind auf Handy und Tablet gleich.",
+            "Ja! Melde dich mit demselben Konto an, um deine Sets, deinen Fortschritt und deine Einstellungen auf verschiedenen Geräten zu nutzen.",
         },
         {
           question: "Was passiert mit den Fotos, die ich hinzufüge?",
           answer:
-            "Sie dienen nur dazu, Karteikarten zu erstellen. Wir löschen sie zusammen mit dem Set oder deinem Konto.",
+            "Wir verwenden Fotos, um Karteikarten zu erstellen. Wir löschen sie zusammen mit dem Set oder deinem Konto.",
         },
       ],
       moreLabel: "Weitere Antworten findest du in der Anleitung",

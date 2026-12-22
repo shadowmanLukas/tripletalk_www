@@ -4,6 +4,7 @@
 // other devices see both store buttons. Not indexed and not in the sitemap.
 import "../styles/global.css";
 import StoreButtons from "../components/StoreButtons.astro";
+import ThemeInit from "../components/ThemeInit.astro";
 import { DEFAULT_MEDIUM, DEFAULT_SOURCE, storeLinks } from "../lib/store-redirect";
 
 const fallback = storeLinks(DEFAULT_SOURCE, DEFAULT_MEDIUM, null);
@@ -14,6 +15,7 @@ const fallback = storeLinks(DEFAULT_SOURCE, DEFAULT_MEDIUM, null);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <ThemeInit />
     <meta name="robots" content="noindex, nofollow" />
     <title>TripleTalk – pobierz aplikację</title>
     <link rel="icon" href="/favicon.png" type="image/png" />

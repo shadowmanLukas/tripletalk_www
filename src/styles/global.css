@@ -49,14 +49,33 @@
   text-rendering: optimizeLegibility;
 }
 
-/* Dark theme, picked automatically from the system or browser setting. The admin panel has its
-   own theme switch, so it is left out. */
-:root:not(:has(.admin-body)) {
-  color-scheme: light dark;
+/* Dark theme: the system or browser setting, unless the visitor picked a theme with the floating
+   switch (data-theme on <html>, src/scripts/site-theme.ts). Used only on the root element. The admin
+   panel has its own theme switch, so it is left out. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-theme="light"])) {
+      @slot;
+    }
+  }
+
+  &:where([data-theme="dark"]) {
+    @slot;
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(.admin-body)) {
+:root:not(:has(.admin-body)) {
+  color-scheme: light dark;
+
+  &:where([data-theme="light"]) {
+    color-scheme: light;
+  }
+
+  &:where([data-theme="dark"]) {
+    color-scheme: dark;
+  }
+
+  @variant dark {
     --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.25);
     --shadow-panel: 0 24px 60px rgba(0, 0, 0, 0.35);
     --text-strong: #f1f5fb;
@@ -88,59 +107,62 @@
     --inverse-text: #071632;
     --header-bg: rgba(10, 17, 30, 0.86);
   }
-}
 
-/* On a dark page the phone frames get thinner and a faint outline, and the Premium card a
-   light edge, so they stand out without looking heavy. */
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(.admin-body))
-    :is(.phone-frame, .app-preview-screen, .school-phone) {
-    border-width: 4px;
-    border-color: #05080f;
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.12),
-      0 24px 60px rgba(0, 0, 0, 0.45);
-  }
+  /* On a dark page the phone frames get thinner and a faint outline, and the Premium card a
+     light edge, so they stand out without looking heavy. */
+  @variant dark {
+    & :is(.phone-frame, .app-preview-screen) {
+      border-width: 4px;
+      border-color: #05080f;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.12),
+        0 24px 60px rgba(0, 0, 0, 0.45);
+    }
 
-  :root:not(:has(.admin-body)) .plan-featured {
-    border-color: rgba(255, 255, 255, 0.1);
-  }
+    & .only-light {
+      display: none;
+    }
 
-  :root:not(:has(.admin-body)) .school-phone {
-    border-bottom-width: 0;
-  }
+    & .only-dark {
+      display: block;
+    }
 
-  :root:not(:has(.admin-body)) .download {
-    position: relative;
-    background:
-      radial-gradient(
-        circle at 85% 0%,
-        rgba(108, 92, 231, 0.22),
-        transparent 45%
-      ),
-      radial-gradient(
-        circle at 10% 100%,
-        rgba(14, 196, 182, 0.12),
-        transparent 40%
-      ),
-      var(--bg-2);
-  }
+    & .plan-featured {
+      border-color: rgba(255, 255, 255, 0.1);
+    }
 
-  :root:not(:has(.admin-body)) .download::before {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: min(100% - 32px, 1200px);
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--line) 20%,
-      var(--line) 80%,
-      transparent
-    );
-    content: "";
-    transform: translateX(-50%);
+    & .download {
+      position: relative;
+      background:
+        radial-gradient(
+          circle at 85% 0%,
+          rgba(108, 92, 231, 0.22),
+          transparent 45%
+        ),
+        radial-gradient(
+          circle at 10% 100%,
+          rgba(14, 196, 182, 0.12),
+          transparent 40%
+        ),
+        var(--bg-2);
+    }
+
+    & .download::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: min(100% - 32px, 1200px);
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--line) 20%,
+        var(--line) 80%,
+        transparent
+      );
+      content: "";
+      transform: translateX(-50%);
+    }
   }
 }
 
@@ -303,62 +325,6 @@ body.menu-open {
 .nav-links > a:hover,
 .nav-links > a.is-active,
 .nav-links > a[aria-current="page"] {
-  color: var(--accent-text);
-}
-
-.nav-actions {
-  display: flex;
-  justify-content: center;
-  margin-top: auto;
-  padding-top: 24px;
-}
-
-/* Language menu: in the mobile menu the three languages sit in a row; on wide screens they fold
-   into a small "globe + code" dropdown (see the 1024px block). */
-.language-menu {
-  position: relative;
-}
-
-.language-menu-toggle {
-  display: none;
-}
-
-.language-list {
-  display: flex;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.language-list a,
-.language-list button {
-  display: block;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 8px 14px;
-  background: transparent;
-  color: var(--text-3);
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
-}
-
-.language-list a:hover,
-.language-list button:hover {
-  background: var(--surface-2);
-  color: var(--text-strong);
-}
-
-.language-list [aria-current="true"] {
-  border-color: transparent;
-  background: var(--accent-soft);
   color: var(--accent-text);
 }
 
@@ -642,10 +608,10 @@ h3 {
   width: min(78vw, 290px);
   aspect-ratio: 1206 / 2622;
   overflow: hidden;
-  border: 10px solid #071632;
+  border: 6px solid #071632;
   border-radius: 34px;
   padding: 0;
-  background: #0f1422;
+  background: var(--surface);
   box-shadow: 0 24px 60px rgba(7, 22, 50, 0.16);
 }
 
@@ -701,6 +667,20 @@ h3 {
   color: var(--text-muted);
   font-size: 1.04rem;
   line-height: 1.65;
+}
+
+/* The mascot sits on the letters of the section slogan. */
+.mascot-heading {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.mascot-heading-image {
+  width: 168px;
+  height: auto;
+  /* Closes the line-height gap, so the paws rest on the letters. */
+  margin-bottom: -4px;
+  pointer-events: none;
 }
 
 .use-cases-layout {
@@ -1065,9 +1045,9 @@ h3 {
   position: relative;
   aspect-ratio: 920 / 2000;
   overflow: hidden;
-  border: 9px solid #071632;
+  border: 6px solid #071632;
   border-radius: 34px;
-  background: #0f1422;
+  background: var(--surface);
   box-shadow:
     0 24px 50px rgba(7, 22, 50, 0.18),
     inset 0 0 0 1px rgba(255, 255, 255, 0.06);
@@ -1350,38 +1330,14 @@ h3 {
 
 /* The phone rises from the bottom edge of the card. */
 .school-visual {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
   justify-self: center;
-  align-self: end;
-  margin-bottom: -28px;
+  width: min(88%, 400px);
 }
 
-.school-phone {
-  flex: none;
-  width: min(44vw, 280px);
-  height: 340px;
-  overflow: hidden;
-  border: 10px solid #071632;
-  border-bottom: 0;
-  border-radius: 34px 34px 0 0;
-  background: #0f1422;
-  box-shadow: 0 24px 60px rgba(7, 22, 50, 0.18);
-}
-
-.school-phone img {
-  display: block;
+.school-illustration {
   width: 100%;
   height: auto;
-}
-
-.school-phone-small {
-  width: min(30vw, 170px);
-  height: 230px;
-  border-width: 7px;
-  border-radius: 24px 24px 0 0;
+  filter: drop-shadow(0 22px 26px rgba(7, 22, 50, 0.16));
 }
 
 /* Plans: two cards of equal height. */
@@ -1441,7 +1397,6 @@ h3 {
   font-weight: 600;
 }
 
-
 .plan-store-note {
   margin: 20px 0 0;
   color: #8fa0b3;
@@ -1464,6 +1419,7 @@ sup.plan-mark {
 }
 
 .plan-description {
+  white-space: pre-line;
   margin: 10px 0 0;
   color: var(--text-muted);
 }
@@ -1693,10 +1649,6 @@ sup.plan-mark {
   .school-card {
     padding: 36px;
   }
-
-  .school-visual {
-    margin-bottom: -36px;
-  }
 }
 
 @media (min-width: 900px) {
@@ -1709,26 +1661,11 @@ sup.plan-mark {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
     gap: 48px;
-    padding: 48px 48px 0;
-  }
-
-  .school-copy {
-    padding-bottom: 48px;
+    padding: 48px;
   }
 
   .school-visual {
-    justify-self: end;
-    margin-bottom: 0;
-  }
-
-  .school-phone {
-    width: min(24vw, 270px);
-    height: 460px;
-  }
-
-  .school-phone-small {
-    width: min(16vw, 170px);
-    height: 300px;
+    width: 84%;
   }
 
   .faq-contact {
@@ -2795,72 +2732,6 @@ sup.plan-mark {
     background: var(--accent-soft);
     color: var(--accent-text);
   }
-
-  .nav-actions {
-    margin: 0 0 0 10px;
-    border-left: 1px solid var(--border);
-    padding: 0 0 0 10px;
-  }
-
-  .language-menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 0;
-    border-radius: 8px;
-    padding: 8px 10px;
-    background: transparent;
-    color: var(--text-3);
-    cursor: pointer;
-    font: inherit;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-  }
-
-  .language-menu-toggle:hover,
-  .language-menu.is-open .language-menu-toggle {
-    background: var(--surface-2);
-    color: var(--text-strong);
-  }
-
-  .language-menu-chevron {
-    transition: transform 0.15s ease;
-  }
-
-  .language-menu.is-open .language-menu-chevron {
-    transform: rotate(180deg);
-  }
-
-  .language-list {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    z-index: 30;
-    display: none;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 150px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 6px;
-    background: var(--surface);
-    box-shadow: var(--shadow-panel);
-  }
-
-  .language-menu.is-open .language-list {
-    display: flex;
-  }
-
-  .language-list a,
-  .language-list button {
-    width: 100%;
-    border: 0;
-    border-radius: 8px;
-    padding: 9px 12px;
-    font-size: 0.92rem;
-    text-align: left;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2964,4 +2835,113 @@ sup.plan-mark {
 
 .footer-cookie-settings:hover {
   color: var(--accent-text);
+}
+
+/* Floating light/dark switch (src/components/ThemeToggle.astro), under the header and its menu. */
+.floating-controls {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 15;
+  display: flex;
+  gap: 8px;
+}
+
+/* The full-screen mobile menu would cover them (its header has z-index 20). */
+body.menu-open .floating-controls {
+  z-index: 25;
+}
+
+.floating-control {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 0;
+  background: var(--header-bg);
+  box-shadow: var(--shadow-card);
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0.75;
+  transition:
+    opacity 0.15s ease,
+    color 0.15s ease;
+}
+
+.floating-control:hover,
+.floating-control:focus-visible,
+.floating-control[aria-expanded="true"] {
+  color: var(--accent-text);
+  opacity: 1;
+}
+
+.language-menu {
+  position: relative;
+}
+
+.language-list {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 140px;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
+  list-style: none;
+}
+
+.language-menu.is-open .language-list {
+  display: flex;
+}
+
+.language-list a,
+.language-list button {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.language-list a:hover,
+.language-list button:hover {
+  background: var(--surface-2);
+  color: var(--text-strong);
+}
+
+.language-list [aria-current="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle[data-next="light"] .theme-toggle-moon,
+.theme-toggle[data-next="dark"] .theme-toggle-sun {
+  display: none;
+}
+
+/* Images for one theme only; the dark theme swaps them at the top of
+   this file. */
+.only-dark {
+  display: none;
 }

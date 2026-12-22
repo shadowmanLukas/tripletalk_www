@@ -1,0 +1,43 @@
+---
+// An app screenshot or illustration in a light and a dark version. CSS shows the one for the active theme
+// (.only-light / .only-dark) and "lazy" keeps the hidden one from downloading.
+interface Props {
+  class: string;
+  light: string;
+  dark: string;
+  alt: string;
+  priority?: boolean;
+  /** Size of the file; app screenshots by default. */
+  width?: number;
+  height?: number;
+}
+
+const {
+  class: className,
+  light,
+  dark,
+  alt,
+  priority = false,
+  width = 920,
+  height = 2000,
+} = Astro.props;
+const versions = [
+  { theme: "light", src: light },
+  { theme: "dark", src: dark },
+];
+---
+
+{
+  versions.map((version) => (
+    <img
+      class={`${className} only-${version.theme}`}
+      src={version.src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding={priority ? "sync" : "async"}
+      fetchpriority={priority ? "high" : undefined}
+    />
+  ))
+}

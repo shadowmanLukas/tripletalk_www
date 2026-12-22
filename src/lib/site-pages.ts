@@ -39,16 +39,16 @@ export const subPageMeta: Record<SubPage, Record<SiteLanguage, SubPageMeta>> = {
     pl: {
       title: "Instrukcja TripleTalk – jak robić i powtarzać fiszki AI",
       description:
-        "Jak zacząć, zrobić fiszki ze zdjęcia lub tekstu, uczyć się z powtórkami i lekcjami audio oraz korzystać ze Szkoły. Krok po kroku.",
+        "Jak zacząć, zrobić fiszki ze zdjęcia lub tekstu, uczyć się z powtórkami i w trybie audio oraz korzystać ze Szkoły. Krok po kroku.",
       shareTitle: "Instrukcja TripleTalk – krok po kroku",
-      imageAlt: "Instrukcja TripleTalk z ekranem lekcji w aplikacji",
+      imageAlt: "Instrukcja TripleTalk z ekranem zestawu w aplikacji",
     },
     en: {
       title: "TripleTalk user guide – create and review AI flashcards",
       description:
-        "How to get started, make flashcards from a photo or text, learn with spaced reviews and audio lessons, and use School. Step by step.",
+        "How to get started, make flashcards from a photo or text, learn with spaced reviews and in audio mode, and use School. Step by step.",
       shareTitle: "TripleTalk user guide – step by step",
-      imageAlt: "TripleTalk user guide with a lesson screen from the app",
+      imageAlt: "TripleTalk user guide with a set screen from the app",
     },
     de: {
       title: "TripleTalk Anleitung – KI-Karteikarten erstellen und lernen",

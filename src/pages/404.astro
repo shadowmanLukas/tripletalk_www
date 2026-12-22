@@ -3,6 +3,7 @@
 import "../styles/global.css";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import ThemeInit from "../components/ThemeInit.astro";
 ---
 
 <!doctype html>
@@ -10,6 +11,7 @@ import SiteHeader from "../components/SiteHeader.astro";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <ThemeInit />
     <meta name="robots" content="noindex" />
     <title>Page not found | TripleTalk</title>
     <link rel="icon" href="/favicon.png" type="image/png" />
@@ -65,7 +67,7 @@ import SiteHeader from "../components/SiteHeader.astro";
           navFeatures: "O aplikacji",
           navHow: "Jak to działa",
           navTeachers: "Dla nauczycieli",
-          navPricing: "Premium",
+          navPricing: "Zacznij za darmo",
           eyebrow: "Błąd 404",
           title: "Ta strona się zgubiła",
           intro:
@@ -81,7 +83,7 @@ import SiteHeader from "../components/SiteHeader.astro";
           navFeatures: "About the app",
           navHow: "How it works",
           navTeachers: "For teachers",
-          navPricing: "Premium",
+          navPricing: "Start for free",
           eyebrow: "Error 404",
           title: "This page got lost",
           intro:
@@ -97,7 +99,7 @@ import SiteHeader from "../components/SiteHeader.astro";
           navFeatures: "Über die App",
           navHow: "So funktioniert's",
           navTeachers: "Für Lehrkräfte",
-          navPricing: "Premium",
+          navPricing: "Kostenlos starten",
           eyebrow: "Fehler 404",
           title: "Diese Seite hat sich verlaufen",
           intro:

@@ -1,0 +1,13 @@
+---
+// In <head>: applies the stored light/dark choice before the first paint, so the page does not flash.
+// The switch itself is ThemeToggle.astro.
+---
+
+<script is:inline>
+  try {
+    const theme = localStorage.getItem("tripletalk-theme");
+    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+  } catch {
+    // Storage may be blocked; the page then follows the system setting.
+  }
+</script>

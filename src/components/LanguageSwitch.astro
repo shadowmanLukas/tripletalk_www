@@ -1,0 +1,104 @@
+---
+// Small floating language menu next to the light/dark switch. The list opens upwards.
+import { landingContent } from "../lib/landing-content";
+import { pagePath, siteLanguages, type SiteLanguage, type SitePage } from "../lib/site-pages";
+
+interface Props {
+  currentPage: SitePage | "notFound";
+  language: SiteLanguage;
+}
+
+const { currentPage, language } = Astro.props;
+// Each language is named in itself, so a visitor finds theirs whatever page they are on.
+const languageNames: Record<SiteLanguage, string> = { pl: "Polski", en: "English", de: "Deutsch" };
+const languages = siteLanguages
+  .map((code) => ({ code, name: languageNames[code] }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<div class="language-menu" data-language-menu>
+  <button
+    class="floating-control language-menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="language-list"
+    aria-label={landingContent[language].navigation.languageLabel}
+    title={landingContent[language].navigation.languageLabel}
+  >
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z" />
+    </svg>
+  </button>
+  <ul class="language-list" id="language-list" role="list">
+    {
+      languages.map((item) => (
+        <li>
+          {/* Every page except the multilingual 404 has a separate URL per language. */}
+          {currentPage === "notFound" ? (
+            <button type="button" lang={item.code} data-language={item.code}>
+              {item.name}
+            </button>
+          ) : (
+            <a
+              href={pagePath(currentPage, item.code)}
+              lang={item.code}
+              hreflang={item.code}
+              data-language={item.code}
+              aria-current={item.code === language ? "true" : undefined}
+            >
+              {item.name}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  import { setPreferredLanguage, type VisitorLanguage } from "../scripts/visitor-language";
+
+  const menu = document.querySelector<HTMLElement>("[data-language-menu]");
+  const toggle = menu?.querySelector<HTMLButtonElement>(".language-menu-toggle");
+
+  function setOpen(open: boolean) {
+    toggle?.setAttribute("aria-expanded", String(open));
+    menu?.classList.toggle("is-open", open);
+  }
+
+  toggle?.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+  document.addEventListener("click", (event) => {
+    if (menu && !menu.contains(event.target as Node)) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu?.classList.contains("is-open")) {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+
+  // Pages switch language by URL; the multilingual 404 page translates in place, so its buttons
+  // remember the choice and ask the page to re-render.
+  menu?.querySelectorAll<HTMLElement>("[data-language]").forEach((control) => {
+    control.addEventListener("click", () => {
+      const language = control.dataset.language as VisitorLanguage;
+      setPreferredLanguage(language);
+      setOpen(false);
+      if (control instanceof HTMLButtonElement) {
+        document.dispatchEvent(new CustomEvent("tripletalk:language", { detail: language }));
+      }
+    });
+  });
+
+  // The 404 page sets its language in the browser.
+  new MutationObserver(() => {
+    const lang = document.documentElement.lang;
+    menu?.querySelectorAll<HTMLButtonElement>("button[data-language]").forEach((button) => {
+      if (button.dataset.language === lang) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+  }).observe(document.documentElement, { attributeFilter: ["lang"] });
+</script>
