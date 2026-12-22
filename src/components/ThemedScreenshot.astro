@@ -38,6 +38,27 @@ const versions = [
       loading="lazy"
       decoding={priority ? "sync" : "async"}
       fetchpriority={priority ? "high" : undefined}
+      data-priority={priority ? version.theme : undefined}
     />
   ))
+}
+
+{
+  /* Lazy images wait for the layout. The first screen should not, so start the active theme's image now. */
+  priority && (
+    <script is:inline>
+      (() => {
+        const theme =
+          document.documentElement.dataset.theme ||
+          (matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+        document
+          .querySelectorAll(`img[data-priority="${theme}"]`)
+          .forEach((image) => {
+            image.loading = "eager";
+          });
+      })();
+    </script>
+  )
 }
