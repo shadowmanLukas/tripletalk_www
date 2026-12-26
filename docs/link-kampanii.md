@@ -3,7 +3,7 @@
 Jeden link do reklam i kampanii. Strona rozpoznaje urządzenie i od razu otwiera właściwy sklep, a sklep dostaje znacznik kampanii. Dzięki temu w statystykach widać, skąd przyszły instalacje.
 
 ```
-https://tripletalk.app/get?s=<źródło>&c=<kampania>[&m=<typ>]
+https://tripletalk.app/get/?s=<źródło>&c=<kampania>[&m=<typ>][&a=<reklama>]
 ```
 
 ## Parametry
@@ -13,16 +13,23 @@ https://tripletalk.app/get?s=<źródło>&c=<kampania>[&m=<typ>]
 | `s`      | źródło ruchu   | `link`       | `tiktok`, `meta`, `szkoly`, `qr`   |
 | `c`      | nazwa kampanii | taka jak `s` | `weekend_1204`, `grudzien`         |
 | `m`      | typ ruchu      | `paid`       | `paid`, `email`, `print`, `social` |
+| `a`      | reklama        | brak         | `c1`, `c2`                         |
 
 Wartości są oczyszczane: zostają tylko małe litery, cyfry, `_` i `-`, najwyżej 30 znaków. Wielkie litery zamieniają się na małe.
 
 ## Dokąd trafia użytkownik
 
-| Urządzenie                                              | Cel                                                      | Znacznik                                                  |
-| ------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------- |
-| iPhone, iPad (też iPadOS z „komputerowym” user agentem) | App Store                                                | `ct=<s>_<c>` (maks. 40 znaków), `pt=128482616`            |
-| Android                                                 | Google Play                                              | `referrer=utm_source=<s>&utm_medium=<m>&utm_campaign=<c>` |
-| komputer i inne                                         | zostaje na stronie z przyciskami App Store i Google Play | te same linki co wyżej                                    |
+| Urządzenie                                              | Cel                                                      | Znacznik                                                                  |
+| ------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------- |
+| iPhone, iPad (też iPadOS z „komputerowym” user agentem) | App Store                                                | `ct=<s>_<c>_<a>` (maks. 40 znaków), `pt=128482616`                        |
+| Android                                                 | Google Play                                              | `referrer=utm_source=<s>&utm_medium=<m>&utm_campaign=<c>&utm_content=<a>` |
+| komputer i inne                                         | zostaje na stronie z przyciskami App Store i Google Play | te same linki co wyżej                                                    |
+
+Ukośnik po `get` jest ważny: bez niego dochodzi jedno dodatkowe przekierowanie.
+
+Na telefonie widać najpierw tylko krótki komunikat. Sklep otwiera się zaraz po wczytaniu strony (najpóźniej po 1,5 s). Jeśli się nie otworzy albo ktoś wróci na stronę, pojawia się jeden przycisk do właściwego sklepu.
+
+Strona nie ma Google Analytics ani piksela Meta, więc wejść na nią nie widać w GA4 strony.
 
 Działa też w przeglądarkach wbudowanych w aplikacje (TikTok, Instagram, Facebook), bo rozpoznaje system po user agencie.
 
@@ -33,12 +40,12 @@ Działa też w przeglądarkach wbudowanych w aplikacje (TikTok, Instagram, Faceb
 
 ## Przykłady
 
-| Kampania                    | Link                                                    |
-| --------------------------- | ------------------------------------------------------- |
-| TikTok, weekend 4–6.12.2026 | `https://tripletalk.app/get?s=tiktok&c=weekend_1204`    |
-| Meta, grudzień              | `https://tripletalk.app/get?s=meta&c=grudzien`          |
-| Mailing do szkół            | `https://tripletalk.app/get?s=szkoly&m=email&c=styczen` |
-| Ulotka z kodem QR           | `https://tripletalk.app/get?s=qr&m=print&c=ulotka`      |
+| Kampania                    | Link                                                     |
+| --------------------------- | -------------------------------------------------------- |
+| TikTok, weekend 4–6.12.2026 | `https://tripletalk.app/get/?s=tiktok&c=weekend_1204`    |
+| Meta, grudzień              | `https://tripletalk.app/get/?s=meta&c=grudzien`          |
+| Mailing do szkół            | `https://tripletalk.app/get/?s=szkoly&m=email&c=styczen` |
+| Ulotka z kodem QR           | `https://tripletalk.app/get/?s=qr&m=print&c=ulotka`      |
 
 Nazwę kampanii zapisz także w notatkach kampanii, żeby potem łatwo porównać wyniki.
 

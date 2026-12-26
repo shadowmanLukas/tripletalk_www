@@ -45,16 +45,18 @@ export function storeLinks(
   source: string,
   medium: string,
   campaign: string | null,
+  content: string | null = null,
 ): StoreLinks {
-  const ct = (campaign ? `${source}_${campaign}` : source).slice(
-    0,
-    MAX_CT_LENGTH,
-  );
+  const ct = [source, campaign, content]
+    .filter(Boolean)
+    .join("_")
+    .slice(0, MAX_CT_LENGTH);
   const appStore = `https://apps.apple.com/app/apple-store/id${APP_STORE_ID}?pt=${APP_STORE_PROVIDER_TOKEN}&ct=${encodeURIComponent(ct)}&mt=8`;
   const referrer = new URLSearchParams({
     utm_source: source,
     utm_medium: medium,
     utm_campaign: campaign ?? source,
+    ...(content ? { utm_content: content } : {}),
   }).toString();
   const googlePlay = `https://play.google.com/store/apps/details?id=${PLAY_PACKAGE}&referrer=${encodeURIComponent(referrer)}`;
   return { appStore, googlePlay };
