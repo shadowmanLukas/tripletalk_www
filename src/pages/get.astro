@@ -3,7 +3,6 @@
 // Phones go straight to their store with the campaign tag (src/scripts/store-redirect.ts);
 // other devices see both store buttons. Not indexed and not in the sitemap.
 import "../styles/global.css";
-import StoreButtons from "../components/StoreButtons.astro";
 import ThemeInit from "../components/ThemeInit.astro";
 import { DEFAULT_MEDIUM, DEFAULT_SOURCE, storeLinks } from "../lib/store-redirect";
 
@@ -31,16 +30,20 @@ const fallback = storeLinks(DEFAULT_SOURCE, DEFAULT_MEDIUM, null);
       </p>
       <p class="get-text get-open">Pobierz aplikację i zacznij naukę.</p>
       <p class="get-text get-choose">Wybierz swój sklep i pobierz aplikację.</p>
-      <StoreButtons
-        label="Pobierz aplikację TripleTalk"
-        appStoreLabel="Pobierz TripleTalk w App Store"
-        googlePlayLabel="Pobierz TripleTalk z Google Play"
-        appStoreCaption="Pobierz w"
-        googlePlayCaption="Pobierz z"
-        language="pl"
-        appStoreUrl={fallback.appStore}
-        googlePlayUrl={fallback.googlePlay}
-      />
+      <div class="get-badges" aria-label="Pobierz aplikację TripleTalk">
+        <a href={fallback.appStore} data-store="app_store">
+          <img src="/assets/badges/app-store-pl.svg" alt="Pobierz w App Store" width="168" height="56" />
+        </a>
+        <a href={fallback.googlePlay} data-store="google_play">
+          <img
+            class="get-google"
+            src="/assets/badges/google-play-pl.png"
+            alt="Pobierz z Google Play"
+            width="215"
+            height="83"
+          />
+        </a>
+      </div>
       <a class="get-home" href="/">tripletalk.app</a>
     </main>
     <script>
@@ -90,25 +93,35 @@ const fallback = storeLinks(DEFAULT_SOURCE, DEFAULT_MEDIUM, null);
     border-radius: 50%;
     animation: get-spin 0.8s linear infinite;
   }
-  .get-page :global(.store-actions) {
-    display: grid;
-    width: min(100%, 280px);
-    grid-template-columns: minmax(0, 1fr);
+  /* Official store badges, unchanged: Google's file has a clear margin around the badge, Apple's has none. */
+  .get-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
     margin-top: 24px;
   }
-  /* The only button left on the page is the main one. */
-  [data-state="open"] :global(.store-actions a) {
-    border: 0;
-    background: var(--inverse-bg);
-    color: var(--inverse-text);
+  .get-badges a {
+    display: block;
+    border-radius: 9px;
   }
-  /* The buttons appear when the script has decided, or after 3 s if it did not run at all. */
-  .get-page:not([data-state]) :global(.store-actions) {
+  .get-badges img {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: 56px;
+  }
+  .get-badges .get-google {
+    height: 83px;
+    margin: -13.5px;
+  }
+  /* The badges appear when the script has decided, or after 3 s if it did not run at all. */
+  .get-page:not([data-state]) .get-badges {
     animation: get-show 0s 3s both;
   }
-  .get-page[data-state="redirecting"] :global(.store-actions),
-  [data-state="open"][data-platform="ios"] :global(.store-actions a[data-store="google_play"]),
-  [data-state="open"][data-platform="android"] :global(.store-actions a[data-store="app_store"]) {
+  [data-state="redirecting"] .get-badges,
+  [data-state="open"][data-platform="ios"] [data-store="google_play"],
+  [data-state="open"][data-platform="android"] [data-store="app_store"] {
     display: none;
   }
   .get-home {
